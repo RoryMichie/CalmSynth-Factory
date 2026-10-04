@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.calmsynth text eol=lf
+*.wav binary
+*.wt binary
