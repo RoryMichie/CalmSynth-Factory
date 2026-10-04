@@ -17,5 +17,5 @@ The curated factory patches and wavetables shipped with CalmSynth.
 ## 2. Notes
 
 - Patches are .calmsynth files (JSON), so changes to them diff and review as text.
-- A patch that uses a factory wavetable should refer to it in wavetables, not to a copy elsewhere.
+- A patch embeds its wavetables, so a patch built on a factory wavetable carries its own copy and does not depend on this folder.
 - Patches from an older format can be brought up to date with `calmsynth migrate <folder>`.
