@@ -1,6 +1,8 @@
 {
   "calmsynth": 5,
   "name": "superclean square",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
   "voices": 1,
   "mono": "glide",
   "glide": {

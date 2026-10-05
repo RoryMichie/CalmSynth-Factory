@@ -1,6 +1,8 @@
 {
   "calmsynth": 5,
   "name": null,
+  "author": "StaticMaster",
+  "author_tag": "SM",
   "voices": 1,
   "mono": "glide",
   "glide": {
