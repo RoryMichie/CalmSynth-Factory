@@ -50,7 +50,7 @@
         "operator 2 wave": "sine",
         "operator 3 destination": "operator 1",
         "operator 3 feedback from": "itself",
-        "operator 3 fixed": true,
+        "operator 3 fixed": false,
         "operator 3 wave": "sine",
         "operator 4 destination": "output",
         "operator 4 feedback from": "itself",
@@ -74,7 +74,7 @@
         "operator 3 frequency": 3000.0,
         "operator 3 index": 0.0,
         "operator 3 phase": 0.0,
-        "operator 3 ratio": 5.0,
+        "operator 3 ratio": 7.0,
         "operator 4 feedback": 0.0,
         "operator 4 frequency": 440.0,
         "operator 4 index": 0.0,
@@ -141,7 +141,7 @@
       "rests": {
         "attack": 0.0005000000237487257,
         "attack halfway": 0.5,
-        "decay": 0.02500000037252903,
+        "decay": 0.15000000596046448,
         "decay halfway": 0.5,
         "gate": 1.0,
         "release": 0.009999999776482582,
@@ -197,7 +197,7 @@
         "lowest": 0.0
       },
       "rests": {
-        "maximum": 2.0,
+        "maximum": 1.5,
         "minimum": 0.0
       }
     },
