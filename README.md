@@ -20,3 +20,14 @@ The curated factory patches and wavetables shipped with CalmSynth.
 - Patches are .calmsynth files (JSON), so changes to them diff and review as text.
 - A patch embeds its wavetables, so a patch built on a factory wavetable carries its own copy and does not depend on this folder.
 - Patches from an older format can be brought up to date with `calmsynth migrate <folder>`.
+
+## 3. What a factory patch is
+
+A factory patch is one a producer plays as it is or starts from, so it drops into a mix and its important controls are in reach.
+
+- At most four macros, each a named gesture ("bark", "space"); macro 1 is the patch's main gesture. A macro at 0 is the patch as designed, and every point of its travel is usable. Few patches need more, and more become onerous to examine.
+- Loudness: a short phrase at velocity 0.8 reads about -16 LUFS short-term at most, give or take 2, with a true peak under -3 dBTP, so moving from patch to patch does not jump.
+- Reverb and delay are modest by default, their amount on a macro, so the patch is dry enough to mix and still sounds finished when browsing.
+- Names describe the sound, as "Warm Saw Pad"; the folder says the category.
+- A patch built by hand from parts, beside one built on a kit (a clarinet of breath and tube beside the clarinet kit), shows how to go deeper, and both belong.
+- `calmsynth sweep macro N 0..1` shows where each macro stops making a heard difference and where it clips; `calmsynth analyze` gives the loudness.
