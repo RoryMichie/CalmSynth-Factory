@@ -1,0 +1,624 @@
+{
+  "calmsynth": 5,
+  "name": "Punchy FM Bass",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "retrigger",
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 5.0
+      }
+    },
+    {
+      "kind": "classic FM kit",
+      "name": "fm bass",
+      "voicing": "per_voice",
+      "settings": {
+        "operator 1 destination": "output",
+        "operator 1 feedback from": "itself",
+        "operator 1 fixed": false,
+        "operator 1 wave": "sine",
+        "operator 2 destination": "operator 1",
+        "operator 2 feedback from": "itself",
+        "operator 2 fixed": false,
+        "operator 2 wave": "sine",
+        "operator 3 destination": "operator 1",
+        "operator 3 feedback from": "itself",
+        "operator 3 fixed": true,
+        "operator 3 wave": "sine",
+        "operator 4 destination": "output",
+        "operator 4 feedback from": "itself",
+        "operator 4 fixed": false,
+        "operator 4 wave": "sine",
+        "operators": 4,
+        "retrigger": "every note"
+      },
+      "rests": {
+        "operator 1 feedback": 0.0,
+        "operator 1 frequency": 440.0,
+        "operator 1 index": 0.0,
+        "operator 1 phase": 0.0,
+        "operator 1 ratio": 1.0,
+        "operator 2 feedback": 0.3499999940395355,
+        "operator 2 frequency": 440.0,
+        "operator 2 index": 0.0,
+        "operator 2 phase": 0.0,
+        "operator 2 ratio": 1.0,
+        "operator 3 feedback": 0.0,
+        "operator 3 frequency": 3000.0,
+        "operator 3 index": 0.0,
+        "operator 3 phase": 0.0,
+        "operator 3 ratio": 5.0,
+        "operator 4 feedback": 0.0,
+        "operator 4 frequency": 440.0,
+        "operator 4 index": 0.0,
+        "operator 4 phase": 0.0,
+        "operator 4 ratio": 1.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0010000000474974513,
+        "attack halfway": 0.5,
+        "decay": 1.5,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.05999999865889549,
+        "release halfway": 0.5,
+        "sustain": 0.75
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "pluck env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0010000000474974513,
+        "attack halfway": 0.5,
+        "decay": 0.5,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.05999999865889549,
+        "release halfway": 0.5,
+        "sustain": 0.6000000238418579
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "click env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0005000000237487257,
+        "attack halfway": 0.5,
+        "decay": 0.02500000037252903,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.009999999776482582,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.6000000238418579,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.4000000059604645,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 2.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.4000000059604645
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.20000000298023224
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "bite",
+      "voicing": "global",
+      "settings": {
+        "macro": 1
+      },
+      "rests": {}
+    },
+    {
+      "kind": "macro",
+      "name": "length",
+      "voicing": "global",
+      "settings": {
+        "macro": 2
+      },
+      "rests": {}
+    },
+    {
+      "kind": "macro",
+      "name": "click",
+      "voicing": "global",
+      "settings": {
+        "macro": 3
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod8",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod9",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.0,
+        "minimum": 1.0
+      }
+    },
+    {
+      "kind": "distortion",
+      "name": "drive",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "4 times",
+        "shape": "lopsided"
+      },
+      "rests": {
+        "bias": 0.5,
+        "drive": 2.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 15.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod10",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "DC blocker",
+      "name": "dc blocker",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "frequency": 5.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 1 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 4 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pluck env",
+        "level"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 2 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "click env",
+        "level"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 3 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 2 index"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 3 index"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "length",
+        "value"
+      ],
+      "to": [
+        "mod8",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod8",
+        "modulation"
+      ],
+      "to": [
+        "pluck env",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "click",
+        "value"
+      ],
+      "to": [
+        "mod9",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod9",
+        "modulation"
+      ],
+      "to": [
+        "fm bass",
+        "operator 3 index"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "fm bass",
+        "audio"
+      ],
+      "to": [
+        "drive",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bite",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "drive",
+        "drive"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bite",
+        "value"
+      ],
+      "to": [
+        "mod10",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod10",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drive",
+        "audio"
+      ],
+      "to": [
+        "dc blocker",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "dc blocker",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
