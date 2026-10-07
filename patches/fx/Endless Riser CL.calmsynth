@@ -39,7 +39,8 @@
       "name": "speed",
       "voicing": "global",
       "settings": {
-        "macro": 1
+        "macro": 1,
+        "range": "-1 to 1"
       },
       "rests": {}
     },
@@ -48,7 +49,8 @@
       "name": "width",
       "voicing": "global",
       "settings": {
-        "macro": 2
+        "macro": 2,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -140,11 +142,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -166,11 +168,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -275,11 +277,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -301,11 +303,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -410,11 +412,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -436,11 +438,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -545,11 +547,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -571,11 +573,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -680,11 +682,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -706,11 +708,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -815,11 +817,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -841,11 +843,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -950,11 +952,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -976,11 +978,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -1085,11 +1087,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -1111,11 +1113,11 @@
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
-        "lowest": 0.0
+        "lowest": -1.0
       },
       "rests": {
         "maximum": 0.1875,
-        "minimum": 0.0
+        "minimum": -0.1875
       }
     },
     {
@@ -1204,7 +1206,8 @@
       "name": "grit amount",
       "voicing": "global",
       "settings": {
-        "macro": 3
+        "macro": 3,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -1226,7 +1229,8 @@
       "name": "space amount",
       "voicing": "global",
       "settings": {
-        "macro": 4
+        "macro": 4,
+        "range": "0 to 1"
       },
       "rests": {}
     },
