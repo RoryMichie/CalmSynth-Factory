@@ -1,0 +1,196 @@
+{
+  "calmsynth": 5,
+  "name": "Tubular Bells",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 20.0
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "mallet1",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 1.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 14.0,
+        "give": 1.0,
+        "hardness": 2500.0,
+        "noise": 0.05000000074505806,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "resonator1",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": true,
+        "key tracking": true,
+        "kind": "bar",
+        "level formula": "if(n == 1, 0.05, if(n == 2, 0.4, if(n == 3, 0.6, 1)))",
+        "modes": 16
+      },
+      "rests": {
+        "damped decay": 0.800000011920929,
+        "damper point": 0.0,
+        "decay": 9.0,
+        "frequency": 440.0,
+        "inharmonicity": 0.0,
+        "pickup point": 0.25,
+        "pitch": -25.899999618530273,
+        "strike point": 0.019999999552965164,
+        "top decay": 1.2000000476837158
+      }
+    },
+    {
+      "kind": "constant",
+      "name": "stereo spread",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "value": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 0.014999999664723873,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "lush reverb",
+      "name": "lush reverb1",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "buildup": 1.0,
+        "damping": 14000.0,
+        "decay": 3.5,
+        "diffusion": 1.0,
+        "low damping": 300.0,
+        "mix": 0.25,
+        "modulation": 0.0024999999441206455,
+        "pre-delay": 0.0625,
+        "size": 1.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "mallet1",
+        "audio"
+      ],
+      "to": [
+        "resonator1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "resonator1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "stereo spread",
+        "out"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "resonator1",
+        "pitch"
+      ],
+      "side": "right",
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "lush reverb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "lush reverb1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
