@@ -1,0 +1,769 @@
+{
+  "calmsynth": 5,
+  "name": "Metallic Hat",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "retrigger",
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 1",
+      "voicing": "per_voice",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 205.3000030517578,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 5.800000190734863
+      }
+    },
+    {
+      "kind": "filter",
+      "name": "hat tone",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "band pass"
+      },
+      "rests": {
+        "Q": 0.8999999761581421,
+        "cutoff": 8000.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 2",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 304.3999938964844,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 3",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 369.6000061035156,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 4",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 522.7000122070312,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 5",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 540.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "metal 6",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 800.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "filter",
+      "name": "hat air",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "high pass"
+      },
+      "rests": {
+        "Q": 0.7071067690849304,
+        "cutoff": 6000.0
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "sizzle",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "white",
+        "stereo": true
+      },
+      "rests": {}
+    },
+    {
+      "kind": "gain",
+      "name": "sizzle level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": -14.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "hat env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "one-shot",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0003000000142492354,
+        "attack halfway": 0.5,
+        "decay": 0.11999999731779099,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.0,
+        "minimum": -14.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "open",
+      "voicing": "global",
+      "settings": {
+        "macro": 1
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.8999999761581421,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "bright",
+      "voicing": "global",
+      "settings": {
+        "macro": 2
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 5000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "sizzle amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 3
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 14.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "distortion",
+      "name": "clip",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "4 times",
+        "shape": "soft"
+      },
+      "rests": {
+        "bias": 0.20000000298023224,
+        "drive": 15.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod8",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -1.600000023841858,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod9",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "function",
+      "name": "open level",
+      "voicing": "follow",
+      "settings": {
+        "formula": "0 - 8 * sqrt(x)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod10",
+      "voicing": "follow",
+      "settings": {
+        "highest": 0.0,
+        "lowest": -8.0
+      },
+      "rests": {
+        "maximum": 0.0,
+        "minimum": -8.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 1",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 2",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 3",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 4",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 5",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "metal 6",
+        "audio"
+      ],
+      "to": [
+        "hat tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hat tone",
+        "audio"
+      ],
+      "to": [
+        "hat air",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "sizzle",
+        "audio"
+      ],
+      "to": [
+        "sizzle level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "sizzle level",
+        "audio"
+      ],
+      "to": [
+        "hat air",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hat env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "open",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "hat env",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bright",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "hat tone",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bright",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "hat air",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "sizzle amount",
+        "value"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "sizzle level",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hat air",
+        "audio"
+      ],
+      "to": [
+        "clip",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clip",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "sizzle amount",
+        "value"
+      ],
+      "to": [
+        "mod8",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod8",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bright",
+        "value"
+      ],
+      "to": [
+        "mod9",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod9",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "open",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "open level",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "open level",
+        "out"
+      ],
+      "to": [
+        "mod10",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod10",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

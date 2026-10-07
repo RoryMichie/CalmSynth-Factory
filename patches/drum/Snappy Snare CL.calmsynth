@@ -693,18 +693,6 @@
     },
     {
       "from": [
-        "stick",
-        "audio"
-      ],
-      "to": [
-        "clip",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
         "bend env",
         "level"
       ],
