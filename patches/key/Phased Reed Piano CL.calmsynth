@@ -1,0 +1,696 @@
+{
+  "calmsynth": 5,
+  "name": "Phased Reed Piano",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": -1.5
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "hammer",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 3.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 24.0,
+        "give": 1.0,
+        "hardness": 600.0,
+        "noise": 0.0,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "reed",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": true,
+        "key tracking": true,
+        "kind": "tine",
+        "level formula": "1",
+        "modes": 4
+      },
+      "rests": {
+        "damped decay": 0.05999999865889549,
+        "damper point": 0.5,
+        "decay": 0.0,
+        "frequency": 440.0,
+        "inharmonicity": 0.0,
+        "pickup point": 1.0,
+        "pitch": 0.0,
+        "strike point": 0.7799999713897705,
+        "top decay": 0.11999999731779099
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "hardness by key",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 3000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "function",
+      "name": "decay curve",
+      "voicing": "follow",
+      "settings": {
+        "formula": "20 * 0.02 ^ x",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "key to curve",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "decay by key",
+      "voicing": "follow",
+      "settings": {
+        "highest": 20.0,
+        "lowest": 0.4000000059604645
+      },
+      "rests": {
+        "maximum": 20.0,
+        "minimum": 0.4000000059604645
+      }
+    },
+    {
+      "kind": "pickup",
+      "name": "pickup1",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "4 times"
+      },
+      "rests": {
+        "distance": 0.10000000149011612,
+        "offset": 0.03999999910593033
+      }
+    },
+    {
+      "kind": "distortion",
+      "name": "amplifier",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "4 times",
+        "shape": "lopsided"
+      },
+      "rests": {
+        "bias": 0.20000000298023224,
+        "drive": 26.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "DC blocker",
+      "name": "DC blocker1",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "frequency": 5.0
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "tremolo",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "tremolo lfo",
+      "voicing": "global",
+      "settings": {
+        "edge smoothing": "none",
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "sine"
+      },
+      "rests": {
+        "frequency": 5.5,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "tremolo depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 1.0
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 1.5,
+        "mix": 0.11999999731779099,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.019999999552965164,
+        "top decay": 0.800000011920929
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "bark",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 12.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -5.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "tremolo amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -0.6000000238418579,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 2.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.25,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "phaser",
+      "name": "phaser1",
+      "voicing": "follow",
+      "settings": {
+        "stages": 4
+      },
+      "rests": {
+        "feedback": 0.30000001192092896,
+        "high": 3000.0,
+        "low": 200.0,
+        "mix": 0.3499999940395355,
+        "rate": 0.25
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "hammer",
+        "audio"
+      ],
+      "to": [
+        "reed",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "hardness by key",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness by key",
+        "modulation"
+      ],
+      "to": [
+        "hammer",
+        "hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "key to curve",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "key to curve",
+        "modulation"
+      ],
+      "to": [
+        "decay curve",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay curve",
+        "out"
+      ],
+      "to": [
+        "decay by key",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay by key",
+        "modulation"
+      ],
+      "to": [
+        "reed",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "reed",
+        "audio"
+      ],
+      "to": [
+        "pickup1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pickup1",
+        "audio"
+      ],
+      "to": [
+        "amplifier",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amplifier",
+        "audio"
+      ],
+      "to": [
+        "DC blocker1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "DC blocker1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tremolo lfo",
+        "audio"
+      ],
+      "to": [
+        "tremolo depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tremolo depth",
+        "modulation"
+      ],
+      "to": [
+        "tremolo",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "tremolo",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bark",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "amplifier",
+        "drive"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bark",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tremolo amount",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "tremolo depth",
+        "minimum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tremolo amount",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "phaser1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "phaser1",
+        "audio"
+      ],
+      "to": [
+        "tremolo",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

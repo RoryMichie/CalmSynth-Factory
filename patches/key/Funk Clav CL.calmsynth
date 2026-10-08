@@ -1,0 +1,505 @@
+{
+  "calmsynth": 5,
+  "name": "Funk Clav",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 6.0
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "tangent",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 1.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 18.0,
+        "give": 1.0,
+        "hardness": 3000.0,
+        "noise": 0.0,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "string",
+      "name": "string",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": true,
+        "lowest": 20.0,
+        "unison": 1
+      },
+      "rests": {
+        "damped decay": 0.03999999910593033,
+        "damper point": 0.0,
+        "decay": 3.0,
+        "detune": 0.029999999329447746,
+        "inharmonicity": 0.00004999999873689376,
+        "pickup point": 0.4000000059604645,
+        "pitch": 0.0,
+        "strike point": 0.11999999731779099,
+        "top decay": 0.6000000238418579
+      }
+    },
+    {
+      "kind": "DC blocker",
+      "name": "DC blocker1",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "frequency": 5.0
+      }
+    },
+    {
+      "kind": "EQ band",
+      "name": "wah",
+      "voicing": "follow",
+      "settings": {
+        "band": "bell"
+      },
+      "rests": {
+        "Q": 3.0,
+        "frequency": 500.0,
+        "gain": 9.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "wah env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.009999999776482582,
+        "attack halfway": 0.5,
+        "decay": 0.4000000059604645,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "wah depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 2000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "wah touch",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 500.0,
+        "minimum": -1500.0
+      }
+    },
+    {
+      "kind": "compressor",
+      "name": "compressor",
+      "voicing": "follow",
+      "settings": {
+        "sidechain": false
+      },
+      "rests": {
+        "attack": 0.0010000000474974513,
+        "knee": 6.0,
+        "makeup": 10.0,
+        "ratio": 4.0,
+        "release": 0.15000000596046448,
+        "threshold": -24.0,
+        "upward limit": 24.0,
+        "upward ratio": 1.0,
+        "upward threshold": -40.0
+      }
+    },
+    {
+      "kind": "phaser",
+      "name": "phaser1",
+      "voicing": "follow",
+      "settings": {
+        "stages": 4
+      },
+      "rests": {
+        "feedback": 0.4000000059604645,
+        "high": 3000.0,
+        "low": 200.0,
+        "mix": 0.0,
+        "rate": 0.4000000059604645
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "quack",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "quack depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "pickup",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "pickup move",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -0.25,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "mute",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mute depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2.700000047683716,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "phaser amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "phaser mix",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.5,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "tangent",
+        "audio"
+      ],
+      "to": [
+        "string",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "string",
+        "audio"
+      ],
+      "to": [
+        "DC blocker1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "DC blocker1",
+        "audio"
+      ],
+      "to": [
+        "wah",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "wah",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "wah env",
+        "level"
+      ],
+      "to": [
+        "wah depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "wah depth",
+        "modulation"
+      ],
+      "to": [
+        "wah",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "wah touch",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "wah touch",
+        "modulation"
+      ],
+      "to": [
+        "wah depth",
+        "maximum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "compressor",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "compressor",
+        "audio"
+      ],
+      "to": [
+        "phaser1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "phaser1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "quack",
+        "value"
+      ],
+      "to": [
+        "quack depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "quack depth",
+        "modulation"
+      ],
+      "to": [
+        "wah",
+        "gain"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pickup",
+        "value"
+      ],
+      "to": [
+        "pickup move",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pickup move",
+        "modulation"
+      ],
+      "to": [
+        "string",
+        "pickup point"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mute",
+        "value"
+      ],
+      "to": [
+        "mute depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mute depth",
+        "modulation"
+      ],
+      "to": [
+        "string",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "phaser amount",
+        "value"
+      ],
+      "to": [
+        "phaser mix",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "phaser mix",
+        "modulation"
+      ],
+      "to": [
+        "phaser1",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

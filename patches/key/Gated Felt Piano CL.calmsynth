@@ -1,0 +1,589 @@
+{
+  "calmsynth": 5,
+  "name": "Gated Felt Piano",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 19.0
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "hammer",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "felt"
+      },
+      "rests": {
+        "amplitude": 1.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 20.0,
+        "give": 1.0,
+        "hardness": 150.0,
+        "noise": 0.05000000074505806,
+        "stiffening": 1.5,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "string",
+      "name": "strings",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": true,
+        "lowest": 20.0,
+        "unison": 3
+      },
+      "rests": {
+        "damped decay": 0.30000001192092896,
+        "damper point": 0.0,
+        "decay": 0.0,
+        "detune": 0.00800000037997961,
+        "inharmonicity": 0.00019999999494757503,
+        "pickup point": 0.0,
+        "pitch": 0.0,
+        "strike point": 0.11999999731779099,
+        "top decay": 0.25
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "hardness by key",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 900.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "function",
+      "name": "decay curve",
+      "voicing": "follow",
+      "settings": {
+        "formula": "40 * 0.03 ^ x",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "key to curve",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "decay by key",
+      "voicing": "follow",
+      "settings": {
+        "highest": 40.0,
+        "lowest": 1.2000000476837158
+      },
+      "rests": {
+        "maximum": 40.0,
+        "minimum": 1.2000000476837158
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 3.0,
+        "mix": 0.25,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.019999999552965164,
+        "top decay": 0.5
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "felt",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "function",
+      "name": "felt curve",
+      "voicing": "follow",
+      "settings": {
+        "formula": "150 * (2 ^ (3 * x) - 1)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "felt to curve",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "felt lift",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1050.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1050.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "felt level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -7.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "pedal",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "pedal depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "space mix",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.10000000149011612,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "spectral compressor",
+      "name": "gate",
+      "voicing": "global",
+      "settings": {
+        "mode": "curve",
+        "overlap": "16",
+        "window": "2048"
+      },
+      "rests": {
+        "attack": 0.0,
+        "centre": 420.0,
+        "curve": 0.0,
+        "downward knee": 0.0,
+        "downward ratio": 500.0,
+        "downward rolloff": 0.0,
+        "downward threshold": 0.0,
+        "link": 0.800000011920929,
+        "mix": -1.0,
+        "output gain": 0.0,
+        "release": 0.0,
+        "slope": 0.0,
+        "threshold": -40.0,
+        "upward from": 20.0,
+        "upward knee": 0.0,
+        "upward ratio": 1.0,
+        "upward rolloff": 0.75,
+        "upward threshold": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "hammer",
+        "audio"
+      ],
+      "to": [
+        "strings",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "strings",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "strings",
+        "struck"
+      ],
+      "to": [
+        "hammer",
+        "string"
+      ],
+      "delayed": true,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "hardness by key",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness by key",
+        "modulation"
+      ],
+      "to": [
+        "hammer",
+        "hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "key to curve",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "key to curve",
+        "modulation"
+      ],
+      "to": [
+        "decay curve",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay curve",
+        "out"
+      ],
+      "to": [
+        "decay by key",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay by key",
+        "modulation"
+      ],
+      "to": [
+        "strings",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "felt to curve",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt to curve",
+        "modulation"
+      ],
+      "to": [
+        "felt curve",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt curve",
+        "out"
+      ],
+      "to": [
+        "felt lift",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt lift",
+        "modulation"
+      ],
+      "to": [
+        "hammer",
+        "hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "felt level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pedal",
+        "value"
+      ],
+      "to": [
+        "pedal depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pedal depth",
+        "modulation"
+      ],
+      "to": [
+        "strings",
+        "damped decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "space mix",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space mix",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "gate",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "gate",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
