@@ -156,6 +156,9 @@ def check(path):
 
     a = json.loads(run("--patch", path, "analyze", "--notes", phrase, "--velocity", "0.8", "--json"))
     short = a["loudness"]["short_term_max"]
+    if short is None:  # a render shorter than the short-term meter's 3 s
+        short = a["loudness"]["integrated"]
+        notes.append("the render is under 3 s, so its integrated loudness stands for short-term")
     peak = a["loudness"]["true_peak"]
     notes.append(f"short-term {short:.1f} LUFS, true peak {peak:.1f} dBTP, integrated {a['loudness']['integrated']:.1f} LUFS")
     if short < LOUDNESS - LOUDNESS_GIVE and peak >= TRUE_PEAK - PEAK_ROOM:

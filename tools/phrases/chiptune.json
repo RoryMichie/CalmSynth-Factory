@@ -1,0 +1,13 @@
+{
+  "patches/drum/NES Triangle Kick CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/drum/NES Triangle Tom CL.calmsynth": "C3:0.5 A2:0.5 F2:0.25 F2:0.25 C3:0.5 A2:0.5 F2:0.5 C2:0.5",
+  "patches/drum/NES Noise Snare CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/drum/NES Noise Hat CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/drum/NES Open Hat CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/drum/NES Noise Crash CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/drum/NES Metal Hat CL.calmsynth": "C3:0.5 C3:0.5 C3:0.25 C3:0.25 C3:0.5 C3:0.5 C3:0.5 C3:0.5",
+  "patches/fx/Chip Coin CL.calmsynth": "C4:0.75 C4:0.75 C4:0.75 C4:0.75",
+  "patches/fx/Chip Jump CL.calmsynth": "C4:0.75 C4:0.75 C4:0.75 C4:0.75 C4:0.75",
+  "patches/fx/Chip Power Up CL.calmsynth": "C4:1.5 C4:1.5",
+  "patches/fx/Chip Fall CL.calmsynth": "C4:1.5 C4:1.5"
+}
