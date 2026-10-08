@@ -1,0 +1,807 @@
+{
+  "calmsynth": 5,
+  "name": "Polymeter Marimba Major",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 2.0
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "low bar",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": false,
+        "key tracking": true,
+        "kind": "formula",
+        "level formula": "1 / n",
+        "modes": 3,
+        "ratio formula": "if(n < 2, 1, if(n < 3, 4, 9.9))"
+      },
+      "rests": {
+        "damped decay": 0.20000000298023224,
+        "damper point": 0.5,
+        "decay": 1.2000000476837158,
+        "frequency": 440.0,
+        "inharmonicity": 0.0,
+        "pickup point": 0.75,
+        "pitch": 0.0,
+        "strike point": 0.30000001192092896,
+        "top decay": 0.30000001192092896
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "low mallet",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 1.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 12.0,
+        "give": 1.0,
+        "hardness": 1500.0,
+        "noise": 0.0,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "pan",
+      "name": "low pan",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "pan": -0.4000000059604645
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "clock",
+      "voicing": "global",
+      "settings": {
+        "edge smoothing": "none",
+        "key tracking": 0.0,
+        "retrigger": "every note",
+        "shape": "square"
+      },
+      "rests": {
+        "frequency": 8.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      },
+      "tempo_sync": true
+    },
+    {
+      "kind": "counter",
+      "name": "five steps",
+      "voicing": "follow",
+      "settings": {
+        "count": 5
+      },
+      "rests": {
+        "reset": 0.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "map",
+      "name": "five notes",
+      "voicing": "follow",
+      "settings": {
+        "entries": 5,
+        "lookup": "nearest"
+      },
+      "rests": {
+        "entry 1 in": 0.0,
+        "entry 1 out": 0.0,
+        "entry 2 in": 0.25,
+        "entry 2 out": 7.0,
+        "entry 3 in": 0.5,
+        "entry 3 out": 4.0,
+        "entry 4 in": 0.75,
+        "entry 4 out": 7.0,
+        "entry 5 in": 1.0,
+        "entry 5 out": 9.0,
+        "in": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "low tuning",
+      "voicing": "follow",
+      "settings": {
+        "highest": 9.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 9.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "pan",
+      "name": "high pan",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "pan": 0.4000000059604645
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "high bar",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": false,
+        "key tracking": true,
+        "kind": "formula",
+        "level formula": "1 / n",
+        "modes": 3,
+        "ratio formula": "if(n < 2, 1, if(n < 3, 4, 9.9))"
+      },
+      "rests": {
+        "damped decay": 0.20000000298023224,
+        "damper point": 0.5,
+        "decay": 0.800000011920929,
+        "frequency": 440.0,
+        "inharmonicity": 0.0,
+        "pickup point": 0.75,
+        "pitch": 0.0,
+        "strike point": 0.30000001192092896,
+        "top decay": 0.25
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "high mallet",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 1.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 12.0,
+        "give": 1.0,
+        "hardness": 2500.0,
+        "noise": 0.0,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "counter",
+      "name": "seven steps",
+      "voicing": "follow",
+      "settings": {
+        "count": 7
+      },
+      "rests": {
+        "reset": 0.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "map",
+      "name": "seven notes",
+      "voicing": "follow",
+      "settings": {
+        "entries": 7,
+        "lookup": "nearest"
+      },
+      "rests": {
+        "entry 1 in": 0.0,
+        "entry 1 out": 12.0,
+        "entry 2 in": 0.16666699945926666,
+        "entry 2 out": 16.0,
+        "entry 3 in": 0.33333298563957214,
+        "entry 3 out": 17.0,
+        "entry 4 in": 0.5,
+        "entry 4 out": 19.0,
+        "entry 5 in": 0.6666669845581055,
+        "entry 5 out": 16.0,
+        "entry 6 in": 0.8333330154418945,
+        "entry 6 out": 21.0,
+        "entry 7 in": 1.0,
+        "entry 7 out": 19.0,
+        "in": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "high tuning",
+      "voicing": "follow",
+      "settings": {
+        "highest": 21.0,
+        "lowest": 12.0
+      },
+      "rests": {
+        "maximum": 21.0,
+        "minimum": 12.0
+      }
+    },
+    {
+      "kind": "lush reverb",
+      "name": "hall",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "buildup": 1.0,
+        "damping": 14000.0,
+        "decay": 2.799999952316284,
+        "diffusion": 1.0,
+        "low damping": 300.0,
+        "mix": 0.15000000596046448,
+        "modulation": 0.0024999999441206455,
+        "pre-delay": 0.0625,
+        "size": 1.0,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "hardness",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "ring",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.2000000476837158,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.8999999761581421,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.3499999940395355,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "low mallet",
+        "audio"
+      ],
+      "to": [
+        "low bar",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "low bar",
+        "audio"
+      ],
+      "to": [
+        "low pan",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "low pan",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "low mallet",
+        "trigger"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "five steps",
+        "trigger"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "gate"
+      ],
+      "to": [
+        "five steps",
+        "reset"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "five steps",
+        "step"
+      ],
+      "to": [
+        "five notes",
+        "in"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "five notes",
+        "out"
+      ],
+      "to": [
+        "low tuning",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "low tuning",
+        "modulation"
+      ],
+      "to": [
+        "low bar",
+        "pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "high pan",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "high bar",
+        "audio"
+      ],
+      "to": [
+        "high pan",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "high mallet",
+        "audio"
+      ],
+      "to": [
+        "high bar",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "high mallet",
+        "trigger"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "seven steps",
+        "trigger"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "gate"
+      ],
+      "to": [
+        "seven steps",
+        "reset"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "seven steps",
+        "step"
+      ],
+      "to": [
+        "seven notes",
+        "in"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "seven notes",
+        "out"
+      ],
+      "to": [
+        "high tuning",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "high tuning",
+        "modulation"
+      ],
+      "to": [
+        "high bar",
+        "pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "hall",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "low mallet",
+        "hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "high mallet",
+        "hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "low bar",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "high bar",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "hall",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
