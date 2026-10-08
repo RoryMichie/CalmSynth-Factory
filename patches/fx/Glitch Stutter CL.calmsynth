@@ -1,0 +1,517 @@
+{
+  "calmsynth": 5,
+  "name": "Glitch Stutter",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "VA1",
+      "voicing": "per_voice",
+      "settings": {
+        "edge smoothing": "smooth",
+        "key tracking": 1.0,
+        "retrigger": "every note",
+        "shape": "saw"
+      },
+      "rests": {
+        "frequency": 440.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": -3.0
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "noise1",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "white",
+        "stereo": true
+      },
+      "rests": {}
+    },
+    {
+      "kind": "buffer glitch",
+      "name": "glitch",
+      "voicing": "per_voice",
+      "settings": {
+        "lowest": 2.0,
+        "tuning": "exact"
+      },
+      "rests": {
+        "attack": 0.013799999840557575,
+        "crossfade": 0.0020000000949949026,
+        "feedback": 1.0,
+        "input": 0.0,
+        "pitch": 0.0,
+        "release": 0.013799999840557575,
+        "tone": 20000.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.004999999888241291,
+        "attack halfway": 0.5,
+        "decay": 0.30000001192092896,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.05000000074505806,
+        "release halfway": 0.5,
+        "sustain": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "sample and hold",
+      "name": "dice",
+      "voicing": "per_voice",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "every note",
+        "source": "random",
+        "stereo": false
+      },
+      "rests": {
+        "frequency": 8.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      },
+      "tempo_sync": true
+    },
+    {
+      "kind": "function",
+      "name": "steps",
+      "voicing": "follow",
+      "settings": {
+        "formula": "if(x < -0.5, -12, if(x < 0, -5, if(x < 0.5, 0, 7)))",
+        "memory": "off",
+        "range": "-1 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": -1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "step range",
+      "voicing": "follow",
+      "settings": {
+        "highest": 7.0,
+        "lowest": -12.0
+      },
+      "rests": {
+        "maximum": 7.0,
+        "minimum": -12.0
+      }
+    },
+    {
+      "kind": "sample and hold",
+      "name": "downsample",
+      "voicing": "per_voice",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "source": "input",
+        "stereo": false
+      },
+      "rests": {
+        "frequency": 0.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "function",
+      "name": "crush curve",
+      "voicing": "follow",
+      "settings": {
+        "formula": "12000 * 2 ^ (-2.585 * x)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "crush range",
+      "voicing": "follow",
+      "settings": {
+        "highest": 12000.0,
+        "lowest": 1999.947998046875
+      },
+      "rests": {
+        "maximum": 12000.0,
+        "minimum": 2000.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "rate",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 8.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "decay",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -0.019999999552965164,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "crush",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "VA1",
+        "audio"
+      ],
+      "to": [
+        "glitch",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "noise1",
+        "audio"
+      ],
+      "to": [
+        "glitch",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "dice",
+        "audio"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "steps",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "steps",
+        "out"
+      ],
+      "to": [
+        "step range",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "step range",
+        "modulation"
+      ],
+      "to": [
+        "glitch",
+        "pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "glitch",
+        "audio"
+      ],
+      "to": [
+        "downsample",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "downsample",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "crush curve",
+        "out"
+      ],
+      "to": [
+        "crush range",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "crush range",
+        "modulation"
+      ],
+      "to": [
+        "downsample",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rate",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "dice",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "glitch",
+        "feedback"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "crush",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "crush curve",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
