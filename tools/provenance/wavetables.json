@@ -1,0 +1,10 @@
+{
+  "00b7994cf89c8587": "formula: table harmonics, a saw, then table wave, the saw read 2 ^ (3 * z) times a cycle less its DC, over 64 frames (tutorials/lead/Hard Sync Lead.md, sections 1 and 2)",
+  "0fbcf48439d33dda": "render: table resample of patches/key/80s FM Piano CL.calmsynth, --seconds 0.75 (F4, 256 frames, each to its own peak) (tutorials/pad/Reverse Piano Pad.md, section 1)",
+  "174ec8ac67bdad50": "formula: table wave, a cosine 2 ^ (4 * z) times the note under a falling window, less its DC, over 64 frames (tutorials/pluck/CZ Reso Pluck.md, section 2)",
+  "6233ce6e99af8da2": "formula: table harmonics on four frames, sine, triangle, saw, square at one RMS (tutorials/lead/Analog Morph Lead.md, section 2)",
+  "8ac3b30c2b64b3fb": "formula: table wave, a cosine read through the CZ's bent phase, knee 0.5 * 0.02 ^ z over 64 frames (tutorials/key/CZ Phase Keys.md, section 2)",
+  "9d8e8dc65d0ab27c": "formula: table harmonics, five drawbar registrations at one RMS with random phases (tutorials/key/Drawbar Organ.md, section 2)",
+  "c283cfda4abec486": "formula: table harmonics, a pulse narrowing from a half to a tenth over 64 frames at one RMS (tutorials/pad/PWM Strings.md, section 2)",
+  "f35c1360f619b432": "formula: table harmonics, a saw's odd and even harmonics crossfaded at equal power and held at the saw's RMS over 32 frames (tutorials/pluck/Hollow Octave Pluck.md, section 2)"
+}
