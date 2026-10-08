@@ -1,0 +1,6 @@
+{
+  "patches/bass/Pumping Saw Bass CL.calmsynth": "C2+G2+C3:0.5 C2+G2+C3:0.25 D#2+A#2+D#3:0.25 C2+G2+C3:0.5 G1+D2+G2:0.5 A#1+F2+A#2:0.5 C2+G2+C3:0.5 G1+D2+G2:0.5 C2+G2+C3:1",
+  "patches/bass/Pumping Saw Bass Eighths CL.calmsynth": "C2+G2+C3:0.5 C2+G2+C3:0.25 D#2+A#2+D#3:0.25 C2+G2+C3:0.5 G1+D2+G2:0.5 A#1+F2+A#2:0.5 C2+G2+C3:0.5 G1+D2+G2:0.5 C2+G2+C3:1",
+  "patches/bass/Saw Chord Stab CL.calmsynth": "C2+G2+C3:0.5 C2+G2+C3:0.25 D#2+A#2+D#3:0.25 C2+G2+C3:0.5 G1+D2+G2:0.5 A#1+F2+A#2:0.5 C2+G2+C3:0.5 G1+D2+G2:0.5 C2+G2+C3:1",
+  "patches/bass/Pumping Saw Bass Wide CL.calmsynth": "C2+G2+C3:0.5 C2+G2+C3:0.25 D#2+A#2+D#3:0.25 C2+G2+C3:0.5 G1+D2+G2:0.5 A#1+F2+A#2:0.5 C2+G2+C3:0.5 G1+D2+G2:0.5 C2+G2+C3:1"
+}

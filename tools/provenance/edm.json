@@ -1,0 +1,5 @@
+{
+  "6a77ed5a11484dc0": "formula: table harmonics WT2 \"if(h % 2 == 1, 1 / h, 0)\", the square of tutorials/lead/Big Room Lead.md",
+  "b387b00be3a819c1": "formula: table harmonics WT1 \"1 / h\" (and WT2 likewise), in tutorials/lead/Supersaw Lead.md, Trance Pluck.md, Hoover.md, Big Room Lead.md",
+  "fa3e68b1c9f1c777": "formula: table harmonics WT1 \"if(h == 1, 0.2, 0)\", in tutorials/lead/Metallic House Lead.md section 6.3"
+}
