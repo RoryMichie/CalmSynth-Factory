@@ -1,0 +1,7 @@
+{
+  "patches/pad/Shepard Glide Drone CL.calmsynth": "C4*:3 B3*:3 A#3*:3 A3*:3",
+  "patches/pad/Dark Ambient Drone CL.calmsynth": "C2+G2:8",
+  "patches/pad/Abyss Drone CL.calmsynth": "C2+G2:8",
+  "patches/pad/Resonant Drone CL.calmsynth": "C2+G2:8",
+  "patches/pad/Storm Drone CL.calmsynth": "C2+G2:8"
+}

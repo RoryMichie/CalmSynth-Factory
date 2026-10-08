@@ -1,0 +1,10 @@
+{
+  "16386326ccbb87b1": "formula: table harmonics WT1 \"if(abs(log2(h) - round(log2(h))) < 0.001, exp(0 - (5.0313 + 6 * z + log2(h) - 9.6) ^ 2 / 2.88), 0)\" --phase \"0.25 * log2(h) ^ 2\" --frames 1-73, then table normalize (tutorials/pad/Shepard Pad.md)",
+  "1ec512e80d99ae36": "formula: as Shepard Pad's, with harmonics 3 times a power of two also kept (tutorials/pad/Shepard Pad.md, 6.3)",
+  "58e67ad1193c8cdb": "render: patches/pad/Glass Bell Pad CL.calmsynth, C4 held 2.5 s with a 0.5 s tail, at 32 kHz (wavetables/Glass Bell Pad C4 Render.wav; tutorials/pad/Granular Bell Cloud.md)",
+  "6820a6a245a60dfa": "formula: table harmonics WT1 \"1 / h\" --phase \"0\" (tutorials/pad/Warm Saw Pad.md)",
+  "79af5ab34f365e24": "formula: as Shepard Pad's with the curve's 2.88 as 0.9 (tutorials/pad/Shepard Pad.md, 6.2)",
+  "a173a1f21061bfae": "formula: table harmonics WT1 \"(0.2 + 2 * exp(0 - (log2(h) - (1.5 + 3 * z)) ^ 2 / 0.1) + 1.5 * exp(0 - (log2(h) - (5 - 2 * z)) ^ 2 / 0.1)) / h\" --phase \"0\" --frames 1-64, then table normalize (tutorials/pad/Evolving Formant Pad.md)",
+  "d535fe03d104ab5b": "formula: table harmonics WT1 \"(0.3 + 3 * exp(0 - (log2(h) - (1.5 + 4.5 * z)) ^ 2 / 0.18)) / h\" --phase \"0\" --frames 1-64, then table normalize (tutorials/pad/Evolving Formant Pad.md)",
+  "dfd7d2bcd88d2769": "formula: table harmonics WT1 \"if(h % 2 == 1, 1 / h, 0)\" --phase \"0\" (tutorials/pad/Warm Saw Pad.md)"
+}

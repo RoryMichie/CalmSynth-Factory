@@ -1,0 +1,769 @@
+{
+  "calmsynth": 5,
+  "name": "Warm Square Pad",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": -5.5
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.800000011920929,
+        "attack halfway": 0.5,
+        "decay": 1.0,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 2.5,
+        "release halfway": 0.5,
+        "sustain": 0.8500000238418579
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "wavetable oscillator",
+      "name": "WT1",
+      "voicing": "per_voice",
+      "settings": {
+        "detune curve": 1.5,
+        "interpolation": "spectral",
+        "key tracking": 1.0,
+        "quality": "eighth octave steps",
+        "random phase": 1.0,
+        "random seed": "by note",
+        "rebuild time": 7.0,
+        "retrigger": "every note",
+        "spectral warp mode": "none",
+        "spread mode": "sides",
+        "sync": "off",
+        "table": {
+          "name": "warm square",
+          "table": 0
+        },
+        "unison": 7,
+        "warp mode": "none"
+      },
+      "rests": {
+        "blend": 0.800000011920929,
+        "detune": 0.25,
+        "frame": 0.0,
+        "frequency": 440.0,
+        "phase": 0.0,
+        "pitch": 0.0,
+        "spectral warp": 0.0,
+        "spread": 1.0,
+        "sweep": 0.5,
+        "sync": 0.0,
+        "sync window": 0.5,
+        "warp": 0.0,
+        "warp phase": 0.0
+      }
+    },
+    {
+      "kind": "ladder filter",
+      "name": "filter",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "low pass 12 dB"
+      },
+      "rests": {
+        "Q": 0.8999999761581421,
+        "cutoff": 900.0,
+        "drive": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "filter env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 1.5,
+        "attack halfway": 0.5,
+        "decay": 3.0,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 2.5,
+        "release halfway": 0.5,
+        "sustain": 0.30000001192092896
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "swell depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1500.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "velocity depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 600.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "chorus",
+      "name": "chorus1",
+      "voicing": "follow",
+      "settings": {
+        "copies": 2
+      },
+      "rests": {
+        "delay": 12.0,
+        "depth": 3.0,
+        "mix": 0.4000000059604645,
+        "rate": 0.5,
+        "rate spread": 0.0
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "reverb1",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 4.0,
+        "mix": 0.15000000596046448,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.019999999552965164,
+        "top decay": 0.800000011920929
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "drift",
+      "voicing": "global",
+      "settings": {
+        "edge smoothing": "none",
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "sine"
+      },
+      "rests": {
+        "frequency": 0.14000000059604645,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "drift depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 150.0,
+        "minimum": -150.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "brightness",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "drift amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -500.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 500.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.30000001192092896,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "swell",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod8",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.25,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod9",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod10",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -5.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "WT1",
+        "audio"
+      ],
+      "to": [
+        "filter",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "filter",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "filter env",
+        "level"
+      ],
+      "to": [
+        "swell depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "swell depth",
+        "modulation"
+      ],
+      "to": [
+        "filter",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "velocity depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "velocity depth",
+        "modulation"
+      ],
+      "to": [
+        "filter",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "chorus1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "chorus1",
+        "audio"
+      ],
+      "to": [
+        "reverb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "reverb1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drift",
+        "audio"
+      ],
+      "to": [
+        "drift depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drift depth",
+        "modulation"
+      ],
+      "to": [
+        "filter",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "brightness",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "filter",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drift amount",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "drift depth",
+        "minimum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drift amount",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "drift depth",
+        "maximum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drift amount",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "drift",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "swell",
+        "value"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "amp env",
+        "attack"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "swell",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "filter env",
+        "attack"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod8",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod8",
+        "modulation"
+      ],
+      "to": [
+        "reverb1",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod9",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod9",
+        "modulation"
+      ],
+      "to": [
+        "reverb1",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod10",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod10",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": [
+    {
+      "data": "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"
+    }
+  ]
+}
