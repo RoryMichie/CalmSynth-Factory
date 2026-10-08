@@ -31,7 +31,7 @@
       "settings": {},
       "rests": {
         "amplitude": 0.25,
-        "dB": 3.0
+        "dB": 0.0
       }
     },
     {
@@ -205,8 +205,8 @@
         "size": 1.0
       },
       "rests": {
-        "decay": 3.0,
-        "mix": 0.30000001192092896,
+        "decay": 5.0,
+        "mix": 0.5,
         "motion": 0.30000001192092896,
         "pre-delay": 0.019999999552965164,
         "top decay": 0.800000011920929
@@ -234,7 +234,7 @@
         "output gain": 0.0,
         "release": 0.0,
         "slope": 0.0,
-        "threshold": -40.0,
+        "threshold": -15.0,
         "upward from": 20.0,
         "upward knee": 0.0,
         "upward ratio": 1.0,

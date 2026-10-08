@@ -78,11 +78,16 @@ save "patches/physical/Pan Flute CL.calmsynth"
 
 ### 5.2. Piccolo
 
-An octave up, as a piccolo sounds, with the kit's pairs still taken at the key played.
+An octave up, as a piccolo sounds, and more than that: an octave alone is the flute played higher. The piccolo's narrow bore and small embouchure make it airier and shriller. More turbulence, 0.2, is the air. A jet cutoff of 1.5 times the note lets the jet follow the bore a little faster, which raises the odd harmonics: at C4, sounding C5, the third is 4 dB under the first where the flute's at C5 is 9, and the fifth 8 under where the flute's is 17, while the even ones stay near the flute's. The bell at 9000 Hz at both ends lets the top through, and the vibrato is quicker, at 6 Hz, as a piccolo player's tends to be. Measured against the flute played an octave higher, so that both sound the same notes, the two are 8 dB apart on average; against the pan flute an octave higher, 6.
 
 ```calmsynth
 load "patches/physical/Flute CL.calmsynth"
 set flute pitch 12
+set flute noise 0.2
+set flute "jet cutoff" 1.5
+set flute "bass bell" 9000
+set flute "treble bell" 9000
+set vibrato frequency 6
 save "patches/physical/Piccolo CL.calmsynth"
 ```
 

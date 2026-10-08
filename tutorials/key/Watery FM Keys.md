@@ -112,21 +112,28 @@ save "patches/key/Watery FM Keys CL.calmsynth"
 
 ### 7.1. Gritty Gated Keys
 
-The gate's window at 256 samples: each window is now about 5 milliseconds long and each bin about 190 Hz wide, so the gate opens and shuts many times a note across coarse bands. The tail breaks into a crackle, the gritty end of the effect.
+The gate's window at 256 samples: each window is now about 5 milliseconds long and each bin about 190 Hz wide, so the gate opens and shuts many times a note across coarse bands. The window alone changes little, as at -40 dB the gate only works on what is already quiet; so the threshold goes up to -20 and the reverb to a mix of 0.45, which puts the gate in the middle of what is heard. The notes and their reverb break into a crackle, the gritty end of the effect, and a C4 held a second is gone 1.4 seconds after it begins, where the patch's rings for 2.4. The voice sum's dB comes down to 2, so the space macro, adding to a wetter reverb, stays under the true-peak limit.
 
 ```calmsynth
 load "patches/key/Watery FM Keys CL.calmsynth"
 setting gate window 256
+set gate threshold -20
+set reverb1 mix 0.45
+set "voice sum" dB 2
 save "patches/key/Gritty Gated Keys CL.calmsynth"
 ```
 
 ### 7.2. Blurred Gated Keys
 
-The window at 8192 samples, 170 milliseconds: each bin is under 6 Hz wide and the gate decides slowly. A loud partial passes almost as it is whatever the window, since the gate only takes the threshold's worth from it, so the notes' attacks are unchanged; what changes is the tail. With bins this narrow the gate tells a partial from the reverb beside it finely, and its decisions move slowly, so the tail falls away in long, smooth strands rather than flickers. A C4 held a second sounds for 2.5 seconds until 60 dB down, against 2.4 at 2048 and 2.1 at 256.
+The window at 8192 samples, 170 milliseconds: each bin is under 6 Hz wide and the gate decides slowly. With bins this narrow the gate tells a partial from the reverb beside it finely, and its decisions move slowly, so what passes comes in long, smooth strands rather than flickers. As with the gritty keys, the window is heard only when the gate cuts into the sound, so the threshold goes up to -15, and the reverb to a mix of 0.5 and a decay of 5 seconds gives the strands more to be made of. The wetter reverb makes the patch louder and peakier, so the voice sum's dB comes down to 0, leaving the space macro room under the true-peak limit.
 
 ```calmsynth
 load "patches/key/Watery FM Keys CL.calmsynth"
 setting gate window 8192
+set gate threshold -15
+set reverb1 mix 0.5
+set reverb1 decay 5
+set "voice sum" dB 0
 save "patches/key/Blurred Gated Keys CL.calmsynth"
 ```
 
