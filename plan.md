@@ -36,7 +36,7 @@ The familiar preset style, a few words, the least ambiguous: "808 Kick", "Moog B
 * A patch that fails the check is not committed.
 * Every patch goes into review.md with a demo in demos/ and a line saying what to listen for and what was measured. Nothing is described as heard until the player has heard it; "measured" and "heard" are different words here.
 * The CalmSynth docs under docs/modules and docs/engine are the truth for what a module does; the public manual is behind them. Surge XT's source is open to read and port from, under the same licence.
-* Each agent works in its own category's folders, so there is nothing to merge but review.md.
+* Each agent writes only files it makes, and checks a path is free before writing one: a write over another's file is silent, and in the first run it happened four times. The shared files are split by category (tools/provenance/<slug>.json, tools/phrases/<slug>.json, review.d/<slug>.md), so there is nothing to merge but review.d into review.md. Agents run no git and do not build CalmSynth, whose command line they all share; the lead commits each category as it finishes.
 
 ## 6. Categories
 
