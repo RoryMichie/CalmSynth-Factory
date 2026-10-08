@@ -1,0 +1,353 @@
+{
+  "calmsynth": 5,
+  "name": "Hammered Dulcimer",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "instrument kit",
+      "name": "harp",
+      "voicing": "per_voice",
+      "settings": {
+        "body": "plate",
+        "dampers to": 0,
+        "exciter": "round hammer",
+        "part": "strings",
+        "preset": "piano",
+        "soundboard aspect": 1.6,
+        "soundboard modes": 64,
+        "strings": 2,
+        "sympathetic": false,
+        "tubes": false,
+        "two strings from": 0
+      },
+      "rests": {
+        "bass bell": 1500.0,
+        "bass damped decay": 0.11999999731779099,
+        "bass decay": 15.0,
+        "bass give": 0.6299999952316284,
+        "bass hardness": 1500.0,
+        "bass level": 0.0,
+        "bass pickup point": 0.75,
+        "bass prompt decay": 20.0,
+        "bass stiffness": 0.000019999999494757503,
+        "bass strike point": 0.11999999731779099,
+        "bass top decay": 3.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "damper noise": -60.0,
+        "detune": 0.05000000074505806,
+        "dynamics": 14.0,
+        "force": 0.5,
+        "jet": 0.5,
+        "jet cutoff": 1.0,
+        "jet offset": 0.20000000298023224,
+        "knock": -60.0,
+        "noise": 0.029999999329447746,
+        "pitch": 0.0,
+        "pressure": 0.699999988079071,
+        "soundboard coincidence": 1500.0,
+        "soundboard decay": 0.4000000059604645,
+        "soundboard frequency": 120.0,
+        "soundboard level": -12.0,
+        "soundboard pickup point": 0.6499999761581421,
+        "soundboard strike point": 0.30000001192092896,
+        "soundboard strings level": 0.0,
+        "soundboard top decay": 0.15000000596046448,
+        "soundboard width": 1.0,
+        "spacing": 0.0,
+        "stiffening": 1.5,
+        "sympathetic level": 0.0,
+        "treble bell": 1500.0,
+        "treble damped decay": 0.11999999731779099,
+        "treble decay": 1.5,
+        "treble give": 1.6200000047683716,
+        "treble hardness": 5000.0,
+        "treble level": 0.0,
+        "treble pickup point": 0.75,
+        "treble prompt decay": 1.2000000476837158,
+        "treble stiffness": 0.0005000000237487257,
+        "treble strike point": 0.11999999731779099,
+        "treble top decay": 0.5,
+        "tube decay": 0.25,
+        "tube level": 0.0,
+        "velocity": 0.5,
+        "width": 0.5
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 6.5
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 2.200000047683716,
+        "mix": 0.15000000596046448,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.019999999552965164,
+        "top decay": 0.800000011920929
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "near the board",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "board on bass",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -0.07000000029802322,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "board on treble",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -0.07000000029802322,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.20000000298023224,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "harp",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "level",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "near the board",
+        "value"
+      ],
+      "to": [
+        "board on bass",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "board on bass",
+        "modulation"
+      ],
+      "to": [
+        "harp",
+        "bass strike point"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "near the board",
+        "value"
+      ],
+      "to": [
+        "board on treble",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "board on treble",
+        "modulation"
+      ],
+      "to": [
+        "harp",
+        "treble strike point"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

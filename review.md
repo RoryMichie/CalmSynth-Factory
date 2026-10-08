@@ -535,3 +535,56 @@ The 808, 909, and 606 synthesised from their circuits, each set against recordin
 * **808 Clave CL**: both rings at 2414 Hz, 82 ms, no clipping. Listen for: a pure, short tock. Measured: -17.4 LUFS, -7.1 dBTP on eighths; the recording falls 6.3 dB in 10 ms and the patch 7.1; heard 13.1 against TR-808Clave, which is 33 ms long and cut, so the figure says little.
 
 Built and dropped: an 808 Cymbal from the hat's oscillators (heard 7.5 to 9.6 against TR-808Ride01 however its filters and envelope were fitted; the real one splits the oscillators into bands with envelopes of their own), and a 909 Snare (two triangles with a pitch sweep and band-passed noise reached only 7.5 against SNARE1).
+
+## 15. Physical modelling
+
+Every patch here is measured, none heard. Struck and plucked instruments have a crest of 14 to 18 dB, so several sit below -18 LUFS short-term with their true peak near -4 dBTP; the check passes them as held down by the peak. On the sustained patches the space macro is limited to 0.2 mix and 1.5 s more decay, because a reverb fed a held note pushed true peaks up by as much as 7 dB at the old 0.3 and 2.5.
+
+* **Grand Piano CL** (tutorials/key/Grand Piano.md): the instrument kit's piano preset as it comes, through its 768-mode board, with a gain after the voice sum and a small room. Listen for: the board's colour and width, how the felt macro softens it, and whether the stretched tuning (C4 reads 12 cents sharp through the board) sounds right. Measured: -18.0 LUFS, -4.2 dBTP; felt macro -20.2 to -18.6 LUFS, peak at most -4.0.
+* **Upright Piano CL**: the board replaced by a plate of 48 modes with the strings heard straight. Listen for: a closer, brighter, nearly mono piano (correlation 0.96). Measured: -18.4 LUFS, -3.3 dBTP.
+* **Honky-Tonk Piano CL**: the upright with each note's outer strings 15 cents either side. Listen for: fast beating that sounds detuned without sounding broken. Measured: -16.8 LUFS, -3.9 dBTP.
+* **Soft Grand CL**: hammers at 300 and 12000 Hz, knock -15 dB, damper noise -22 dB. Listen for: hammer and damper noises that are audible but not distracting. Damper noise above -19 dB pushed chord releases to 0 dBTP. Measured: -18.1 LUFS, -3.5 dBTP.
+* **Parlour Piano CL** (tutorials/key/Parlour Piano.md): built from parts. A felt mallet that feels the string (give 0.3) strikes three strings, with laws over the keys for hardness, stiffness, decay, top decay, strike point, and level, and a shared plate soundboard. Listen for: evenness over the keyboard, whether the top octave is too thin, and the una corda macro. Measured: -19.6 LUFS, -4.2 dBTP; peaks of every C from C1 to C8 within 3.5 dB and RMS within 2.5 dB at velocity 0.8.
+* **Muted Parlour Piano CL**: decays a tenth as long. Listen for: a dry, damped pop piano. Measured: -22.6 LUFS, -4.3 dBTP, crest 18 dB.
+* **Prepared Piano CL**: stiffness ten times higher and decays cut to a fifth. Listen for: bell-like clang over a thud. Measured: -22.2 LUFS, -4.3 dBTP.
+* **Sustained Parlour Piano CL**: dampers off. Listen for: chords blurring. Measured: -19.5 LUFS, -4.2 dBTP.
+* **Marimba CL** (tutorials/physical/Marimba.md): the kit's marimba, with mallets at 1000/4000 Hz and tubes at +6 dB. Its bar is a plain bar (modes at 1, 2.76, 5.40), which the tutorial says. Listen for: the tube's bloom, and whether the untuned bar sounds glassy or wrong. Measured: -19.2 LUFS, -4.2 dBTP; yarn macro -19.4 to -16.9 LUFS.
+* **Glockenspiel CL**: the kit's bar two octaves up, with brass mallets and long decays. Listen for: the ring; the pitch detector read B5 +27 cents for C6 because of the 2.76 mode. Measured: -16.5 LUFS, -6.7 dBTP.
+* **Steel Plates CL**: plate part. Listen for: a definite pitch under the wash of modes. Measured: -17.8 LUFS, -4.3 dBTP.
+* **Marimba Bounce CL**: the kit's bounce at 0.08 s and 0.55. Measured: -17.5 LUFS, -4.4 dBTP.
+* **Tuned Marimba CL** (tutorials/physical/Tuned Marimba.md): a mallet into a resonator tuned 1:4:10:19 by formula, plus a one-mode closed-tube resonator for the pipe, with decay by key. Listen for: against Marimba CL, the tuned bar. Measured: -18.4 LUFS, -4.4 dBTP; partials at C4 are exact harmonics 1, 4, 10, 19.
+* **Xylophone CL**: ratios 1, 3, 5, 7, an octave up, with shorter decays. It is checked on a run of quarter notes (tools/phrases/physical.json). Measured: -19.2 LUFS, -4.2 dBTP; the yarn macro lifts by 7 dB.
+* **Bass Marimba CL**: an octave down, with a 1200 Hz mallet and decays up to 5 s. Measured: -18.6 LUFS, -3.8 dBTP.
+* **Bouncing Mallets CL**: mallet bounce 0.09 s, 0.6. Measured: -17.6 LUFS, -6.9 dBTP.
+* **Vibraphone CL** (tutorials/physical/Vibraphone.md): a 1:4:10 bar with a damper, and a pipe resonator through a gain whose amplitude a global 4 Hz sine (the motor) moves. Listen for: tremolo on the fundamental only, and chords swelling in step. Measured: -15.6 LUFS, -6.8 dBTP. A held C4 moves 7.9 dB at 4 Hz in the bass and low mids, with the 1 kHz band steady. The motor speed macro reads "no heard change" in loudness, peak, or brightness because it changes the rate; `movement` reads 10 Hz at its top.
+* **Vibraphone No Motor CL**: the motor removed. Measured: -15.2 LUFS, -7.8 dBTP.
+* **Bowed Vibraphone CL**: the bow module on the resonator, wired back from bar to bow; speed 0.3, force 0.8. Listen for: the swell (about 0.15 s) and evenness. Measured: -16.0 LUFS, -10.4 dBTP; C3 to C6 within 0.2 dB of each other.
+* **Fast Motor Vibraphone CL**: motor at 8 Hz. Measured: -15.7 LUFS, -6.2 dBTP.
+* **Clarinet CL** (tutorials/physical/Clarinet.md): the kit's clarinet, with a vibrato that is off until its macro opens it. Listen for: the reed's attack (about 150 ms) and the hollow low register. Measured: -15.5 LUFS, -10.2 dBTP; at C4 the third harmonic is 8 dB under the first and the evens 35 dB under. It is kept poly; in mono a legato jump gave an 8 dB click.
+* **Bass Clarinet CL**: pitch -12. Measured: -16.0 LUFS, -7.3 dBTP; C2 to C5 within 2 cents.
+* **Blown Bars CL**: the reed on a bar part, a steady near-sine. Listen for: whether it reads as an organ-like tone. Measured: -15.1 LUFS, -9.3 dBTP.
+* **Breathy Clarinet CL**: reed noise 0.2. Measured: -15.9 LUFS, -9.9 dBTP.
+* **Flute CL** (tutorials/physical/Flute.md): the kit's flute with ±0.08 semitone vibrato at 5 Hz. Listen for: breath and attack. Measured: -15.8 LUFS, -10.0 dBTP; C4 to C6 within 4 cents.
+* **Pan Flute CL**: jet offset 0.1, cutoff 16. Measured: -16.1 LUFS, -7.7 dBTP; evens 34 to 37 dB under at C4.
+* **Piccolo CL**: pitch +12. Measured: -15.3 LUFS, -10.2 dBTP.
+* **Soft Flute CL**: jet 0.35. Measured: -15.2 LUFS, -10.1 dBTP; the third harmonic is 21 dB under the first at C5.
+* **Chalumeau CL** (tutorials/physical/Chalumeau.md): a breath (reed) into a closed tube in a loop, with bell and decay laws by key and velocity to dB. Listen for: against Clarinet CL. Measured: -15.9 LUFS, -10.8 dBTP; A1 to C6 within 2 cents with peaks within 2 dB. C7 does not speak.
+* **Low Chalumeau CL**: the bore an octave down. Measured: -16.6 LUFS, -9.7 dBTP.
+* **Pan Pipes CL**: a jet on an open bore, with a tuning law by key on both bore and jet. Listen for: the pitch at C3, which wavers during its attack. Measured: -15.9 LUFS, -6.6 dBTP; C3 to C6 within 3 cents.
+* **Bright Chalumeau CL**: bell law doubled. Measured: -16.1 LUFS, -9.7 dBTP.
+* **Solo Cello CL** (tutorials/physical/Solo Cello.md): the kit's bowed string, with a vibrato that swells in by envelope (±0.12 semitones over 0.6 s) and a ponticello macro (bow point 0.127 to 0.07). Listen for: the bow's scrape at the start, and the vibrato. Measured: -16.5 LUFS, -10.0 dBTP.
+* **Solo Violin CL**: body at 280 Hz and vibrato at 6 Hz. Measured: -16.0 LUFS, -8.6 dBTP; C3 centroid 600 Hz against the cello's 430.
+* **Pizzicato Cello CL**: pluck exciter; checked on the pluck phrase. Measured: -16.5 LUFS, -4.4 dBTP.
+* **Col Legno Cello CL**: round hammer at 3000 and 8000 Hz. Measured: -20.0 LUFS, -4.2 dBTP.
+* **Kalimba CL** (tutorials/physical/Kalimba.md): a mallet into a tine resonator struck at 0.7, plus a shared 3-mode box at 240 Hz. Listen for: the 6.27 overtone, and whether the boom near C4 (4 dB over G4) is too much. Measured: -16.1 LUFS, -4.6 dBTP.
+* **Music Box CL**: +24 semitones with a hard pluck. Measured: -16.4 LUFS, -7.8 dBTP.
+* **Mbira Buzz CL**: band-passed noise gated by a level follower of the voice sum, about 26 dB under the partials. Listen for: a rattle that follows the notes and does not hiss on its own. Measured: -17.2 LUFS, -4.7 dBTP.
+* **Bright Kalimba CL**: nail at 6000 Hz, struck at 0.85. Measured: -16.4 LUFS, -4.9 dBTP.
+* **Classical Guitar CL** (tutorials/pluck/Classical Guitar.md): a mallet into a string plucked at 0.13, with a damper, decay by key, and a shared plate body at 98 Hz. Listen for: the pluck-position macro (centroid 1000 to 660 Hz), and whether the body sounds like a box. Measured: -16.2 LUFS, -4.2 dBTP; E2 to E5 peaks within 1.5 dB.
+* **Steel-String Guitar CL**: harder pick, slight stiffness, longer top decay. Measured: -17.3 LUFS, -4.0 dBTP.
+* **Banjo CL**: membrane body at 300 Hz, as loud as the strings. Measured: -19.2 LUFS, -4.1 dBTP.
+* **Koto CL**: plucked at 0.06, undamped, bar body. Measured: -16.9 LUFS, -4.2 dBTP.
+* **Concert Harp CL** (tutorials/pluck/Concert Harp.md): the piano kit turned into a harp by its settings (pluck, one string, no dampers, plate body). Listen for: evenness and the near-the-board macro (centroid 690 to 1030 Hz). Measured: -16.2 LUFS, -5.8 dBTP; C2 to C7 within 6 cents and 2.3 dB.
+* **Harpsichord CL**: two strings, quill at 0.1, dampers on every key, 3 dB dynamics. Measured: -18.3 LUFS, -3.5 dBTP; at C4 harmonics 2 to 7 level with the first or above.
+* **Hammered Dulcimer CL**: round hammer, two strings 0.05 apart, undamped. Measured: -17.1 LUFS, -4.8 dBTP.
+* **Clavichord CL**: round hammer at the string's end, 24 dB dynamics. Measured: -19.2 LUFS, -4.2 dBTP.

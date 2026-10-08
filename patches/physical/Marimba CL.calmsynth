@@ -1,0 +1,387 @@
+{
+  "calmsynth": 5,
+  "name": "Marimba",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "instrument kit",
+      "name": "marimba",
+      "voicing": "per_voice",
+      "settings": {
+        "body": "none",
+        "dampers to": 0,
+        "exciter": "round hammer",
+        "part": "bar",
+        "part modes": 24,
+        "preset": "marimba",
+        "sympathetic": false,
+        "tubes": true
+      },
+      "rests": {
+        "bass bell": 1500.0,
+        "bass damped decay": 0.10000000149011612,
+        "bass decay": 1.5,
+        "bass give": 0.6299999952316284,
+        "bass hardness": 1000.0,
+        "bass level": 0.0,
+        "bass pickup point": 0.30000001192092896,
+        "bass prompt decay": 20.0,
+        "bass stiffness": 0.0,
+        "bass strike point": 0.44999998807907104,
+        "bass top decay": 0.6000000238418579,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "damper noise": -60.0,
+        "detune": 0.02500000037252903,
+        "dynamics": 14.0,
+        "force": 0.5,
+        "jet": 0.5,
+        "jet cutoff": 1.0,
+        "jet offset": 0.20000000298023224,
+        "knock": -60.0,
+        "noise": 0.019999999552965164,
+        "pitch": 0.0,
+        "pressure": 0.699999988079071,
+        "soundboard coincidence": 1500.0,
+        "soundboard decay": 0.4000000059604645,
+        "soundboard frequency": 50.0,
+        "soundboard level": 0.0,
+        "soundboard pickup point": 0.6499999761581421,
+        "soundboard strike point": 0.30000001192092896,
+        "soundboard strings level": -60.0,
+        "soundboard top decay": 0.15000000596046448,
+        "soundboard width": 1.0,
+        "spacing": 0.0,
+        "stiffening": 1.0,
+        "sympathetic level": 0.0,
+        "treble bell": 1500.0,
+        "treble damped decay": 0.10000000149011612,
+        "treble decay": 0.30000001192092896,
+        "treble give": 1.6200000047683716,
+        "treble hardness": 4000.0,
+        "treble level": 0.0,
+        "treble pickup point": 0.30000001192092896,
+        "treble prompt decay": 1.2000000476837158,
+        "treble stiffness": 0.0,
+        "treble strike point": 0.44999998807907104,
+        "treble top decay": 0.15000000596046448,
+        "tube decay": 0.25,
+        "tube level": 6.0,
+        "velocity": 0.5,
+        "width": 0.5
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 10.600000381469727
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 1.600000023841858,
+        "mix": 0.11999999731779099,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.012000000104308128,
+        "top decay": 0.800000011920929
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "yarn",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -750.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2800.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "yarn lift",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.30000001192092896,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 2.5,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "marimba",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "level",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "yarn",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "marimba",
+        "bass hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "yarn",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "marimba",
+        "treble hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "yarn",
+        "value"
+      ],
+      "to": [
+        "yarn lift",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "yarn lift",
+        "modulation"
+      ],
+      "to": [
+        "level",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

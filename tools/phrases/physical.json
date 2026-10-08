@@ -1,0 +1,4 @@
+{
+  "patches/physical/Xylophone CL.calmsynth": "C4:0.25 E4:0.25 G4:0.25 C5:0.25 G4:0.25 E4:0.25 C4:0.5 C4:0.25 E4:0.25 G4:0.25 C5:1",
+  "patches/physical/Pizzicato Cello CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75"
+}
