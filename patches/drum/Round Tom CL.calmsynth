@@ -31,7 +31,7 @@
       "settings": {},
       "rests": {
         "amplitude": 0.25,
-        "dB": 7.0
+        "dB": 9.600000381469727
       }
     },
     {
@@ -101,7 +101,8 @@
       "name": "ring",
       "voicing": "global",
       "settings": {
-        "macro": 1
+        "macro": 1,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -136,7 +137,8 @@
       "name": "bend",
       "voicing": "global",
       "settings": {
-        "macro": 2
+        "macro": 2,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -145,7 +147,8 @@
       "name": "room amount",
       "voicing": "global",
       "settings": {
-        "macro": 4
+        "macro": 4,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -278,7 +281,8 @@
       "name": "stick amount",
       "voicing": "global",
       "settings": {
-        "macro": 3
+        "macro": 3,
+        "range": "0 to 1"
       },
       "rests": {}
     },

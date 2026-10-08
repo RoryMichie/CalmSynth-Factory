@@ -30,6 +30,7 @@
       "name": "metal 1",
       "voicing": "per_voice",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -68,6 +69,7 @@
       "name": "metal 2",
       "voicing": "global",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -83,6 +85,7 @@
       "name": "metal 3",
       "voicing": "global",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -98,6 +101,7 @@
       "name": "metal 4",
       "voicing": "global",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -113,6 +117,7 @@
       "name": "metal 5",
       "voicing": "global",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -128,6 +133,7 @@
       "name": "metal 6",
       "voicing": "global",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 0.0,
         "retrigger": "free running",
         "shape": "square"
@@ -224,7 +230,8 @@
       "name": "open",
       "voicing": "global",
       "settings": {
-        "macro": 1
+        "macro": 1,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -246,7 +253,8 @@
       "name": "bright",
       "voicing": "global",
       "settings": {
-        "macro": 2
+        "macro": 2,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -281,7 +289,8 @@
       "name": "sizzle amount",
       "voicing": "global",
       "settings": {
-        "macro": 3
+        "macro": 3,
+        "range": "0 to 1"
       },
       "rests": {}
     },

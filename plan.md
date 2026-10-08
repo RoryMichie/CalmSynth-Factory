@@ -14,7 +14,7 @@ There is no ceiling on numbers. A session aims high and the listening pass keeps
 * patches/<category>/, as the README has them. A tutorial's patch and its family live here with everyone else's.
 * wavetables/, formula tables and tables cut from our own renders.
 * demos/, local renders for the listening pass; gitignored.
-* tools/, the check tool and the tutorial runner.
+* tools/, the check tool (check.py), the tutorial runner (tutorial.py), and demos (demo.py), each saying how it is used at its head. tools/provenance/ records where each embedded table and sample came from, a file per category so agents working at once never write one file; tools/phrases/ gives a patch a phrase of its own where its folder's does not suit it; tools/held.json lists other authors' patches whose problems are theirs to settle.
 * review.md, what is built and not yet heard: one line a patch, what to listen for, what was measured.
 
 ## 3. What a tutorial is

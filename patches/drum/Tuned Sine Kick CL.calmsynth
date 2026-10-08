@@ -30,6 +30,7 @@
       "name": "body",
       "voicing": "per_voice",
       "settings": {
+        "edge smoothing": "smooth",
         "key tracking": 1.0,
         "retrigger": "free running",
         "shape": "sine"
@@ -47,7 +48,7 @@
       "settings": {},
       "rests": {
         "amplitude": 0.25,
-        "dB": 4.0
+        "dB": 1.2000000476837158
       }
     },
     {
@@ -283,7 +284,8 @@
       "name": "sweep",
       "voicing": "global",
       "settings": {
-        "macro": 1
+        "macro": 1,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -305,7 +307,8 @@
       "name": "decay",
       "voicing": "global",
       "settings": {
-        "macro": 2
+        "macro": 2,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -327,7 +330,8 @@
       "name": "click amount",
       "voicing": "global",
       "settings": {
-        "macro": 3
+        "macro": 3,
+        "range": "0 to 1"
       },
       "rests": {}
     },
@@ -349,7 +353,8 @@
       "name": "drive amount",
       "voicing": "global",
       "settings": {
-        "macro": 4
+        "macro": 4,
+        "range": "0 to 1"
       },
       "rests": {}
     },
