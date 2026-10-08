@@ -5,6 +5,7 @@ against the patches it ships.
     python tools/tutorial.py <tutorial.md>... only these
     python tools/tutorial.py --write <tutorial.md>...
                                               writes the patches the steps make
+    python tools/tutorial.py --no-apart ...   without measuring variations
     python tools/tutorial.py --demo <tutorial.md>...
                                               and renders the working patch
                                               after every block, to
@@ -23,6 +24,15 @@ run on one working patch, which starts as `calmsynth new` makes it:
 * `render`, `analyze`, `show`, and the other commands that change nothing are
   for the reader and are passed over.
 * Every other line is an edit, run by `calmsynth batch`.
+
+A patch saved after a `load` is a variation, and is measured against the
+patch it was loaded from: both play the folder's phrase (tools/check.py),
+and `calmsynth differ` says how far apart they are heard, in dB on average.
+Under 4 dB a variation is said to be near its parent, as a variation heard
+as its parent measured 0 to 1.7 and one heard as different 3.7. It is a
+warning, not a failure, and dB is not everything: a variation that only
+transposes measures far from its parent and still sounds like it.
+--no-apart passes this over.
 
 Paths are from the repository's root. Exits 1 where any tutorial differs.
 """
@@ -48,6 +58,7 @@ READING = {"render", "analyze", "show", "describe", "sweep", "partials", "moveme
            "compare", "differ", "kinds", "play", "stop", "fit", "instances", "recent",
            "help"}
 LEFT_OUT = ("name", "author", "author_tag")
+NEAR = 4.0
 
 
 def run(*args):
@@ -56,6 +67,19 @@ def run(*args):
     if done.returncode != 0:
         raise RuntimeError(f"calmsynth {' '.join(args)}:\n{done.stdout.strip()}\n{done.stderr.strip()}")
     return done.stdout
+
+
+def heard_apart(parent, patch, target, work):
+    """How far apart a variation and its parent are heard, in dB on average,
+    over the phrase the check plays for the variation."""
+    import check
+    phrase = check.phrase_for(target)
+    a, b = os.path.join(work, "variation.wav"), os.path.join(work, "parent.wav")
+    run("--patch", patch, "render", "--out", a, "--notes", phrase)
+    run("--patch", parent, "render", "--out", b, "--notes", phrase)
+    found = re.search(r"([\d.]+) dB apart on average where either is heard",
+                      run("differ", a, "--against", b))
+    return float(found.group(1)) if found else None
 
 
 def blocks(path):
@@ -121,11 +145,12 @@ def differences(made, shipped, where=""):
     return []
 
 
-def replay(tutorial, write, demo=False):
+def replay(tutorial, write, demo=False, measure=True):
     rel = os.path.relpath(tutorial, ROOT).replace("\\", "/")
     work = tempfile.mkdtemp(prefix="calmsynth-tutorial-")
     patch = os.path.join(work, "working.calmsynth")
-    edits, problems, saved = [], [], []
+    edits, problems, saved, distances = [], [], [], []
+    parent = None
 
     def flush():
         if not edits:
@@ -162,11 +187,15 @@ def replay(tutorial, write, demo=False):
                 flush()
             if command == "new":
                 run("new", patch, "--force")
+                parent = None
             elif command == "load":
                 shutil.copyfile(os.path.join(ROOT, words[1]), patch)
+                parent = words[1]
             elif command == "save":
                 target = words[1]
                 full = os.path.join(ROOT, target)
+                if measure and parent:
+                    distances.append((target, parent, heard_apart(os.path.join(ROOT, parent), patch, target, work)))
                 if write:
                     stem = os.path.splitext(os.path.basename(target))[0]
                     name, _, tag = stem.rpartition(" ")
@@ -194,25 +223,34 @@ def replay(tutorial, write, demo=False):
         problems.append(str(e))
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    return rel, saved, problems
+    return rel, saved, problems, distances
 
 
 def main(argv):
     write = demo = False
-    while argv and argv[0] in ("--write", "--demo"):
+    measure = True
+    while argv and argv[0] in ("--write", "--demo", "--no-apart"):
         write |= argv[0] == "--write"
         demo |= argv[0] == "--demo"
+        measure &= argv[0] != "--no-apart"
         argv = argv[1:]
     paths = argv or sorted(
         os.path.join(d, f) for d, _, fs in os.walk(os.path.join(ROOT, "tutorials"))
         for f in fs if f.endswith(".md"))
     failed = 0
     for path in paths:
-        rel, saved, problems = replay(path, write, demo)
+        rel, saved, problems, distances = replay(path, write, demo, measure)
         verb = "wrote" if write else "matches"
         print(f"{'FAIL' if problems else 'pass'}: {rel}" + (f", {verb} {len(saved)} patches" if saved else ""))
         for p in problems:
             print(f"  {p}")
+        for target, parent, db in distances:
+            name, of = os.path.basename(target), os.path.basename(parent)
+            if db is None:
+                print(f"  {name}: differ said nothing of how far it is from {of}")
+            else:
+                near = f"near its parent, under {NEAR:.0f} dB: " if db < NEAR else ""
+                print(f"  {near}{name} is {db:.1f} dB from {of}")
         failed += bool(problems)
     print(f"{len(paths) - failed} of {len(paths)} pass")
     return 1 if failed else 0
