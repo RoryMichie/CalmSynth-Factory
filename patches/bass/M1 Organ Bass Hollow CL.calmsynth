@@ -1,0 +1,410 @@
+{
+  "calmsynth": 5,
+  "name": "M1 Organ Bass Hollow",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "retrigger",
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 1.0
+      }
+    },
+    {
+      "kind": "classic FM kit",
+      "name": "drawbars",
+      "voicing": "per_voice",
+      "settings": {
+        "operator 1 destination": "output",
+        "operator 1 feedback from": "itself",
+        "operator 1 fixed": false,
+        "operator 1 wave": "sine",
+        "operator 2 destination": "output",
+        "operator 2 feedback from": "itself",
+        "operator 2 fixed": false,
+        "operator 2 wave": "sine",
+        "operator 3 destination": "output",
+        "operator 3 feedback from": "itself",
+        "operator 3 fixed": false,
+        "operator 3 wave": "sine",
+        "operator 4 destination": "output",
+        "operator 4 feedback from": "itself",
+        "operator 4 fixed": false,
+        "operator 4 wave": "sine",
+        "operators": 4,
+        "retrigger": "every note"
+      },
+      "rests": {
+        "operator 1 feedback": 0.0,
+        "operator 1 frequency": 440.0,
+        "operator 1 index": 1.0,
+        "operator 1 phase": 0.0,
+        "operator 1 ratio": 1.0,
+        "operator 2 feedback": 0.0,
+        "operator 2 frequency": 440.0,
+        "operator 2 index": 0.30000001192092896,
+        "operator 2 phase": 0.0,
+        "operator 2 ratio": 5.0,
+        "operator 3 feedback": 0.0,
+        "operator 3 frequency": 440.0,
+        "operator 3 index": 0.5,
+        "operator 3 phase": 0.0,
+        "operator 3 ratio": 3.0,
+        "operator 4 feedback": 0.0,
+        "operator 4 frequency": 440.0,
+        "operator 4 index": 0.0,
+        "operator 4 phase": 0.0,
+        "operator 4 ratio": 4.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0020000000949949026,
+        "attack halfway": 0.5,
+        "decay": 0.3499999940395355,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.05999999865889549,
+        "release halfway": 0.5,
+        "sustain": 0.6499999761581421
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "percussion env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0,
+        "attack halfway": 0.5,
+        "decay": 0.30000001192092896,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "percussion depth",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.800000011920929,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.0,
+        "minimum": -6.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "punch",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.699999988079071,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "bright",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "hold",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.3499999940395355,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drawbars",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "percussion env",
+        "level"
+      ],
+      "to": [
+        "percussion depth",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "percussion depth",
+        "modulation"
+      ],
+      "to": [
+        "drawbars",
+        "operator 3 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "punch",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "percussion depth",
+        "maximum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bright",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "drawbars",
+        "operator 4 index"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hold",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "amp env",
+        "sustain"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

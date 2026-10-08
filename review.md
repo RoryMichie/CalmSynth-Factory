@@ -45,3 +45,44 @@ Every table here is made by formula in its tutorial and registered in tools/prov
 * **Chip Jump CL**: one segment, fast start, 0 to 12 semitones in 0.25 s, from C5. Measured: -16.3 LUFS, -4.1 dBTP; pitch tapped 523 Hz rising to 1041 Hz by 0.2 s.
 * **Chip Power Up CL**: the steps curve, 12 steps of 2 semitones over 0.6 s. Listen for: a whole-tone run upward; the reach macro makes the steps uneven fractions of a semitone, which may or may not be wanted. Measured: -16.1 LUFS, -5.5 dBTP; pitch tapped stepping every 50 ms, 261.6 to 1047 Hz.
 * **Chip Fall CL**: slow start and end, 36 semitones down over 1 s. Measured: -16.4 LUFS, -7.0 dBTP.
+
+## 3. Synthesis essentials
+
+Nine tutorials, one idea each, with families. Where a macro's notes say "no heard change", the check's measures (loudness, peak, centroid over the phrase) miss what the macro does: a gust rate, a roll, a reverb tail, a decay longer than the phrase's notes. Those are said below.
+
+* **Sine Pluck CL** (tutorials/pluck/Sine Pluck.md): a sine whose pitch falls from 36 semitones up to the note in about 15 ms (exponential, 60 dB in 0.03 s), heard as a click; velocity sets the sweep's height (12 to 42 semitones). Listen for: a click with a pitch to it at every note, not a sweep; the soft notes rounder. Measured: -16.1 LUFS short-term, -6.6 dBTP; the pitch tap reads 2093 Hz at the onset, 322 Hz at 10 ms, the note by 50 ms.
+* **Sine Pluck Pew CL**: the pitch envelope 0.2 s. Listen for: an audible downward "pew". Measured: -15.6 LUFS, -6.0 dBTP.
+* **Sine Pluck Triangle CL**: a triangle in place of the sine. Listen for: a hollow, toy-xylophone body. Measured: -16.8 LUFS, -6.0 dBTP.
+* **Sine Pluck Long CL**: decay 3 s. Listen for: chords ringing into each other without mud. Measured: -15.7 LUFS, -7.5 dBTP.
+* **DX Marimba CL** (tutorials/key/DX Marimba.md): a classic FM kit, carrier 1, a modulator at 3.5 for the strike (index 1.5 plus velocity, falling 60 dB in 0.25 s), and a third operator at 4 as the bar's tuned overtone. Listen for: a woody knock at the strike, then a clean tone; whether the 2.5 and 4.5 sidebands read as wood or as clang. Measured: -16.5 LUFS, -6.8 dBTP (on the pluck phrase, tools/phrases/essentials.json); partials at 2.5 and 4.5 times the note 2 dB under the fundamental at the strike, gone (60 dB) in 0.26 s.
+* **DX Vibes CL**: bar 5 s, overtone 2 s, a lighter strike. Listen for: sustain and a soft attack. Measured: -15.9 LUFS, -7.6 dBTP; its ring macro is not heard on the check's quarter-second notes.
+* **DX Kalimba CL**: overtone at 6, strike at 5.5. Listen for: a thumb-piano tine. Measured: -15.0 LUFS, -6.3 dBTP.
+* **DX Glockenspiel CL**: up an octave, overtone at 2.76, bar 3 s. Listen for: steel bars, whether 2.76 sounds right. Measured: -15.7 LUFS, -7.3 dBTP.
+* **Feedback FM Bass CL** (tutorials/bass/Feedback FM Bass.md): one operator whose self-feedback peaks at 1.6 radians and settles to 0.15 of it in about a quarter of a second: a saw's bite closing to a near sine, with no filter. Listen for: a filter-envelope pluck made without a filter. Measured: -14.7 LUFS, -10.5 dBTP; at C2, feedback 1.6 gives harmonics 2, 5, 10 at -7, -17, -24 dB (a saw's -6, -14, -20); past about 2.2 the operator turns to noise.
+* **Feedback FM Bass Sub CL**: a sine an octave under. Listen for: weight without mud. Measured: -16.0 LUFS, -10.2 dBTP.
+* **Feedback FM Bass Pluck CL**: no sustain. Listen for: room between notes. Measured: -16.6 LUFS, -5.7 dBTP; its bite macro (feedback sustain) is barely measured as the note dies.
+* **Feedback FM Bass Grit CL**: feedback resting at 0.9, the envelope to the edge of noise. Listen for: a buzzing sustain and a frayed attack; whether the fray is too much. Measured: -14.6 LUFS, -10.6 dBTP.
+* **FM Nylon Guitar CL** (tutorials/pluck/FM Nylon Guitar.md): carrier, a 1:1 modulator with feedback 0.5 whose index envelope falls in 2.5 s while the level falls in 3 s, and a 3:1 pick. Listen for: bright to round over each note, like a plucked string; the pick's click. Measured: -17.1 LUFS, -5.3 dBTP; at E3 the centroid is about 1 kHz for 0.2 s, 750 Hz at 0.3 s, 330 Hz at 0.5 s, 190 Hz after. The bright macro adds up to 5 dB of loudness, as the K-weighting hears the upper harmonics.
+* **FM Steel Guitar CL**: brighter and longer. Measured: -16.5 LUFS, -6.8 dBTP.
+* **FM Muted Guitar CL**: string 0.5 s, softer pick, ring macro to 0.6 s. Listen for: a palm-muted chug. Measured: -20.4 LUFS, -4.4 dBTP, held down by its true peak (crest 16 dB).
+* **FM Harp CL**: no pick, string 6 s. Measured: -16.4 LUFS, -5.6 dBTP.
+* **M1 Organ Bass CL** (tutorials/bass/M1 Organ Bass.md): four operators sent to the output as drawbars at harmonics 1, 2, 3, 4, the third struck as percussion (60 dB in 0.3 s), amplitude falling to 0.65. Listen for: the house organ bass's bonk; whether it wants the M1's rotary sound (a chorus was tried and left off: it cancelled the lowest notes by 4 dB). Measured: -15.2 LUFS, -6.0 dBTP.
+* **M1 Organ Bass Sub CL**: a 16-foot in place of the 2-foot. Measured: -16.2 LUFS, -6.8 dBTP.
+* **M1 Organ Bass Hollow CL**: harmonics 1, 3, 5. Listen for: a woody, clarinet-like bass. Measured: -14.9 LUFS, -6.5 dBTP.
+* **M1 Organ Stab CL** (patches/key): polyphonic, with a chorus. Listen for: house organ chords. Measured: -17.6 LUFS, -5.7 dBTP.
+* **Sync Sweep Bass CL** (tutorials/bass/Sync Sweep Bass.md): a wavetable saw hard-synced to a second wavetable oscillator, whose sine is also the sub; the synced oscillator's pitch falls from 29 to 5 semitones above the note (60 dB in 0.25 s). Listen for: a "yow" at every note; whether the sub sits right. Measured: -15.4 LUFS, -8.4 dBTP. Written as a bass because tutorials/lead/Jupiter Sync Lead.md (classic analog) already makes the sync lead.
+* **Sync Rise Bass CL**: the sweep rising over 0.2 s and held. Listen for: "wow" in place of "yow". Measured: -16.4 LUFS, -9.9 dBTP; its yow macro (the decay) does nothing here, the sweep being an attack.
+* **Sync Sweep Bass Glide CL**: mono glide 60 ms. Measured: as Sync Sweep Bass, -15.4 LUFS, -8.4 dBTP: the check's phrase has no overlapping notes, so it is heard only legato.
+* **Sync Sweep Bass Deep CL**: rests at 7 semitones, sweeps from 3 octaves up. Measured: -15.0 LUFS, -7.6 dBTP.
+* **Ring Mod Bell CL** (tutorials/key/Ring Mod Bell.md): a sine times a sine at 2.76 times the note by a gain's amplitude, with the note itself beside it; the ring's partials fall 60 dB in 1.4 s, the note in 5. Listen for: a bell's sour metal over a clear pitch. Measured: -17.4 LUFS, -5.8 dBTP; at C4, partials at 1, 1.761, and 3.761 times the note, the upper two 6.4 dB under.
+* **Ring Mod Gong CL**: the modulator at the square root of two, 10 s. Listen for: the hum at 0.41 times the note. Measured: -16.1 LUFS, -4.7 dBTP.
+* **Ring Mod Glass CL**: partials at 2.5 and 4.5. Measured: -17.3 LUFS, -6.1 dBTP.
+* **Ring Mod Sweet Bell CL**: amplitude modulation (0 to 1) in place of ring. Listen for: rounder, closer to a vibraphone. Measured: -17.1 LUFS, -5.8 dBTP.
+* **Noise Wind CL** (tutorials/fx/Noise Wind.md): pink noise through a key-tracked band pass, Q 5, moved by LFOs at 0.13 and 0.37 Hz, the slower also on the level. Listen for: gusts that do not repeat, and the pitch following the key. Measured on C4 held 8 s (tools/phrases/essentials.json): -15.7 LUFS, -4.3 dBTP. Pink, not white, so the pitch macro does not make it louder; white had gained 5.6 dB over the macro. The howl macro's dB rise is set to cancel the narrower band's loss (within 1 dB). The storm macro's change, the gusts' rate, is not in the check's measures.
+* **Noise Wind Howl CL**: Q 15. Listen for: a whistling chimney. Measured: -18.0 LUFS, -6.1 dBTP.
+* **Noise Surf CL**: brown noise, Q 0.7, one wave in 10 s. Listen for: surf, not wind. Measured: -15.5 LUFS, -5.3 dBTP.
+* **Noise Wind Storm CL**: LFOs at 0.4 and 1.1 Hz. Measured: -17.1 LUFS, -4.1 dBTP.
+* **Filter FM Growl CL** (tutorials/bass/Filter FM Growl.md): a saw through a state-variable low pass at 500 Hz, Q 4, its cutoff swung 450 Hz either way by a sine at 20 cents short of half the note. Listen for: a growl under the note that rolls slowly; whether the roll is too slow in the low octave. Measured: -16.3 LUFS, -5.5 dBTP; at C2, the pitch wavers at 0.76 Hz and the centroid moves 1.27 octaves. The roll macro's change is a rate, not in the check's measures.
+* **Filter FM Buzz CL**: the modulator at the note. Listen for: a buzz on the note, no growl. Measured: -16.3 LUFS, -5.5 dBTP; harmonics 10 to 13 at about -11 dB where the still filter leaves them at -18 to -28.
+* **Filter FM Snarl CL**: the modulator at 7.2 semitones. Measured: -15.9 LUFS, -5.0 dBTP.
+* **Filter FM Growl Pluck CL**: no sustain. Measured: -20.4 LUFS, -3.2 dBTP, held down by its true peak (crest 17 dB).

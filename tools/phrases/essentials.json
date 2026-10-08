@@ -1,0 +1,10 @@
+{
+  "patches/key/DX Marimba CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75",
+  "patches/key/DX Vibes CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75",
+  "patches/key/DX Kalimba CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75",
+  "patches/key/DX Glockenspiel CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75",
+  "patches/fx/Noise Wind CL.calmsynth": "C4:8",
+  "patches/fx/Noise Wind Howl CL.calmsynth": "C4:8",
+  "patches/fx/Noise Surf CL.calmsynth": "C4:8",
+  "patches/fx/Noise Wind Storm CL.calmsynth": "C4:8"
+}
