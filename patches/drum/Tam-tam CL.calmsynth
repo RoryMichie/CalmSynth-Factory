@@ -1,0 +1,607 @@
+{
+  "calmsynth": 5,
+  "name": "Tam-tam",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "retrigger",
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 1.0
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "beater",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "felt"
+      },
+      "rests": {
+        "amplitude": 4.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 12.0,
+        "give": 1.0,
+        "hardness": 200.0,
+        "noise": 0.0,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "gong",
+      "voicing": "per_voice",
+      "settings": {
+        "aspect": 1.5,
+        "damper": false,
+        "key tracking": false,
+        "kind": "plate",
+        "level formula": "1 / sqrt(n)",
+        "modes": 768
+      },
+      "rests": {
+        "damped decay": 0.20000000298023224,
+        "damper point": 0.5,
+        "decay": 15.0,
+        "frequency": 30.0,
+        "inharmonicity": 0.0,
+        "pickup point": 0.20000000298023224,
+        "pitch": 0.0,
+        "strike point": 0.44999998807907104,
+        "top decay": 5.0
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "shimmer",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "white",
+        "stereo": true
+      },
+      "rests": {}
+    },
+    {
+      "kind": "filter",
+      "name": "shimmer tone",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "high pass"
+      },
+      "rests": {
+        "Q": 0.7071067690849304,
+        "cutoff": 1500.0
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "bloom",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 10.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "bloom env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "one-shot",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 1.2000000476837158,
+        "attack halfway": 0.5,
+        "decay": 6.0,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "classic reverb",
+      "name": "hall",
+      "voicing": "global",
+      "settings": {
+        "shape": "type 1",
+        "size": 1.0
+      },
+      "rests": {
+        "damping": 12000.0,
+        "decay": 2.5,
+        "high cut": 28000.0,
+        "low cut": 110.0,
+        "mix": 0.10000000149011612,
+        "peak frequency": 440.0,
+        "peak gain": 0.0,
+        "pre-delay": 0.0625,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "bloom amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 8.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "bloom level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -7.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "ring",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "ring length",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 15.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "ring top",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 5.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "hall amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.30000001192092896,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 3.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "hall level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "beater",
+        "audio"
+      ],
+      "to": [
+        "gong",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "gong",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "shimmer tone",
+        "audio"
+      ],
+      "to": [
+        "gong",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "shimmer",
+        "audio"
+      ],
+      "to": [
+        "bloom",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bloom",
+        "audio"
+      ],
+      "to": [
+        "shimmer tone",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bloom env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "bloom",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "bloom",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "hall",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bloom amount",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "bloom",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bloom amount",
+        "value"
+      ],
+      "to": [
+        "bloom level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "bloom level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "ring length",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring length",
+        "modulation"
+      ],
+      "to": [
+        "gong",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "ring top",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring top",
+        "modulation"
+      ],
+      "to": [
+        "gong",
+        "top decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall amount",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "hall",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall amount",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "hall",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall amount",
+        "value"
+      ],
+      "to": [
+        "hall level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hall level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

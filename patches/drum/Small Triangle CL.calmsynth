@@ -1,0 +1,405 @@
+{
+  "calmsynth": 5,
+  "name": "Small Triangle",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "retrigger",
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 6.5
+      }
+    },
+    {
+      "kind": "mallet",
+      "name": "beater",
+      "voicing": "per_voice",
+      "settings": {
+        "blow": "round"
+      },
+      "rests": {
+        "amplitude": 4.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "dynamics": 12.0,
+        "give": 1.0,
+        "hardness": 12000.0,
+        "noise": 0.10000000149011612,
+        "stiffening": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "resonator",
+      "name": "triangle",
+      "voicing": "per_voice",
+      "settings": {
+        "damper": true,
+        "key tracking": false,
+        "kind": "formula",
+        "level formula": "min(1, n / 8) / sqrt(n)",
+        "modes": 64,
+        "ratio formula": "n ^ 1.05 + 0.25 * rand"
+      },
+      "rests": {
+        "damped decay": 0.07999999821186066,
+        "damper point": 0.5,
+        "decay": 3.5,
+        "frequency": 1000.0,
+        "inharmonicity": 0.0,
+        "pickup point": 0.75,
+        "pitch": 0.0,
+        "strike point": 0.30000001192092896,
+        "top decay": 2.0
+      }
+    },
+    {
+      "kind": "classic reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "shape": "type 1",
+        "size": 1.0
+      },
+      "rests": {
+        "damping": 12000.0,
+        "decay": 1.2000000476837158,
+        "high cut": 28000.0,
+        "low cut": 110.0,
+        "mix": 0.07999999821186066,
+        "peak frequency": 440.0,
+        "peak gain": 0.0,
+        "pre-delay": 0.0625,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "ring",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "ring length",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "ring top",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "hand",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "room amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.30000001192092896,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "room level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "beater",
+        "audio"
+      ],
+      "to": [
+        "triangle",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "triangle",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "ring length",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring length",
+        "modulation"
+      ],
+      "to": [
+        "triangle",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring",
+        "value"
+      ],
+      "to": [
+        "ring top",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "ring top",
+        "modulation"
+      ],
+      "to": [
+        "triangle",
+        "top decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hand",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "triangle",
+        "damped decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room amount",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room amount",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room amount",
+        "value"
+      ],
+      "to": [
+        "room level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
