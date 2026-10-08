@@ -1,0 +1,532 @@
+{
+  "calmsynth": 5,
+  "name": "Overtone Melody",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "voices": 1,
+  "mono": "glide",
+  "glide": {
+    "by": "time",
+    "time": 0.2,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "VA1",
+      "voicing": "per_voice",
+      "settings": {
+        "edge smoothing": "smooth",
+        "key tracking": 1.0,
+        "retrigger": "every note",
+        "shape": "saw"
+      },
+      "rests": {
+        "frequency": 440.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 11.5
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.30000001192092896,
+        "attack halfway": 0.5,
+        "decay": 0.30000001192092896,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.800000011920929,
+        "release halfway": 0.5,
+        "sustain": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "formant filter",
+      "name": "mouth",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "shift": 0.0,
+        "vowel": 3.5
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "whistle level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 6.0
+      }
+    },
+    {
+      "kind": "filter",
+      "name": "whistle",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 1.0,
+        "response": "band pass"
+      },
+      "rests": {
+        "Q": 25.0,
+        "cutoff": 0.0
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "reverb1",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 2.5,
+        "mix": 0.15000000596046448,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.019999999552965164,
+        "top decay": 0.800000011920929
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.0,
+        "minimum": -9.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "tongue speed",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "macro",
+      "name": "whistle amount",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.30000001192092896,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "sample and hold",
+      "name": "melody",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "source": "random",
+        "stereo": false
+      },
+      "rests": {
+        "frequency": 2.0,
+        "phase": 0.0,
+        "pitch": 0.0
+      },
+      "tempo_sync": true
+    },
+    {
+      "kind": "function",
+      "name": "harmonic",
+      "voicing": "follow",
+      "settings": {
+        "formula": "440 * round(6 + 6 * x)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 5280.0,
+        "lowest": 2640.0
+      },
+      "rests": {
+        "maximum": 5280.0,
+        "minimum": 2640.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "VA1",
+        "audio"
+      ],
+      "to": [
+        "mouth",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mouth",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "whistle level",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "whistle",
+        "audio"
+      ],
+      "to": [
+        "whistle level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "VA1",
+        "audio"
+      ],
+      "to": [
+        "whistle",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "reverb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "reverb1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "velocity"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "whistle amount",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "whistle level",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "reverb1",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "melody",
+        "audio"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "harmonic",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "harmonic",
+        "out"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "whistle",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tongue speed",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "melody",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
