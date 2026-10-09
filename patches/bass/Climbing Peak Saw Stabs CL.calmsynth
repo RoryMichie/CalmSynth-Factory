@@ -1,6 +1,6 @@
 {
   "calmsynth": 5,
-  "name": "Colour Bass Triplet",
+  "name": "Climbing Peak Saw Stabs",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
   "voices": 16,
@@ -31,7 +31,7 @@
       "settings": {},
       "rests": {
         "amplitude": 0.25,
-        "dB": 4.0
+        "dB": 7.0
       }
     },
     {
@@ -87,12 +87,12 @@
       "rests": {
         "attack": 0.004999999888241291,
         "attack halfway": 0.5,
-        "decay": 0.30000001192092896,
+        "decay": 0.5,
         "decay halfway": 0.5,
         "gate": 1.0,
         "release": 0.20000000298023224,
         "release halfway": 0.5,
-        "sustain": 0.699999988079071
+        "sustain": 0.0
       }
     },
     {
@@ -119,7 +119,7 @@
         "shape": "triangle"
       },
       "rests": {
-        "frequency": 6.0,
+        "frequency": 4.0,
         "phase": 0.0,
         "pitch": 0.0
       },

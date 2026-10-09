@@ -1,6 +1,6 @@
 {
   "calmsynth": 5,
-  "name": "Colour Bass Glass",
+  "name": "Climbing Peak Saw Triplet",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
   "voices": 16,
@@ -60,7 +60,7 @@
       "rests": {
         "blend": 0.800000011920929,
         "detune": 0.15000000596046448,
-        "frame": 0.44999998807907104,
+        "frame": 0.05000000074505806,
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 0.0,
@@ -119,7 +119,7 @@
         "shape": "triangle"
       },
       "rests": {
-        "frequency": 4.0,
+        "frequency": 6.0,
         "phase": 0.0,
         "pitch": 0.0
       },
@@ -134,7 +134,7 @@
         "lowest": -1.0
       },
       "rests": {
-        "maximum": 0.0,
+        "maximum": 0.699999988079071,
         "minimum": 0.0
       }
     },

@@ -1,6 +1,6 @@
 {
   "calmsynth": 5,
-  "name": "Colour Bass Stabs",
+  "name": "Climbing Peak Saw Glass",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
   "voices": 16,
@@ -31,7 +31,7 @@
       "settings": {},
       "rests": {
         "amplitude": 0.25,
-        "dB": 7.0
+        "dB": 4.0
       }
     },
     {
@@ -60,7 +60,7 @@
       "rests": {
         "blend": 0.800000011920929,
         "detune": 0.15000000596046448,
-        "frame": 0.05000000074505806,
+        "frame": 0.44999998807907104,
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 0.0,
@@ -87,12 +87,12 @@
       "rests": {
         "attack": 0.004999999888241291,
         "attack halfway": 0.5,
-        "decay": 0.5,
+        "decay": 0.30000001192092896,
         "decay halfway": 0.5,
         "gate": 1.0,
         "release": 0.20000000298023224,
         "release halfway": 0.5,
-        "sustain": 0.0
+        "sustain": 0.699999988079071
       }
     },
     {
@@ -134,7 +134,7 @@
         "lowest": -1.0
       },
       "rests": {
-        "maximum": 0.699999988079071,
+        "maximum": 0.0,
         "minimum": 0.0
       }
     },

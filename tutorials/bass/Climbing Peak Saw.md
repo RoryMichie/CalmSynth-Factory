@@ -1,13 +1,13 @@
-# Colour Bass
+# Climbing Peak Saw
 
-Colour bass is the chord-stacked bass of future bass and melodic dubstep: a bright, thick tone played as whole chords in the bass's place in a drop, with a resonance wobbling through each chord in time with the music, so the chords both carry the harmony and growl. Here the tone is a wavetable written by one formula: a saw with a resonant peak that climbs through its harmonics from the first frame to the last. Moving the frame then sweeps the peak, as a resonant filter would, but with the peak always on a harmonic of the note and always the same height. A synced LFO on the frame is the wub.
+A thick saw played as chords, with a resonant peak running up and down its harmonics in time with the music. The tone is a wavetable written by one formula: a saw with a peak that climbs through its harmonics from the first frame to the last. Moving the frame sweeps the peak as a resonant filter's would, with two differences. Nothing above the peak is cut, so the sound stays bright all through the sweep and the peak is heard as a moving wah rather than a filter closing. And the peak sits at the same harmonic of every note, always the same height, as a filter's would if it tracked the keys fully, so every note of a chord is coloured alike. A synced LFO on the frame is the wub.
 
 ## 1. The table by formula
 
 Replace the starting saw with a wavetable oscillator and write 64 frames with one harmonic formula. `2 / (pi * h)` is a saw of full scale. The factor after it is 1 everywhere but near one harmonic, where it rises to 5, 14 dB: a bump shaped as a bell curve in octaves, 0.35 of an octave wide, centred on harmonic 2 ^ (1 + 5 z). `z` runs from 0 at the first frame to 1 at the last, so the peak sits on the second harmonic in frame 1 and climbs to the 64th by frame 64. The phase formula 0 starts every harmonic as a sine. The table's peak is then about 2; normalizing it brings the loudest frame to 1 and keeps the frames' levels against one another. The table is renamed for what it is.
 
 ```calmsynth
-new "Colour Bass.calmsynth"
+new "Climbing Peak Saw.calmsynth"
 replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h) * (1 + 4 * exp(0 - ((log2(h) - (1 + 5 * z)) / 0.35) ^ 2))" --phase 0 --frames 1-64
 table normalize WT1
@@ -59,7 +59,7 @@ set WT1 frame 0.05
 
 ## 5. Finishing: OTT, clipper, and a little space
 
-A multiband compressor after the voice sum begins set as OTT; at 0.5 it brings the quiet top of each stroke up to meet the peak, the glassy finish colour bass usually has. A soft clipper after it at 3 dB of drive rounds off the peaks four chords' worth of unison stack up, and a gain after that sets the level the patch leaves at. A reverb last, at a mix of 0.12, gives the chords a room without washing out their rhythm.
+A multiband compressor after the voice sum begins set as OTT; at 0.5 it brings the quiet top of each stroke up to meet the peak, a glassy finish. A soft clipper after it at 3 dB of drive rounds off the peaks four chords' worth of unison stack up, and a gain after that sets the level the patch leaves at. A reverb last, at a mix of 0.12, gives the chords a room without washing out their rhythm.
 
 ```calmsynth
 insert multiband before master audio
@@ -97,42 +97,42 @@ insert macro free
 rename "free macro1" space
 setting space macro 4
 modulate space value room mix 0 0.3
-save "patches/bass/Colour Bass CL.calmsynth"
+save "patches/bass/Climbing Peak Saw CL.calmsynth"
 ```
 
 ## 7. The family
 
-Each of these starts from Colour Bass and changes one thing or a few.
+Each of these starts from Climbing Peak Saw and changes one thing or a few.
 
-### 7.1. Colour Bass Triplet
+### 7.1. Climbing Peak Saw Triplet
 
 The wub at quaver triplets, 6 Hz synced, the swung roll many future bass drops use.
 
 ```calmsynth
-load "patches/bass/Colour Bass CL.calmsynth"
+load "patches/bass/Climbing Peak Saw CL.calmsynth"
 set wub frequency 6
-save "patches/bass/Colour Bass Triplet CL.calmsynth"
+save "patches/bass/Climbing Peak Saw Triplet CL.calmsynth"
 ```
 
-### 7.2. Colour Bass Stabs
+### 7.2. Climbing Peak Saw Stabs
 
 The amplitude falls to nothing in half a second, so each chord is a stab with the wub heard only in its first strokes: chords played on the beat leave room for the kick and snare between them.
 
 ```calmsynth
-load "patches/bass/Colour Bass CL.calmsynth"
+load "patches/bass/Climbing Peak Saw CL.calmsynth"
 set "amp env" decay 0.5
 set "amp env" sustain 0
 set "voice sum" dB 7
-save "patches/bass/Colour Bass Stabs CL.calmsynth"
+save "patches/bass/Climbing Peak Saw Stabs CL.calmsynth"
 ```
 
-### 7.3. Colour Bass Glass
+### 7.3. Climbing Peak Saw Glass
 
 No wub: the frame held at 0.45, where the peak sits near the 22nd harmonic, for a steady, glassy chord that sits under a vocal. The colour macro still moves the peak.
 
 ```calmsynth
-load "patches/bass/Colour Bass CL.calmsynth"
+load "patches/bass/Climbing Peak Saw CL.calmsynth"
 set "wub depth" maximum 0
 set WT1 frame 0.45
-save "patches/bass/Colour Bass Glass CL.calmsynth"
+save "patches/bass/Climbing Peak Saw Glass CL.calmsynth"
 ```

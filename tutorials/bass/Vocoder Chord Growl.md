@@ -1,6 +1,6 @@
 # Vocoder Chord Growl
 
-A chord growl puts a growl's vowel on a whole chord: the chords of a colour bass drop, but talking. A vocoder does it. It splits two sounds into the same bands, follows how loud each band of the modulator is, and turns the same band of the carrier up and down to match, so the carrier, here a supersaw chord, takes on the modulator's moving spectrum while keeping its own pitches. The modulator is a single growling oscillator after the voices, at a fixed low pitch: one mouth for the whole chord. Its vowel comes from the wavetable oscillator's formant warp, swept by an LFO.
+A chord growl puts a growl's vowel on a whole chord, the way colour bass does: a growl mixed with chords so that it plays the harmony. A vocoder does it here; an interpolation between two spectra, as in Spectral Morph Bass, is the other common way. It splits two sounds into the same bands, follows how loud each band of the modulator is, and turns the same band of the carrier up and down to match, so the carrier, here a supersaw chord, takes on the modulator's moving spectrum while keeping its own pitches. The modulator is a single growling oscillator after the voices, at a fixed low pitch: one mouth for the whole chord. Its vowel comes from the wavetable oscillator's formant warp, swept by an LFO.
 
 ## 1. The supersaw chord
 

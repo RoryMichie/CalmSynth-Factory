@@ -1,8 +1,8 @@
 {
-  "patches/bass/Colour Bass CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
-  "patches/bass/Colour Bass Triplet CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
-  "patches/bass/Colour Bass Stabs CL.calmsynth": "C3+G3+D#4:0.5 C3+G3+D#4:0.5 G#2+D#3+C4:0.5 G#2+D#3+C4:0.5 A#2+F3+D4:0.5 A#2+F3+D4:0.5 G2+D3+A#3:1",
-  "patches/bass/Colour Bass Glass CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
+  "patches/bass/Climbing Peak Saw CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
+  "patches/bass/Climbing Peak Saw Triplet CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
+  "patches/bass/Climbing Peak Saw Stabs CL.calmsynth": "C3+G3+D#4:0.5 C3+G3+D#4:0.5 G#2+D#3+C4:0.5 G#2+D#3+C4:0.5 A#2+F3+D4:0.5 A#2+F3+D4:0.5 G2+D3+A#3:1",
+  "patches/bass/Climbing Peak Saw Glass CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
   "patches/bass/Vocoder Chord Growl CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
   "patches/bass/Vocoder Chord Growl Glass CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",
   "patches/bass/Vocoder Chord Growl Hollow CL.calmsynth": "C3+G3+D#4:1 G#2+D#3+C4:1 A#2+F3+D4:1 G2+D3+A#3+D4:1",

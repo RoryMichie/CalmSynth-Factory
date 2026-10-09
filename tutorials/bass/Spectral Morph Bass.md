@@ -2,7 +2,7 @@
 
 The spectral compressor is a compressor on each of thousands of narrow bands of a sound at once. In sidechain match, each band's threshold is lifted by how loud the same band of a second sound, the sidechain, is, and with high ratios that brings every band of the first sound to the level of the second: the first sound's own detail and phases, the second's spectrum. Its mix then does something no crossfade can. Because the matched sound keeps the dry sound's phases, mixing the two moves each band's level between them, rather than layering two sounds; and below 0 the mix takes the matched sound away from the dry one, so that at -1 only what the matching changed is left: the difference between the two sounds, band by band.
 
-Here the first sound is a reese, two saws beating, and the second is the same saw with a resonant peak an LFO sweeps up and down, written by formula as in Colour Bass. Where the two are alike the difference is nothing; where the peak lifts the second above the first, the difference is the reese at that peak. So at a mix of -1 only a band of the reese is heard, moving with the LFO: a talking reese. One macro runs the mix from -1 to 1, through the plain reese at 0 to the reese shaped by the peak at 1.
+Here the first sound is a reese, two saws beating, and the second is the same saw with a resonant peak an LFO sweeps up and down, written by formula as in Climbing Peak Saw. Where the two are alike the difference is nothing; where the peak lifts the second above the first, the difference is the reese at that peak. So at a mix of -1 only a band of the reese is heard, moving with the LFO: a talking reese. One macro runs the mix from -1 to 1, through the plain reese at 0 to the reese shaped by the peak at 1.
 
 ## 1. The reese
 
@@ -40,7 +40,7 @@ At its default window of 2048 samples each band is 23 Hz wide at 48 kHz, narrow 
 
 ## 3. The second sound
 
-A wavetable oscillator inserted free is an LFO; made per voice with key tracking at 1, it plays the note. Its table is the climbing peak of Colour Bass: a saw with a peak 14 dB high, 0.35 octaves wide, on the second harmonic in frame 1 and the 64th in frame 64, normalized. A gain on its way into the sidechain sets its level against the reese's. At +6 dB the normalized table matches the saw's level away from the peak, so the two are alike everywhere but at the peak, and the difference is the peak alone.
+A wavetable oscillator inserted free is an LFO; made per voice with key tracking at 1, it plays the note. Its table is the climbing peak of Climbing Peak Saw: a saw with a peak 14 dB high, 0.35 octaves wide, on the second harmonic in frame 1 and the 64th in frame 64, normalized. A gain on its way into the sidechain sets its level against the reese's. At +6 dB the normalized table matches the saw's level away from the peak, so the two are alike everywhere but at the peak, and the difference is the peak alone.
 
 ```calmsynth
 insert wavetable free
