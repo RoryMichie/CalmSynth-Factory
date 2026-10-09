@@ -1,0 +1,474 @@
+{
+  "calmsynth": 5,
+  "name": "Didgeridoo CL",
+  "voices": 16,
+  "glide": {
+    "by": "time",
+    "time": 0.1,
+    "rate": 24.0
+  },
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 20.0
+      }
+    },
+    {
+      "kind": "breath",
+      "name": "breath1",
+      "voicing": "per_voice",
+      "settings": {
+        "kind": "reed",
+        "lowest": 20.0
+      },
+      "rests": {
+        "jet": 0.550000011920929,
+        "noise": 0.07043849676847458,
+        "pitch": 0.0,
+        "pressure": 0.800000011920929
+      }
+    },
+    {
+      "kind": "tube",
+      "name": "tube1",
+      "voicing": "per_voice",
+      "settings": {
+        "lowest": 20.0,
+        "mouth": "closed"
+      },
+      "rests": {
+        "bell": 366.75885009765625,
+        "decay": 1.0,
+        "pitch": 0.27000001072883606
+      }
+    },
+    {
+      "kind": "VA oscillator",
+      "name": "pulse",
+      "voicing": "per_voice",
+      "settings": {
+        "edge smoothing": "none",
+        "key tracking": 0.0,
+        "retrigger": "every note",
+        "shape": "sine"
+      },
+      "rests": {
+        "frequency": 0.49000000953674316,
+        "phase": 0.29499998688697815,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 0.10000000149011612,
+        "minimum": -0.10000000149011612
+      }
+    },
+    {
+      "kind": "filter",
+      "name": "filter1",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "low pass"
+      },
+      "rests": {
+        "Q": 0.7071067690849304,
+        "cutoff": 2343.35791015625
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "gain1",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 2.5,
+        "minimum": -2.5
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "env1",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0,
+        "attack halfway": 0.5,
+        "decay": 0.3499999940395355,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 12.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "distortion",
+      "name": "distortion1",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "4 times",
+        "shape": "lopsided"
+      },
+      "rests": {
+        "bias": 0.10122445225715637,
+        "drive": 19.100767135620117,
+        "mix": 0.5678236484527588
+      }
+    },
+    {
+      "kind": "EQ band",
+      "name": "EQ1",
+      "voicing": "follow",
+      "settings": {
+        "band": "bell"
+      },
+      "rests": {
+        "Q": 3.0612428188323975,
+        "frequency": 401.12237548828125,
+        "gain": -11.474485397338867
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 27.72093391418457,
+        "minimum": -150.0
+      }
+    },
+    {
+      "kind": "reverb",
+      "name": "reverb1",
+      "voicing": "global",
+      "settings": {
+        "size": 1.0
+      },
+      "rests": {
+        "decay": 1.7995275259017944,
+        "mix": 0.10000000149011612,
+        "motion": 0.30000001192092896,
+        "pre-delay": 0.009999999776482582,
+        "top decay": 1.8078025579452515
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "room",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.23000000417232513,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "breath1",
+        "audio"
+      ],
+      "to": [
+        "tube1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tube1",
+        "back"
+      ],
+      "to": [
+        "breath1",
+        "back"
+      ],
+      "delayed": true,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pulse",
+        "audio"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "breath1",
+        "pressure"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "filter1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "gain1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pulse",
+        "audio"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "gain1",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "env1",
+        "level"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "gain1",
+        "dB"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tube1",
+        "audio"
+      ],
+      "to": [
+        "distortion1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "distortion1",
+        "audio"
+      ],
+      "to": [
+        "EQ1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "EQ1",
+        "audio"
+      ],
+      "to": [
+        "gain1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "pulse",
+        "audio"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "EQ1",
+        "frequency"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "filter1",
+        "audio"
+      ],
+      "to": [
+        "reverb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "reverb1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "reverb1",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

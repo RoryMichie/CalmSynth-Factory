@@ -5,6 +5,7 @@
   "6233ce6e99af8da2": "formula: table harmonics on four frames, sine, triangle, saw, square at one RMS (tutorials/lead/Analog Morph Lead.md, section 2)",
   "8ac3b30c2b64b3fb": "formula: table wave, a cosine read through the CZ's bent phase, knee 0.5 * 0.02 ^ z over 64 frames (tutorials/key/CZ Phase Keys.md, section 2)",
   "9d8e8dc65d0ab27c": "formula: table harmonics, five drawbar registrations at one RMS with random phases (tutorials/key/Drawbar Organ.md, section 2)",
+  "b51fabe580e71f8d": "formula: table harmonics growl \"(0.12 / h ^ 0.5 + 0.45 * exp(-(log2(h / 5)) ^ 2 / 0.6) + 1.0 * exp(-(log2(h / (4 * 2 ^ (2.3 * z)))) ^ 2 / 0.06) + 0.7 * exp(-(log2(h / (9 * 2 ^ (2.0 * z)))) ^ 2 / 0.05) + 0.4 * exp(-(log2(h / (40 * 2 ^ (0.8 * z)))) ^ 2 / 0.1)) * (h <= 600)\" --phase \"frac(h * h * 0.0618)\" over 64 frames, then table normalize",
   "c283cfda4abec486": "formula: table harmonics, a pulse narrowing from a half to a tenth over 64 frames at one RMS (tutorials/pad/PWM Strings.md, section 2)",
   "f35c1360f619b432": "formula: table harmonics, a saw's odd and even harmonics crossfaded at equal power and held at the saw's RMS over 32 frames (tutorials/pluck/Hollow Octave Pluck.md, section 2)"
 }
