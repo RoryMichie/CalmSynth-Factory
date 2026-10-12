@@ -13,14 +13,16 @@ The curated factory patches and wavetables shipped with CalmSynth.
 - patches/pad
 - patches/pluck
 - patches/physical
+- patches/flows: sounds made with the factory flows, each flow's in a folder of its own: kruudster (Kruudster's factory banks, converted) and crio (Crio's factory bank, converted). They keep their plugins' own levels and are not held to section 3.
 - flows: factory flows (.calmflow), each a synthesizer or a gesture played as one module behind its own controls, inserted with the Flow button of an insert or replace (CalmSynth's docs/engine/flows.md).
 
 ## 2. Notes
 
-- A patch's file name ends with its author's tag after a space, such as `Brutal Drops SM.calmsynth`. CC is CalmComputers; SM is StaticMaster; CL is Claude (Anthropic).
+- A patch's file name ends with its author's tag after a space, such as `Brutal Drops SM.calmsynth`. CC is CalmComputers; SM is StaticMaster; CL is Claude (Anthropic); XB is Xenobioz and GV Gustavo Valletto, whose plugins' presets were converted.
 - Patches are .calmsynth files (JSON), so changes to them diff and review as text. A flow file is the same format, holding one flow.
 - Minimoog CL is built by a script in the CalmSynth repository, flows/minimoog.py, whose README says how to make it again; a change is made there and the file copied here.
 - Kruudster CL is Xenobioz's Kruudster (SynthEdit, 2014), reverse engineered from its DLL and measured against the running plugin: its oscillators, A-B and AB-C sections, ten filter modes, envelopes, LFOs, randomizer, step modulator, arpeggiator and delays, in its own names and ranges. Built by Claude's generator outside this repository. It is large (about 1,300 modules); a sound made with it plays at a third of the work once what its switches leave silent is taken out.
+- Crio CL is Solcito Musica's Crio 2.0 (Gustavo Valletto, FlowStone, 2015), rebuilt with its maker's leave from the schematic inside its DLL and measured against the running plugin: three voices with sine, saw, square, pulse, FM and ring modulation, noise, a sub, an envelope with curves, a state-variable or comb filter, an LFO that can step onto a scale, slide, and an amp with limiter, saturation and boost. Monophonic: play it in a mono patch with no glide, as its own slide glides. Built by Claude's generator outside this repository.
 - A patch embeds its wavetables, so a patch built on a factory wavetable carries its own copy and does not depend on this folder.
 - Patches from an older format can be brought up to date with `calmsynth migrate <folder>`.
 

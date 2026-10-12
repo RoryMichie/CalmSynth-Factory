@@ -1,0 +1,235 @@
+bank	program	name	heard dB apart from the plugin
+1	1	LD zipper	3.8
+1	2	LD Elephantidae	4.2
+1	3	LD Lektrolead	2.9
+1	4	LD Assault	1.4
+1	5	LD Galwanized	2.7
+1	6	LD HyperLead	3.4
+1	7	LD SuperK	4.2
+1	9	LD PWM Lead	1.3
+1	10	LD Xenochip	2.1
+1	11	LD Sharp Lead	4.2
+1	13	LD Diztlead	2.7
+1	16	BA Wobbler keytrack	3.8
+1	18	BA Crispybass	2.3
+1	19	BA Reflector	3.8
+1	20	BA deepslap	4.4
+1	22	BA akubass	3.7
+1	24	BA Rawhead	3.8
+1	25	BA wraithbass	3.5
+1	28	BA MonoBaze	4.3
+1	33	VOX Voxel Pad	2.5
+1	34	SY rezowah	3.8
+1	36	SY Dreary	3.7
+1	38	SY wow	3.3
+1	42	SY Alien Breed	4.0
+1	43	SY Robotika	2.7
+1	44	SY MagicHarp	1.4
+1	45	SY beards tale	2.6
+1	46	SY Bleid	4.0
+1	48	SY Backstabber	4.0
+1	50	SY Neurothrash	3.8
+1	51	SY Cobalt	3.4
+1	52	SY Harpsyn	3.3
+1	54	SY pyramix	2.2
+1	55	SY PWM Saw	1.9
+1	56	SY Alien Instrument	2.9
+1	57	SY pentagram	3.6
+1	60	PD Lucid	1.8
+1	65	PD Canis Majoris	3.7
+1	66	PD Rezopad	4.1
+1	68	PD Wahwah	2.7
+1	70	PD rich	3.9
+1	72	PD Angmar	4.1
+1	74	PD Sagittarius	4.0
+1	75	PD Phazorgun	2.8
+1	76	PD silver	2.8
+1	80	PL Asia	3.4
+1	84	PL Elastic	2.0
+1	86	OR schizoid	3.2
+1	87	OR motion	3.5
+1	90	OR Harmaa	3.0
+1	91	RD sax	4.2
+1	93	RD TerrorSax	3.6
+1	94	RD Tenorreed	3.9
+1	96	FL elvenhood	1.5
+1	98	KB piazoid	1.7
+1	99	KB Xembalo	3.5
+1	102	KB Kromatik	1.9
+1	103	BR Brazzoid	3.1
+1	104	BR Hornoid	3.9
+1	108	ARP MagicArp	4.4
+1	110	BE Pong	4.5
+1	112	BE Steelperk	1.7
+1	113	BE Metallic Perc	2.9
+1	115	DR C64 Perc	2.9
+1	116	PC PercPipe	2.6
+1	121	FX Scrambler	3.5
+1	122	FX PercussiveTrain	4.0
+1	125	FX Blipbot	3.0
+2	2	AmigaChip	1.8
+2	3	PolarNightPad	3.9
+2	5	Belsebub	3.4
+2	6	blablachoir	4.0
+2	7	Blade	2.0
+2	15	DanceLoop	4.4
+2	16	Diesel	3.4
+2	22	E-Pluck	1.2
+2	24	Fun synth	3.5
+2	26	funeral	4.0
+2	27	HeavyBass	2.3
+2	28	Hornpad	2.2
+2	31	Kromatik	2.7
+2	34	Hautari	3.2
+2	37	LiquidOrgan	3.1
+2	38	Mandolin	4.1
+2	39	Metalsin	4.2
+2	40	medPad	3.1
+2	41	Octastab	2.0
+2	43	Organik	1.1
+2	44	Voxel	2.5
+2	46	pharaoh2	4.0
+2	47	Physical Fiction	3.0
+2	48	Pulse	0.5
+2	50	Raspy	3.2
+2	54	saxer	2.7
+2	55	apocalypso	3.9
+2	56	simplesynth	2.8
+2	58	Steelpan	1.6
+2	63	Cybersphere	3.3
+2	64	Big Pad	2.0
+2	65	Mortem	2.5
+2	66	Neurofunk	3.1
+2	67	Sackpipe	2.9
+2	68	SinePad	2.2
+2	69	SinginSine	1.0
+2	70	vocalyzer	4.0
+2	72	Organ	3.7
+2	75	SynthViolin	2.0
+2	76	Evolve	3.2
+2	77	Xenophone	2.2
+2	79	Liquid Organ2	1.7
+2	80	Seven	3.9
+2	81	Xenobow	2.2
+2	82	StringsofHorror	2.4
+2	83	SynDrops	1.9
+2	84	Grinder	2.6
+2	85	Klavikula	2.9
+2	86	Reed Write	3.1
+2	88	Tuba	1.6
+2	90	Woody	3.2
+2	91	Metal Cutter	2.3
+2	95	SoftStrings	2.3
+2	96	Muted	3.4
+2	98	BottleBlow	1.1
+2	100	Cyberia	2.7
+2	101	Devils Flute	3.8
+2	102	Sad Arp	3.0
+2	104	Vocalyzer2	3.2
+2	105	BubbleDrive	2.6
+2	106	E.T. Instrument	3.7
+2	107	Psykhosiz	3.8
+2	109	MetalBass	4.0
+2	110	Staccato Flute	1.1
+2	111	TubeStab	2.8
+2	112	HPTriangle	1.7
+2	114	BassPerc	2.5
+2	115	Snap	2.6
+2	116	Fire	2.7
+2	118	ChaosBells	2.0
+2	119	BangYourHead	2.3
+2	120	Amorphed	4.4
+2	121	Chipviolin	1.6
+2	122	PitchedPerc	1.9
+2	123	Barock	2.1
+2	125	Arpophone	4.0
+2	126	Hornoid	3.2
+3	1	Alias	2.2
+3	3	Apparatus Daemonum	2.3
+3	4	Banjo2	2.6
+3	5	Basspluck	2.5
+3	6	Bionic FM perc	1.6
+3	7	Brazz	2.0
+3	8	BrightLead	3.5
+3	9	Chipaccordion	4.1
+3	10	ChipBreaker	3.8
+3	11	Chipluck	3.5
+3	12	ChipWreck	4.3
+3	13	ChipWreck2	2.7
+3	14	Chraracter	3.2
+3	15	Saw	1.4
+3	16	Sawlead	1.2
+3	18	crude	2.4
+3	19	Cyberbrazz	1.7
+3	20	Dark Elves	2.5
+3	21	Demon Horns	3.7
+3	24	Digipluck	4.4
+3	25	DnBass	4.0
+3	26	Dog	2.3
+3	27	Dystopik	2.8
+3	29	Elvish Flute2	3.0
+3	33	EP-Organ	1.4
+3	35	Exhaust	2.6
+3	36	EzChord	2.0
+3	37	Fantasy Keys	1.7
+3	38	Fantasy Keys2	2.7
+3	39	Flutestab	4.2
+3	40	FM Perc	3.0
+3	45	Heavy	4.0
+3	46	Hydrokeys	2.5
+3	47	HyperPulse	3.0
+3	52	Meld	3.7
+3	53	Transmitter	3.9
+3	55	LFO1 FM Mode	3.3
+3	58	Mech2	4.0
+3	61	Metallic Perc2	2.5
+3	62	Mithril	1.6
+3	63	Monolead	4.1
+3	64	Moogpad	3.9
+3	65	MutedBrazz	2.7
+3	67	Stringulent	1.8
+3	68	BassLead	4.0
+3	69	Oiled	2.3
+3	70	Oldpad	3.6
+3	71	Oldsyn	2.3
+3	73	OldSynthLead2	4.1
+3	74	Ominous Bass	2.4
+3	75	OrganFlute	1.5
+3	76	Organfade	1.0
+3	77	Organized	1.1
+3	78	Overdrive	3.2
+3	79	PentaPulseII	4.0
+3	80	Pig	2.5
+3	82	polythene	3.3
+3	83	PullstringSynth	3.1
+3	85	PulseOrgan	1.4
+3	86	Pulsepluck	1.1
+3	87	Raspberry	2.0
+3	91	Reverse Ending	2.6
+3	92	RM Perc	1.4
+3	93	Rocker	3.7
+3	95	sciborg	4.3
+3	96	Seventhy	2.1
+3	97	Shakuhachi	1.4
+3	98	SimplePWMLead	2.2
+3	99	Softkeys	2.4
+3	100	Softpad	2.8
+3	101	SpaceFlute	3.0
+3	102	Spacepad	4.4
+3	103	Spring	1.5
+3	104	ST-00	2.8
+3	105	Stabber	2.7
+3	109	Tight	2.1
+3	111	Wahcal	2.8
+3	112	VeloFMpluck	2.8
+3	113	VeloFMpluck2	1.5
+3	114	VeloSensPluck	2.7
+3	116	Xenokeys	2.5
+3	118	Dulcet	2.7
+3	119	Sylvania	1.3
+3	120	Elysian	1.9
+3	121	Gray Arp	2.5
+3	123	Padman	3.9
+3	124	softlead	3.4
+3	125	viosynth	3.6
+3	126	viosynth2	3.9
