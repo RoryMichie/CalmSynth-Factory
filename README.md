@@ -20,6 +20,7 @@ The curated factory patches and wavetables shipped with CalmSynth.
 - A patch's file name ends with its author's tag after a space, such as `Brutal Drops SM.calmsynth`. CC is CalmComputers; SM is StaticMaster; CL is Claude (Anthropic).
 - Patches are .calmsynth files (JSON), so changes to them diff and review as text. A flow file is the same format, holding one flow.
 - Minimoog CL is built by a script in the CalmSynth repository, flows/minimoog.py, whose README says how to make it again; a change is made there and the file copied here.
+- Kruudster CL is Xenobioz's Kruudster (SynthEdit, 2014), reverse engineered from its DLL and measured against the running plugin: its oscillators, A-B and AB-C sections, ten filter modes, envelopes, LFOs, randomizer, step modulator, arpeggiator and delays, in its own names and ranges. Built by Claude's generator outside this repository. It is large (about 1,300 modules); a sound made with it plays at a third of the work once what its switches leave silent is taken out.
 - A patch embeds its wavetables, so a patch built on a factory wavetable carries its own copy and does not depend on this folder.
 - Patches from an older format can be brought up to date with `calmsynth migrate <folder>`.
 
