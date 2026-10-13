@@ -1,0 +1,5 @@
+{
+  "patches/flows/jupiter-8/Wide Poly Brass CL.calmsynth": "C4+E4+G4:1 A3+C4+E4:1 F3+A3+C4:1 G3+B3+D4:1",
+  "patches/flows/jupiter-8/Sync Cross Mod Lead CL.calmsynth": "C4:0.5 D4:0.5 D#4:0.5 G4:0.5 D#4:0.5 D4:0.5 C4:1",
+  "patches/flows/jupiter-8/PWM Strings Pad CL.calmsynth": "C3+G3+C4+D#4:4"
+}
