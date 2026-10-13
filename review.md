@@ -619,3 +619,11 @@ To be made once the shared calmsynth is rebuilt with the glide's halfway and Alw
 * **Sine 808 Always**: glide always on, so a note after a gap slides from the last.
 * **Sine 808 Slow Slide**: a 300 ms glide with a halfway of 0.25, hanging back and rushing into the note, where a bend is heard.
 * **Tube 808 Slow Slide**: the same on Tube 808, where the harmonics make the bend plainer.
+
+## Modern 808s, the glide variants
+
+Three variants made once the glide's halfway and Always were built (docs/engine/voices.md, sections 3.3 and 3.4). The near-parent warnings are expected: each changes only how the slides move, which the heard-difference measure barely sees.
+
+* **Sine 808 Always CL** (tutorials/modern 808s/Sine 808.md, section 4.4): glide always on, so a note after a gap slides from the last note's pitch, its pitch drop falling onto the glide. Listen for: the notes after the phrase's rests sliding in rather than jumping; whether that reads as an ornament or a smear. Measured: -16.0 LUFS short-term, -7.4 dBTP.
+* **Sine 808 Slow Slide CL** (section 4.5): a 300 ms glide, halfway 0.25 (Serum's curve at about 0.39): a quarter of the way at 150 ms, half at 220 ms, arriving at 300 ms. Listen for: the slide hanging on the old note and rushing into the new. Measured: -16.2 LUFS, -7.6 dBTP.
+* **Tube 808 Slow Slide CL** (tutorials/modern 808s/Tube 808.md, section 4.4): the same glide on Tube 808. Listen for: the bend plainer in the harmonics. Measured: -16.0 LUFS, -11.7 dBTP.

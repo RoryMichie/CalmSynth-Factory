@@ -101,3 +101,24 @@ load "patches/modern 808s/Sine 808 CL.calmsynth"
 setting "pitch env" "retrigger on glide" on
 save "patches/modern 808s/Sine 808 Retrigger CL.calmsynth"
 ```
+
+### 4.4. Sine 808 Always
+
+Glide always on: a note begun after every key has been let go still slides, from where the last note's pitch was, however long the gap. It is still a new note, so its pitch drop and its amplitude envelope begin, and the drop falls onto the glide's line. 16 of the 42 gliding presets measured do this.
+
+```calmsynth
+load "patches/modern 808s/Sine 808 CL.calmsynth"
+glide always on
+save "patches/modern 808s/Sine 808 Always CL.calmsynth"
+```
+
+### 4.5. Sine 808 Slow Slide
+
+A 300 ms glide whose halfway is 0.25: halfway through the glide's time the pitch has gone only a quarter of the way, so it hangs on the old note and then rushes into the new one. That is Serum's glide curve at about 0.39 on its knob. At 80 ms a bend is barely heard; at 300 ms it is the shape of the slide.
+
+```calmsynth
+load "patches/modern 808s/Sine 808 CL.calmsynth"
+glide time 0.3
+glide halfway 0.25
+save "patches/modern 808s/Sine 808 Slow Slide CL.calmsynth"
+```

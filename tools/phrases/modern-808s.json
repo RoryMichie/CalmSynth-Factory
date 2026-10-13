@@ -13,14 +13,17 @@
   "patches/modern 808s/Noise Clipped 808 Pink CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Noise Clipped 808 Rasp CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Noise Clipped 808 Soft CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
+  "patches/modern 808s/Sine 808 Always CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Sine 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Sine 808 Fading CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Sine 808 Retrigger CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
+  "patches/modern 808s/Sine 808 Slow Slide CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Sine 808 Swoop CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Split 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Split Fold 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Split Tonal 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Split Wide 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
   "patches/modern 808s/Square 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
-  "patches/modern 808s/Tube 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1"
+  "patches/modern 808s/Tube 808 CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1",
+  "patches/modern 808s/Tube 808 Slow Slide CL.calmsynth": "F1:0.5 _:0.25 F1:0.25 F1*:0.5 C2*:0.5 _:0.25 D#2:0.25 F1:0.75 F1*:0.25 G#1*:0.5 F1*:0.5 C1*:1"
 }

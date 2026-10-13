@@ -83,3 +83,14 @@ set output dB -12.9
 set "grit trim" maximum -1.5
 save "patches/modern 808s/Diode 808 CL.calmsynth"
 ```
+
+### 4.4. Tube 808 Slow Slide
+
+Sine 808 Slow Slide's glide on Tube 808: 300 ms with a halfway of 0.25. The harmonics move with the fundamental, the 3rd three times as far in hertz, so the hang and the rush are plainer to hear than on the sine.
+
+```calmsynth
+load "patches/modern 808s/Tube 808 CL.calmsynth"
+glide time 0.3
+glide halfway 0.25
+save "patches/modern 808s/Tube 808 Slow Slide CL.calmsynth"
+```
