@@ -10,7 +10,7 @@ The resonator's damper is switched on. When a key comes up the bar's modes fall 
 
 ```calmsynth
 new "Vibraphone.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 mallet
 set mallet hardness 1800
 insert resonator before "voice sum" audio

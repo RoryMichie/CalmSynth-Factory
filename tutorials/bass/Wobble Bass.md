@@ -4,11 +4,10 @@ The wobble is the bass of 2010s dubstep: a bright bass note through a low-pass f
 
 ## 1. A table that grows
 
-Replace the starting saw with a wavetable oscillator and write 32 frames by a wave formula: a sine whose phase is pushed by another sine at the same frequency, by 5 z radians. At frame 1, z is 0 and it is a pure sine; by frame 32 the push of 5 radians makes it a bright buzz with strong harmonics up to about the eighth, the sound of an FM operator with its index turned up. Three unison copies, 0.08 semitones apart at the outside, thicken it.
+Write 32 frames by a wave formula into WT1, the wavetable oscillator a new patch starts with: a sine whose phase is pushed by another sine at the same frequency, by 5 z radians. At frame 1, z is 0 and it is a pure sine; by frame 32 the push of 5 radians makes it a bright buzz with strong harmonics up to about the eighth, the sound of an FM operator with its index turned up. Three unison copies, 0.08 semitones apart at the outside, thicken it.
 
 ```calmsynth
 new "Wobble Bass.calmsynth"
-replace VA1 wavetable
 table wave WT1 "sin(tau * x + 5 * z * sin(tau * x))" --frames 1-32
 table rename WT1 "FM growing"
 setting WT1 unison 3

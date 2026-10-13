@@ -1,13 +1,14 @@
 # Acid Bass
 
-The TB-303 and the SH-101 make acid from very little: one sawtooth through a resonant low pass, an envelope that snaps the filter open at every note and lets it fall, and two performance tricks. Accent makes a note louder and throws the filter wider, so a line of sixteenths has a rhythm of its own on top of its notes; slide joins one note to the next with a short glide instead of a new attack. Turn the cutoff and resonance while the line plays and it squelches. This tutorial builds it from the starting patch, a saw straight into the voice sum.
+The TB-303 and the SH-101 make acid from very little: one sawtooth through a resonant low pass, an envelope that snaps the filter open at every note and lets it fall, and two performance tricks. Accent makes a note louder and throws the filter wider, so a line of sixteenths has a rhythm of its own on top of its notes; slide joins one note to the next with a short glide instead of a new attack. Turn the cutoff and resonance while the line plays and it squelches. This tutorial builds it from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1. The 303's amplitude holds while the gate is open and stops almost at once, so the sustain is 0.7 after a gentle decay, and the release is 20 milliseconds: sixteenths stay separate, with silence between them.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1. The 303's amplitude holds while the gate is open and stops almost at once, so the sustain is 0.7 after a gentle decay, and the release is 20 milliseconds: sixteenths stay separate, with silence between them.
 
 ```calmsynth
 new "Acid Bass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

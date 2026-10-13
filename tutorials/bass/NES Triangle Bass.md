@@ -4,11 +4,10 @@ The NES's bass channel is a triangle wave, and not a smooth one: the chip steps 
 
 ## 1. The staircase
 
-Replace the saw with a wavetable oscillator and write one frame by a wave formula. `floor(x * 32)` is which of the 32 steps the sample is in, 0 to 31; the first sixteen count down from 15 and the last sixteen up from 0, as the chip's sequencer does; dividing by 7.5 and taking 1 away puts the levels between -1 and 1.
+Write one frame by a wave formula into WT1, the wavetable oscillator a new patch starts with. `floor(x * 32)` is which of the 32 steps the sample is in, 0 to 31; the first sixteen count down from 15 and the last sixteen up from 0, as the chip's sequencer does; dividing by 7.5 and taking 1 away puts the levels between -1 and 1.
 
 ```calmsynth
 new "NES Triangle Bass.calmsynth"
-replace VA1 wavetable
 rename WT1 triangle
 table wave triangle "if(floor(x * 32) < 16, 15 - floor(x * 32), floor(x * 32) - 16) / 7.5 - 1"
 table rename triangle "NES triangle"

@@ -4,11 +4,11 @@ A shaker is a closed shell full of beads. Each stroke throws the beads against o
 
 ## 1. The beads
 
-The starting patch's saw becomes a mallet, the beads. Its whole blow is noise, a hardness of 6000 Hz makes each a click a sixth of a millisecond long, and its bounces are what make it a shaker: the first comes 12 milliseconds after the stroke, at full velocity, and each keeps 0.9 of the one before in strength and in the time to the next, so a stroke is a scatter of about twenty clicks, closer and softer as they go, over a tenth of a second. A softer note is thrown more gently, and its bounces come sooner.
+The starting patch's oscillator, WT1, becomes a mallet, the beads. Its whole blow is noise, a hardness of 6000 Hz makes each a click a sixth of a millisecond long, and its bounces are what make it a shaker: the first comes 12 milliseconds after the stroke, at full velocity, and each keeps 0.9 of the one before in strength and in the time to the next, so a stroke is a scatter of about twenty clicks, closer and softer as they go, over a tenth of a second. A softer note is thrown more gently, and its bounces come sooner.
 
 ```calmsynth
 new "Shaker.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 beads
 set beads hardness 6000
 set beads noise 1

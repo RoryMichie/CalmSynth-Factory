@@ -4,10 +4,11 @@ The Roland Juno-60 and Juno-106 have one oscillator a voice, and it does not dri
 
 ## 1. The amplitude envelope
 
-A pad fades in and out. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with an attack of 0.6 seconds, a sustain of 1, and a release of 1.2 seconds, so chords swell in and overlap as they change.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A pad fades in and out. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with an attack of 0.6 seconds, a sustain of 1, and a release of 1.2 seconds, so chords swell in and overlap as they change.
 
 ```calmsynth
 new "Juno Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

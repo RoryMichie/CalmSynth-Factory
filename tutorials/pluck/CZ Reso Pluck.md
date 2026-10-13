@@ -6,7 +6,6 @@ The CZ synthesizers faked a resonant filter without one. They played a cosine ma
 
 ```calmsynth
 new "CZ Reso Pluck.calmsynth"
-replace VA1 wavetable
 ```
 
 ## 2. The windowed cosine, by wave formula

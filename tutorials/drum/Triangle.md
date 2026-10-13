@@ -4,11 +4,11 @@ A triangle is a steel rod bent into three sides, open at one corner, hung from a
 
 ## 1. A steel beater on a bent bar
 
-The starting patch's saw becomes a mallet, the beater, and a resonator goes after it, the triangle. A hardness of 12000 Hz is steel on steel, a twelfth of a millisecond, which rings the triangle up to the top of hearing; a tenth of the blow is noise, the clink.
+The starting patch's oscillator, WT1, becomes a mallet, the beater, and a resonator goes after it, the triangle. A hardness of 12000 Hz is steel on steel, a twelfth of a millisecond, which rings the triangle up to the top of hearing; a tenth of the blow is noise, the clink.
 
 ```calmsynth
 new "Triangle.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 beater
 set beater hardness 12000
 set beater noise 0.1
@@ -104,7 +104,7 @@ setting triangle "level formula" "1 / n"
 set triangle decay 4
 set triangle "top decay" 2.5
 set "room level" maximum -6
-set "voice sum" dB -2
+set "voice sum" dB 0.5
 save "patches/drum/Finger Cymbals CL.calmsynth"
 ```
 
@@ -123,6 +123,6 @@ set triangle "top decay" 0.2
 setting triangle damper off
 set "ring length" maximum 0.4
 set "ring top" maximum 0.3
-set "voice sum" dB 12
+set "voice sum" dB 13.1
 save "patches/drum/Sleigh Bells CL.calmsynth"
 ```

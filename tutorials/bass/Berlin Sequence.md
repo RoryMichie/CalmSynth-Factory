@@ -6,10 +6,11 @@ It has two ideas. The first is the sequence: a clock, a counter of sixteen, and 
 
 ## 1. The clock and the counter
 
-A square LFO at 8 Hz, tempo synced, ticks sixteenths: at 120 beats a minute a sixteenth is an eighth of a second, and tempo sync keeps it so at any tempo. It restarts with every note. The counter counts its ticks to sixteen and round again; its step output goes from 0 at the first tick to 1 at the sixteenth, in fifteenths. The key's gate resets it, so a new note always starts at the first step.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A square LFO at 8 Hz, tempo synced, ticks sixteenths: at 120 beats a minute a sixteenth is an eighth of a second, and tempo sync keeps it so at any tempo. It restarts with every note. The counter counts its ticks to sixteen and round again; its step output goes from 0 at the first tick to 1 at the sixteenth, in fifteenths. The key's gate resets it, so a new note always starts at the first step.
 
 ```calmsynth
 new "Berlin Sequence.calmsynth"
+replace WT1 saw
 insert square free
 rename "free VA1" clock
 set clock frequency 8

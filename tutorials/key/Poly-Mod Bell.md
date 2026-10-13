@@ -1,13 +1,14 @@
 # Poly-Mod Bell
 
-The Prophet-5's poly-mod section lets each voice's second oscillator, and its filter envelope, bend the pitch of its first oscillator. With the second oscillator at audio rate this is frequency modulation, the same idea as the DX7's, done with analog oscillators: new partials appear either side of the note's own, at distances set by the second oscillator's pitch, and where that pitch is not a whole multiple of the note's, they are out of tune with it, which is what makes a bell a bell. With the filter envelope also turning the modulation up at the start of each note and letting it fall, the clang comes at the strike and dies away, leaving the plain tone. This tutorial builds a poly-mod bell from the starting patch, a saw straight into the voice sum.
+The Prophet-5's poly-mod section lets each voice's second oscillator, and its filter envelope, bend the pitch of its first oscillator. With the second oscillator at audio rate this is frequency modulation, the same idea as the DX7's, done with analog oscillators: new partials appear either side of the note's own, at distances set by the second oscillator's pitch, and where that pitch is not a whole multiple of the note's, they are out of tune with it, which is what makes a bell a bell. With the filter envelope also turning the modulation up at the start of each note and letting it fall, the clang comes at the strike and dies away, leaving the plain tone. This tutorial builds a poly-mod bell from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-A bell rings and fades whether the key is held or not. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with no sustain and an exponential decay of 3 seconds to fall 60 dB; the release is exponential too, 1.2 seconds, so a note let go early still rings a little.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A bell rings and fades whether the key is held or not. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with no sustain and an exponential decay of 3 seconds to fall 60 dB; the release is exponential too, 1.2 seconds, so a note let go early still rings a little.
 
 ```calmsynth
 new "Poly-Mod Bell.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

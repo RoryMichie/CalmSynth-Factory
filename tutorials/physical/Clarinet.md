@@ -4,11 +4,12 @@ A clarinet is a reed on a cylindrical bore. The reed is a valve that the player'
 
 ## 1. The kit
 
-Replace the saw with the clarinet. Nothing else is needed for the note to sound: the reed blows while the key is held, starting and stopping over 15 ms as a tongue does, and the bore's loss and bell are pairs that change over the keyboard so every key from A1 up speaks within 2 cents. A note harder than 0.7 is blown up to a tenth harder and so a little brighter; a softer one is quieter, by the dynamics, 14 dB at the lowest velocity.
+Remove the starting oscillator, WT1, and put the clarinet before the voice sum's audio input. Nothing else is needed for the note to sound: the reed blows while the key is held, starting and stopping over 15 ms as a tongue does, and the bore's loss and bell are pairs that change over the keyboard so every key from A1 up speaks within 2 cents. A note harder than 0.7 is blown up to a tenth harder and so a little brighter; a softer one is quieter, by the dynamics, 14 dB at the lowest velocity.
 
 ```calmsynth
 new "Clarinet.calmsynth"
-replace VA1 clarinet
+remove WT1
+insert clarinet before "voice sum" audio
 rename "instrument kit1" clarinet
 ```
 

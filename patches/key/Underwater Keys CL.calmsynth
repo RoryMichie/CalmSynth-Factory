@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Underwater Keys",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,7 +21,13 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
     },
     {
@@ -39,6 +45,7 @@
       "name": "keys",
       "voicing": "per_voice",
       "settings": {
+        "laws": "free",
         "operator 1 destination": "output",
         "operator 1 feedback from": "itself",
         "operator 1 fixed": false,
@@ -90,6 +97,7 @@
         "decay": 4.0,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.6000000238418579,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -125,6 +133,7 @@
         "decay": 1.5,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.6000000238418579,
         "release halfway": 0.5,
         "sustain": 0.20000000298023224
@@ -591,5 +600,19 @@
       "combines": "adds"
     }
   ],
-  "tables": []
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    }
+  ]
 }

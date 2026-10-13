@@ -4,10 +4,11 @@ A pluck whose filter does not just close but speaks: each note says "yah". The f
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1, with a decay of half a second to nothing: a pluck. The release of 0.3 seconds lets a note let go early still ring out briefly.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1, with a decay of half a second to nothing: a pluck. The release of 0.3 seconds lets a note let go early still ring out briefly.
 
 ```calmsynth
 new "Vowel Pluck.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

@@ -1,13 +1,14 @@
 # Moog Lead
 
-The Minimoog's lead is the same instrument as its bass, played an octave or two higher: oscillators into a four-pole ladder low pass, a contour that opens it at each note, and one voice that glides from key to key. What makes it a lead is what happens over a held note. The filter does not close all the way, so the note keeps an edge; a third oscillator, slowed down to a few hertz, wobbles the pitch as vibrato; and the oscillators drift against one another as the Minimoog's did, so no two notes are quite alike. This tutorial builds that from the starting patch, a saw straight into the voice sum.
+The Minimoog's lead is the same instrument as its bass, played an octave or two higher: oscillators into a four-pole ladder low pass, a contour that opens it at each note, and one voice that glides from key to key. What makes it a lead is what happens over a held note. The filter does not close all the way, so the note keeps an edge; a third oscillator, slowed down to a few hertz, wobbles the pitch as vibrato; and the oscillators drift against one another as the Minimoog's did, so no two notes are quite alike. This tutorial builds that from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1. A lead holds its notes, so the sustain is high, 0.8, and the decay from full to it gives each note a slightly louder front. The release of 0.15 seconds lets a phrase breathe without smearing one note into the next.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1. A lead holds its notes, so the sustain is high, 0.8, and the decay from full to it gives each note a slightly louder front. The release of 0.15 seconds lets a phrase breathe without smearing one note into the next.
 
 ```calmsynth
 new "Moog Lead.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

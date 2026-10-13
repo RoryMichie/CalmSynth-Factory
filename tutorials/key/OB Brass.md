@@ -1,13 +1,14 @@
 # OB Brass
 
-The Oberheim brass, the sound of the OB-X and OB-Xa played in big chords, has two things the other polysynths of its day did not. Its filter is the SEM's, a state variable filter of 12 dB an octave rather than 24, which lets more of the saws' upper harmonics through and so sounds brighter and more open at the same cutoff, with a round, fat resonance. And each voice was a card of its own, built from parts that were never quite alike, so every note of a chord is tuned and filtered a little differently from the others. This tutorial builds both from the starting patch, a saw straight into the voice sum.
+The Oberheim brass, the sound of the OB-X and OB-Xa played in big chords, has two things the other polysynths of its day did not. Its filter is the SEM's, a state variable filter of 12 dB an octave rather than 24, which lets more of the saws' upper harmonics through and so sounds brighter and more open at the same cutoff, with a round, fat resonance. And each voice was a card of its own, built from parts that were never quite alike, so every note of a chord is tuned and filtered a little differently from the others. This tutorial builds both from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of 20 milliseconds, the time a brass section takes to speak, a fall to a sustain of 0.8, and a release of 0.3 seconds.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of 20 milliseconds, the time a brass section takes to speak, a fall to a sustain of 0.8, and a release of 0.3 seconds.
 
 ```calmsynth
 new "OB Brass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

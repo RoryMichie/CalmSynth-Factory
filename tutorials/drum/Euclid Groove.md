@@ -4,10 +4,11 @@ In 2005 Godfried Toussaint noticed that a great many of the world's rhythms are 
 
 ## 1. The clock
 
-A square LFO at 8 Hz, tempo synced, ticks sixteenths, restarting with the note so the first falls with the key.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A square LFO at 8 Hz, tempo synced, ticks sixteenths, restarting with the note so the first falls with the key.
 
 ```calmsynth
 new "Euclid Groove.calmsynth"
+replace WT1 saw
 insert square free
 rename "free VA1" clock
 set clock frequency 8

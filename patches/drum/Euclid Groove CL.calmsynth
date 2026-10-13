@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Euclid Groove",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,8 +21,24 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 5.5
+      }
     },
     {
       "kind": "VA oscillator",
@@ -38,16 +54,6 @@
         "frequency": 48.0,
         "phase": 0.0,
         "pitch": 0.0
-      }
-    },
-    {
-      "kind": "summed voices",
-      "name": "voice sum",
-      "voicing": "per_voice",
-      "settings": {},
-      "rests": {
-        "amplitude": 0.25,
-        "dB": 5.5
       }
     },
     {
@@ -133,6 +139,7 @@
         "decay": 0.6000000238418579,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -168,6 +175,7 @@
         "decay": 0.15000000596046448,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -268,6 +276,7 @@
         "decay": 0.30000001192092896,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -359,6 +368,7 @@
         "decay": 0.05999999865889549,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -386,6 +396,7 @@
         "shape": "soft"
       },
       "rests": {
+        "amount": 0.5,
         "bias": 0.20000000298023224,
         "drive": 0.0,
         "mix": 1.0
@@ -1054,5 +1065,23 @@
       "combines": "adds"
     }
   ],
-  "tables": []
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    },
+    {
+      "number": 4,
+      "value": 0.0
+    }
+  ]
 }

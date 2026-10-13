@@ -4,11 +4,11 @@ The tabla is a pair of hand drums from North India: the small, high dayan under 
 
 ## 1. A finger on a tuned skin
 
-The starting patch's saw becomes a mallet, the finger, and a resonator goes after it, the dayan. The string kind gives the whole multiples, and its places shape them as a string's: a mode is struck by how far it moves at the strike point, sin(n pi x), so a stroke in the middle sounds the odd harmonics and one near the edge sounds them all. That is not how a round skin's places work, but it is how a tabla player's strokes come out: the rim strokes are bright with upper harmonics, the centre strokes round. With key tracking off the dayan is at 294 Hz, D4, on every key.
+The starting patch's oscillator, WT1, becomes a mallet, the finger, and a resonator goes after it, the dayan. The string kind gives the whole multiples, and its places shape them as a string's: a mode is struck by how far it moves at the strike point, sin(n pi x), so a stroke in the middle sounds the odd harmonics and one near the edge sounds them all. That is not how a round skin's places work, but it is how a tabla player's strokes come out: the rim strokes are bright with upper harmonics, the centre strokes round. With key tracking off the dayan is at 294 Hz, D4, on every key.
 
 ```calmsynth
 new "Tabla.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 finger
 set finger hardness 1500
 set finger dynamics 18

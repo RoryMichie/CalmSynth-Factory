@@ -4,11 +4,11 @@ A soft FM electric piano, chorused and washed in reverb, then put through a spec
 
 ## 1. The FM piano
 
-Replace the saw with the classic FM kit. Its two operators are a stack: operator 2, at the same frequency as the note, modulates operator 1's phase, and operator 1 goes to the output. Both indexes rest at 0, for envelopes to add to. The level envelope is the note's loudness on operator 1, falling exponentially, 60 dB in 4 seconds, as a struck note does.
+Replace the starting oscillator, WT1, with the classic FM kit. Its two operators are a stack: operator 2, at the same frequency as the note, modulates operator 1's phase, and operator 1 goes to the output. Both indexes rest at 0, for envelopes to add to. The level envelope is the note's loudness on operator 1, falling exponentially, 60 dB in 4 seconds, as a struck note does.
 
 ```calmsynth
 new "Watery FM Keys.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 rename FM1 keys
 set keys "operator 1 index" 0
 set keys "operator 2 index" 0

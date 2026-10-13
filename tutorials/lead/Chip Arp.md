@@ -8,7 +8,6 @@ The sound is the NES's 25 percent pulse, made as in NES Pulse Lead, sections 1 a
 
 ```calmsynth
 new "Chip Arp.calmsynth"
-replace VA1 wavetable
 rename WT1 pulse
 table wave pulse "if(x < 0.5 / 2 ^ (frame - 1), 1, -1) - (1 / 2 ^ (frame - 1) - 1)" --frames 1-3
 table rename pulse "NES pulses"

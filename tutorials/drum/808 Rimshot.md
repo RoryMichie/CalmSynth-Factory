@@ -4,11 +4,11 @@ The TR-808's rimshot is two bridged-T resonances, at 455 and 1703 Hz, struck tog
 
 ## 1. Two rings struck together
 
-As in the 808 Kick tutorial, the starting patch's saw becomes a mallet, the trigger pulse, and a resonator with a single mode is a bridged-T. The second resonator is inserted beside the first, so it too goes to the voice sum, and the pulse is connected into it. Read from the recording, the two ring at 455 and 1703 Hz, and both die within 20 milliseconds: 60 dB in 0.017 and 0.015 seconds. A hard pulse, 7900 Hz, strikes both with the same force.
+As in the 808 Kick tutorial, the starting patch's oscillator becomes a mallet, the trigger pulse, and a resonator with a single mode is a bridged-T. The second resonator is inserted beside the first, so it too goes to the voice sum, and the pulse is connected into it. Read from the recording, the two ring at 455 and 1703 Hz, and both die within 20 milliseconds: 60 dB in 0.017 and 0.015 seconds. A hard pulse, 7900 Hz, strikes both with the same force.
 
 ```calmsynth
 new "808 Rimshot.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 pulse
 set pulse hardness 7900
 insert resonator before "voice sum" audio

@@ -1,13 +1,14 @@
 # Prophet Strings
 
-The Sequential Prophet-5 has no chorus and no ensemble effect, and yet its string pads are some of the widest of their time. Two things do it. Its oscillators are voltage controlled, and each voice's pair wanders a little in pitch on its own, so a chord is never quite in tune with itself and its notes beat against one another at rates that keep changing. And a string section brightens as it swells, the bows biting harder as they speed up, which a filter envelope slower than the amplitude's gives. This tutorial builds both from the starting patch, a saw straight into the voice sum.
+The Sequential Prophet-5 has no chorus and no ensemble effect, and yet its string pads are some of the widest of their time. Two things do it. Its oscillators are voltage controlled, and each voice's pair wanders a little in pitch on its own, so a chord is never quite in tune with itself and its notes beat against one another at rates that keep changing. And a string section brightens as it swells, the bows biting harder as they speed up, which a filter envelope slower than the amplitude's gives. This tutorial builds both from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of 0.45 seconds, a sustain of 1, and a release of 0.9 seconds, the swell and fade of bowed strings.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of 0.45 seconds, a sustain of 1, and a release of 0.9 seconds, the swell and fade of bowed strings.
 
 ```calmsynth
 new "Prophet Strings.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

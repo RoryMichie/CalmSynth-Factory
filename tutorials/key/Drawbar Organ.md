@@ -11,7 +11,6 @@ The drawbars are named in feet, the lengths of organ pipes: 8' sounds the note p
 
 ```calmsynth
 new "Drawbar Organ.calmsynth"
-replace VA1 wavetable
 set WT1 pitch -12
 ```
 

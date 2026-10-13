@@ -4,11 +4,11 @@ The felt piano of modern ambient and chillout records is an upright with a strip
 
 ## 1. The felt and the strings
 
-Replace the saw with a mallet and set its blow to felt: the pulse a hardening spring of felt makes, which rises steeply and keeps more above its hardness than a round blow. Insert a string before the voice sum, and connect the string's struck output back to the mallet's string input, so the felt feels the string under it, giving way as the string does; the patch makes that connection a sample late, as it closes a loop.
+Replace the starting oscillator, WT1, with a mallet and set its blow to felt: the pulse a hardening spring of felt makes, which rises steeply and keeps more above its hardness than a round blow. Insert a string before the voice sum, and connect the string's struck output back to the mallet's string input, so the felt feels the string under it, giving way as the string does; the patch makes that connection a sample late, as it closes a loop.
 
 ```calmsynth
 new "Felt Piano.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 hammer
 setting hammer blow felt
 insert string before "voice sum" audio

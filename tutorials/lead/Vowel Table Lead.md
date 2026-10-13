@@ -4,10 +4,11 @@ A vowel is a shape of spectrum: a few peaks, the formants, at frequencies fixed 
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1. A quick attack and a sustain of 0.8 under a slightly louder start give a sung note's front, and a release of 0.2 seconds lets it end like a breath running out.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1. A quick attack and a sustain of 0.8 under a slightly louder start give a sung note's front, and a release of 0.2 seconds lets it end like a breath running out.
 
 ```calmsynth
 new "Vowel Table Lead.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1
@@ -53,7 +54,7 @@ set voice "spectral warp" 0.5
 
 ## 4. Walking the vowels
 
-A triangle inserted free is an LFO for every voice. With tempo sync on, 0.25 Hz is one cycle every two bars, and it moves the frame from 0 to 1 and back: a, e, i, o, u, and back to a. The spectral interpolation between frames moves each harmonic's level smoothly from one vowel to the next. The modulation is named walk depth, for the variations to change.
+A triangle inserted free is an LFO for every voice. With tempo sync on, 0.25 Hz is one cycle every two bars, and it moves the frame from 0 to 1 and back: a, e, i, o, u, and back to a. The crossfade between frames, the oscillator's interpolation, moves each harmonic's level smoothly from one vowel to the next. The modulation is named walk depth, for the variations to change.
 
 ```calmsynth
 insert triangle free

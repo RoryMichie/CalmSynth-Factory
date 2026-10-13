@@ -1,13 +1,14 @@
 # CS-80 Swell
 
-The Yamaha CS-80 is the sound of Vangelis's film scores: big, slow brass that swells out of nothing, bends up into its pitch, and opens as the player leans into the key. Its voices have a high pass and a low pass filter in series, and one control, brilliance, moves both at once, so the whole band of the sound lifts together rather than only its top. Its keyboard is touch sensitive, and touch goes to brilliance too: play harder and the note is brighter and thinner, not only louder. This tutorial builds that swell from the starting patch, a saw straight into the voice sum, around a single number that every part of the brightness follows.
+The Yamaha CS-80 is the sound of Vangelis's film scores: big, slow brass that swells out of nothing, bends up into its pitch, and opens as the player leans into the key. Its voices have a high pass and a low pass filter in series, and one control, brilliance, moves both at once, so the whole band of the sound lifts together rather than only its top. Its keyboard is touch sensitive, and touch goes to brilliance too: play harder and the note is brighter and thinner, not only louder. This tutorial builds that swell from a saw straight into the voice sum, around a single number that every part of the brightness follows.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of a quarter of a second, a sustain of 0.9, and a long release of 1.2 seconds, so chords overlap as they change.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: an attack of a quarter of a second, a sustain of 0.9, and a long release of 1.2 seconds, so chords overlap as they change.
 
 ```calmsynth
 new "CS-80 Swell.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

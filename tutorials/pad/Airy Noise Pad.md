@@ -1,13 +1,14 @@
 # Airy Noise Pad
 
-A pad made of breath: noise, tuned. A comb filter is a short delay fed back on itself, one period of the note long, so whatever goes in rings at the note and its harmonics; fed noise, it gives back a breathy, pitched hiss, somewhere between wind and a flute, and how long it rings decides which of the two it is nearer. A slow, chaotic wind of modulation moves its brightness so that it never sits still. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+A pad made of breath: noise, tuned. A comb filter is a short delay fed back on itself, one period of the note long, so whatever goes in rings at the note and its harmonics; fed noise, it gives back a breathy, pitched hiss, somewhere between wind and a flute, and how long it rings decides which of the two it is nearer. A slow, chaotic wind of modulation moves its brightness so that it never sits still. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The envelope and the noise
 
-A slow envelope, as for any pad; then replace VA1 with pink noise, which has equal power in every octave and so sounds even rather than hissy. The noise module is per voice and stereo, each side its own noise, so every note is wide from the start.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A slow envelope, as for any pad; then replace VA1 with pink noise, which has equal power in every octave and so sounds even rather than hissy. The noise module is per voice and stereo, each side its own noise, so every note is wide from the start.
 
 ```calmsynth
 new "Airy Noise Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

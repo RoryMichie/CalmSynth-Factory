@@ -4,11 +4,12 @@ A bowed string sings because the bow sticks and slips: the string is dragged alo
 
 ## 1. The kit
 
-Replace the saw with the bowed string. Its bow's speed is 0.2 and its force 0.9, a pairing that settles cleanly on every key from E1 to C7; it lands and lifts over 15 ms and plays while the key is held. Every key has a damper, so the note stops when the key comes up. The plate body rings so briefly that its modes run together into a body's colour rather than a ring.
+Remove the starting oscillator, WT1, and put the bowed string before the voice sum's audio input. Its bow's speed is 0.2 and its force 0.9, a pairing that settles cleanly on every key from E1 to C7; it lands and lifts over 15 ms and plays while the key is held. Every key has a damper, so the note stops when the key comes up. The plate body rings so briefly that its modes run together into a body's colour rather than a ring.
 
 ```calmsynth
 new "Solo Cello.calmsynth"
-replace VA1 "bowed string"
+remove WT1
+insert "bowed string" before "voice sum" audio
 rename "instrument kit1" cello
 ```
 

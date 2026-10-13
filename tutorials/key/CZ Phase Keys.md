@@ -6,7 +6,6 @@ Casio's CZ synthesizers had no filter. They read a cosine through a bent phase: 
 
 ```calmsynth
 new "CZ Phase Keys.calmsynth"
-replace VA1 wavetable
 ```
 
 ## 2. Phase distortion, by wave formula

@@ -1,11 +1,14 @@
 # Evolving Formant Pad
 
-A pad that changes while it is held: the note starts round, a bright resonance climbs slowly through its harmonics like a vowel opening, and falls back, never quite repeating against the slow sway laid over it. This is the wavetable pad of the Waldorf PPG and Microwave and of every modern wavetable synth, where the table is a row of waves and a slow modulator moves through them. Here the table is written by a formula, so its every frame is known, and a drawn MSEG moves through it. It is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+A pad that changes while it is held: the note starts round, a bright resonance climbs slowly through its harmonics like a vowel opening, and falls back, never quite repeating against the slow sway laid over it. This is the wavetable pad of the Waldorf PPG and Microwave and of every modern wavetable synth, where the table is a row of waves and a slow modulator moves through them. Here the table is written by a formula, so its every frame is known, and a drawn MSEG moves through it. It is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The slow envelope
 
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw.
+
 ```calmsynth
 new "Evolving Formant Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

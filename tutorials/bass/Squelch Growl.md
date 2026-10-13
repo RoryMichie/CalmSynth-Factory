@@ -1,6 +1,6 @@
 # Squelch Growl
 
-A 303's squelch is a resonant filter falling after each note: a vowel that closes from "ee" to "oo" in a fraction of a second. Resampled into a wavetable, that fall becomes a row of frames, one period each, from wide open to shut, and each frame is brought to full level, so the closed end is as loud as the open. An LFO then plays the row back and forth at any speed, and the 303's one vowel becomes a growl that keeps talking for as long as the key is held. The idea is resampling another patch: the source here is Acid Bass from this library, and the table is the reader's to make again.
+A 303's squelch is a resonant filter falling after each note: a vowel that closes from "ee" to "oo" in a fraction of a second. Resampled into a wavetable, that fall becomes a row of frames, one period each, from wide open to shut, and the whole table is brought to full level by one gain, which keeps each frame's level: the 303's level holds as its filter closes, so the closed end is within about 5 dB of the open. An LFO then plays the row back and forth at any speed, and the 303's one vowel becomes a growl that keeps talking for as long as the key is held. The idea is resampling another patch: the source here is Acid Bass from this library, and the table is the reader's to make again.
 
 ## 1. Resampling Acid Bass
 
@@ -26,11 +26,10 @@ table save "free WT1" "wavetables/Acid Squelch CL.wav"
 
 ## 3. The growl
 
-Start a new patch, replace its saw with a wavetable oscillator, and load the table into it. Three unison copies, a tenth of a semitone apart at the outside, at random phases, thicken it. The table was cut at C4, so its resonance sits on fixed harmonics: played at C2 the vowel is two octaves lower in hertz, as a bass's should be.
+Start a new patch and load the table into WT1, the wavetable oscillator it starts with. Three unison copies, a tenth of a semitone apart at the outside, at random phases, thicken it. The table was cut at C4, so its resonance sits on fixed harmonics: played at C2 the vowel is two octaves lower in hertz, as a bass's should be.
 
 ```calmsynth
 new
-replace VA1 wavetable
 wavetable WT1 "wavetables/Acid Squelch CL.wav"
 setting WT1 unison 3
 set WT1 detune 0.1

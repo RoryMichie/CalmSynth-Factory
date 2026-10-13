@@ -4,10 +4,11 @@ The buffer glitch catches one period of whatever is sounding when a note begins 
 
 ## 1. A saw and noise, caught
 
-Put white noise beside the saw, so both go into the voice sum, and then a buffer glitch before the voice sum's audio, so it takes both. Its tuning is set to exact, read between samples, so the loop plays at the note's pitch rather than up to a few hertz flat. An envelope on the voice sum's amplitude, held at 1 while the key is down and released in 50 milliseconds, ends each note cleanly.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Put white noise beside the saw, so both go into the voice sum, and then a buffer glitch before the voice sum's audio, so it takes both. Its tuning is set to exact, read between samples, so the loop plays at the note's pitch rather than up to a few hertz flat. An envelope on the voice sum's amplitude, held at 1 while the key is down and released in 50 milliseconds, ends each note cleanly.
 
 ```calmsynth
 new "Glitch Stutter.calmsynth"
+replace WT1 saw
 insert "white noise" beside VA1
 insert "buffer glitch" before "voice sum" audio
 rename glitch1 glitch

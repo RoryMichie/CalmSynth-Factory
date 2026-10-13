@@ -1,13 +1,14 @@
 # Glass Bell Pad
 
-A bell pad is two sounds in one note: a bell struck at the front, whose inharmonic ring dies away, and a soft pad swelling in under it as it fades, so a chord is heard first as a chime and then as a held glassy wash. The DX7's bell and glass patches are the source of both, and both are frequency modulation: a modulator at a ratio that is not a whole number makes partials that are not harmonics, which is a bell; a modulator many times the carrier's frequency at a small index adds a few high partials, which is glass. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+A bell pad is two sounds in one note: a bell struck at the front, whose inharmonic ring dies away, and a soft pad swelling in under it as it fades, so a chord is heard first as a chime and then as a held glassy wash. The DX7's bell and glass patches are the source of both, and both are frequency modulation: a modulator at a ratio that is not a whole number makes partials that are not harmonics, which is a bell; a modulator many times the carrier's frequency at a small index adds a few high partials, which is glass. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-The bell must strike at once, so the amplitude's attack is 3 milliseconds; the operators' own envelopes, below, shape the note from there. The release of 3.5 seconds lets a chord ring after the keys come up.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The bell must strike at once, so the amplitude's attack is 3 milliseconds; the operators' own envelopes, below, shape the note from there. The release of 3.5 seconds lets a chord ring after the keys come up.
 
 ```calmsynth
 new "Glass Bell Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

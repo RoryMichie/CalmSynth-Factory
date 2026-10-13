@@ -4,10 +4,11 @@ A choir is many voices singing one vowel, each a little off the others in pitch 
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1. A choir does not start at once: an attack of 0.6 seconds lets each chord swell in, and a release of 1.5 seconds lets it hang after the keys come up. The sustain of 1 holds it at full level while the keys are held.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1. A choir does not start at once: an attack of 0.6 seconds lets each chord swell in, and a release of 1.5 seconds lets it hang after the keys come up. The sustain of 1 holds it at full level while the keys are held.
 
 ```calmsynth
 new "Choir Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

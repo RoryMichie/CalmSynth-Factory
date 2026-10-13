@@ -4,11 +4,11 @@ A handclap from a crowd is many hands landing a few milliseconds apart, and the 
 
 ## 1. Noise through a band
 
-The starting patch's saw becomes white noise, and a band pass at 1050 Hz with a Q of 2.6 takes a narrow band of it. In the recording the clap's loudest third octaves are around 1 kHz, falling away on either side, and a band this narrow gives the noise a faint pitch, the 808 clap's hollow sound.
+The starting patch's oscillator, WT1, becomes white noise, and a band pass at 1050 Hz with a Q of 2.6 takes a narrow band of it. In the recording the clap's loudest third octaves are around 1 kHz, falling away on either side, and a band this narrow gives the noise a faint pitch, the 808 clap's hollow sound.
 
 ```calmsynth
 new "808 Clap.calmsynth"
-replace VA1 "white noise"
+replace WT1 "white noise"
 rename noise1 noise
 insert "band pass" before "voice sum" audio
 rename filter1 band
@@ -82,7 +82,7 @@ set limit drive 0
 insert gain before master audio
 rename gain1 output
 set output dB -6.5
-set "voice sum" dB 34
+set "voice sum" dB 35.5
 ```
 
 ## 4. Macros
@@ -123,7 +123,7 @@ set claps "point 3 length" 0.006
 set claps "point 5 length" 0.006
 set claps "point 7 length" 0.07
 set claps "point 8 start" 0
-set "voice sum" dB 37
+set "voice sum" dB 39
 save "patches/drum/808 Clap Tight CL.calmsynth"
 ```
 

@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Tropical Steel Pluck",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,7 +21,13 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
     },
     {
@@ -39,6 +45,7 @@
       "name": "FM1",
       "voicing": "per_voice",
       "settings": {
+        "laws": "free",
         "operator 1 destination": "output",
         "operator 1 feedback from": "itself",
         "operator 1 fixed": false,
@@ -81,6 +88,7 @@
         "decay": 0.800000011920929,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.4000000059604645,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -116,6 +124,7 @@
         "decay": 0.15000000596046448,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -620,5 +629,19 @@
       "combines": "adds"
     }
   ],
-  "tables": []
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    }
+  ]
 }

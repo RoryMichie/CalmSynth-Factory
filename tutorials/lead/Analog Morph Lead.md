@@ -4,11 +4,10 @@ The four waves of an analog synthesizer, sine, triangle, saw, and square, are fo
 
 ## 1. A wavetable oscillator
 
-The starting patch is a saw, VA1, into the voice sum. Replace it with a wavetable oscillator. A new one plays a table of one frame, a sine.
+The starting patch is a wavetable oscillator, WT1, into the voice sum. A new one plays a table of one frame, a sine.
 
 ```calmsynth
 new "Analog Morph Lead.calmsynth"
-replace VA1 wavetable
 ```
 
 ## 2. The four shapes, by harmonic formula
@@ -34,7 +33,7 @@ table show WT1
 
 `table show` reads each frame: all four at an RMS of 0.707, with brightnesses (the mean harmonic by power) of 1 for the sine, 1.04 for the triangle, 3.3 for the square, and 4.6 for the saw. The triangle's `if` matters: a comparison used as a factor would ask for -1 to a power that is not whole at the even harmonics, which is no number, and the formula would be refused.
 
-The frame input runs from 0 at the first frame to 1 at the last, so with four frames the sine is at 0, the triangle at 0.333, the saw at 0.667, and the square at 1. Between two frames the oscillator turns each harmonic from one to the other (its interpolation, spectral), so the way from triangle to saw grows the even harmonics in and brightens the odd ones together.
+The frame input runs from 0 at the first frame to 1 at the last, so with four frames the sine is at 0, the triangle at 0.333, the saw at 0.667, and the square at 1. Between two frames the oscillator crossfades the two waves (its interpolation, crossfade), so the way from triangle to saw grows the even harmonics in and brightens the odd ones. The triangle's 3rd, 7th, 11th, and every fourth harmonic on are upside down against the saw's, so each passes through nothing on the way, the 3rd three tenths of the way from triangle to saw and the higher ones sooner, before rising to the saw's level.
 
 ## 3. The amplitude envelope
 

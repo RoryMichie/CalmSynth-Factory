@@ -4,11 +4,11 @@ A bass drum is a wide, loose skin struck by a felt beater on a pedal. Three thin
 
 ## 1. A beater on a skin
 
-The starting patch's saw becomes a mallet, the beater, and a resonator goes after it, the skin. The felt blow is the pulse a felt head makes, rising steeply as the felt is squashed, which keeps more above its hardness than the round blow does. A hardness of 3000 Hz is a firm felt beater: in touch with the skin for a third of a millisecond.
+The starting patch's oscillator, WT1, becomes a mallet, the beater, and a resonator goes after it, the skin. The felt blow is the pulse a felt head makes, rising steeply as the felt is squashed, which keeps more above its hardness than the round blow does. A hardness of 3000 Hz is a firm felt beater: in touch with the skin for a third of a millisecond.
 
 ```calmsynth
 new "Acoustic Kick.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 beater
 setting beater blow felt
 set beater hardness 3000

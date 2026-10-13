@@ -4,10 +4,11 @@ Tuvan throat singers sing two notes at once: a low drone, and a whistle high abo
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1, swelling in over 0.3 seconds as a singer's breath does, holding while the key is held, and fading over 0.8 seconds.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1, swelling in over 0.3 seconds as a singer's breath does, holding while the key is held, and fading over 0.8 seconds.
 
 ```calmsynth
 new "Overtone Singer.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

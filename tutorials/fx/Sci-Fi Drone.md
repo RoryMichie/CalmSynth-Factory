@@ -4,10 +4,11 @@ The drone under a spaceship's corridor or an alien planet is a steady low tone t
 
 ## 1. Two saws, slowly beating
 
-Put a second saw beside the first, an octave down and 7 hundredths of a semitone further, and pitch the first up by 5 hundredths: the two beat against each other a few times a minute, the slowest movement in the drone. An envelope on the voice sum's amplitude fades the drone in over 1.5 seconds and out over 3 when the key comes up.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Put a second saw beside the first, an octave down and 7 hundredths of a semitone further, and pitch the first up by 5 hundredths: the two beat against each other a few times a minute, the slowest movement in the drone. An envelope on the voice sum's amplitude fades the drone in over 1.5 seconds and out over 3 when the key comes up.
 
 ```calmsynth
 new "Sci-Fi Drone.calmsynth"
+replace WT1 saw
 insert saw beside VA1
 set VA2 pitch -12.07
 set VA1 pitch 0.05

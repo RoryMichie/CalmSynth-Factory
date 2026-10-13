@@ -4,10 +4,11 @@ The Roland TR-909's bass drum is built the other way round from the 808's. Where
 
 ## 1. A triangle swept down
 
-The 909's oscillator makes a triangle-like wave, which the circuit rounds towards a sine. Measured against the recording, a triangle as it comes, nearly unrounded, has the harmonics the 909 has to within 3 dB through the eighth: the second harmonic 19 dB under the first, the third 29, the fourth 37. With key tracking at 0 the oscillator plays its own frequency, 53.8 Hz, whatever key is played.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The 909's oscillator makes a triangle-like wave, which the circuit rounds towards a sine. Measured against the recording, a triangle as it comes, nearly unrounded, has the harmonics the 909 has to within 3 dB through the eighth: the second harmonic 19 dB under the first, the third 29, the fourth 37. With key tracking at 0 the oscillator plays its own frequency, 53.8 Hz, whatever key is played.
 
 ```calmsynth
 new "909 Kick.calmsynth"
+replace WT1 saw
 rename VA1 osc
 setting osc shape triangle
 setting osc "key tracking" 0
@@ -137,12 +138,13 @@ Each of these starts from 909 Kick and changes a few things.
 
 ### 7.1. 909 Kick Short
 
-The decay knob turned down: the note falls 60 dB in 0.3 seconds, so the kick is the sweep and little after it, a tight kick for fast patterns. This was set against a short recording of the machine.
+The decay knob turned down: the note falls 60 dB in 0.3 seconds, so the kick is the sweep and little after it, a tight kick for fast patterns. The attack macro's modulation of the click, mod7, reaches 9 dB rather than 12, as the shorter kick's click peaks nearer clipping. This was set against a short recording of the machine.
 
 ```calmsynth
 load "patches/drum/909 Kick CL.calmsynth"
 set "amp env" decay 0.3
-set "voice sum" dB 6
+set mod7 maximum 9
+set "voice sum" dB 6.3
 save "patches/drum/909 Kick Short CL.calmsynth"
 ```
 

@@ -4,13 +4,13 @@ A kalimba is a row of steel tines, each clamped at one end over a bridge and fli
 
 ## 1. Thumb and tine
 
-Replace the saw with a mallet, renamed thumb, 2500 Hz hard: a fleshy thumb with a little nail. Put a resonator between it and the voice sum, of kind tine: a bar held at one end, whose places run from the clamped end, 0, to the free tip, 1. Four modes are plenty.
+Replace the starting oscillator, WT1, with a mallet, renamed thumb, 2500 Hz hard: a fleshy thumb with a little nail. Put a resonator between it and the voice sum, of kind tine: a bar held at one end, whose places run from the clamped end, 0, to the free tip, 1. Four modes are plenty.
 
 The thumb pushes the tine at 0.7 of its length and the sound is heard at the tip. A mode is driven by how far it moves at the strike point, so the place sets the balance of the overtone: struck at 0.7, the second mode at 6.27 times the note starts 9 dB under the first; at 0.5 it would be louder than the first, and near the tip, at 0.95, 5 dB under. The second mode dies sooner than the first, as the top decay of 0.6 seconds makes it, so each note is a bright flick that settles onto a pure tone.
 
 ```calmsynth
 new "Kalimba.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 thumb
 set thumb hardness 2500
 insert resonator before "voice sum" audio

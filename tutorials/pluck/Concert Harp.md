@@ -4,11 +4,12 @@ The instrument kit is a piano when it starts, but its exciter and its part are s
 
 ## 1. From piano to harp
 
-Replace the saw with the piano, then change what it is. The exciter becomes a pluck: a blow at its peak from its first sample, falling straight to nothing over the contact, whose spectrum falls 6 dB an octave above its hardness where the hammer's falls far faster, so it is bright. One string a note, as a harp has; no dampers, as a harp's strings ring until the player stops them; no sympathetic strings. The body becomes a plate of 64 modes from 120 Hz, 12 dB under the strings, which are heard straight; the hammer's knock and the dampers' noise are taken out.
+Remove the starting oscillator, WT1, put the piano before the voice sum's audio input, and change what it is. The exciter becomes a pluck: a blow at its peak from its first sample, falling straight to nothing over the contact, whose spectrum falls 6 dB an octave above its hardness where the hammer's falls far faster, so it is bright. One string a note, as a harp has; no dampers, as a harp's strings ring until the player stops them; no sympathetic strings. The body becomes a plate of 64 modes from 120 Hz, 12 dB under the strings, which are heard straight; the hammer's knock and the dampers' noise are taken out.
 
 ```calmsynth
 new "Concert Harp.calmsynth"
-replace VA1 piano
+remove WT1
+insert piano before "voice sum" audio
 rename "instrument kit1" harp
 setting harp exciter pluck
 setting harp strings 1

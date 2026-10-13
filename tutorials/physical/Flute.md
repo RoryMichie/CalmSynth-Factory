@@ -4,11 +4,12 @@ A flute has no reed. The player blows a jet of air across the edge of the embouc
 
 ## 1. The kit
 
-Replace the saw with the flute. The jet blows while the key is held and stops when it is let go. Its travel is half the note's period, its rest is a fifth of the way off the edge, so it spends longer on one side and makes the even harmonics a concert flute has, and its low pass is at the note itself, so it bends slowly.
+Remove the starting oscillator, WT1, and put the flute before the voice sum's audio input. The jet blows while the key is held and stops when it is let go. Its travel is half the note's period, its rest is a fifth of the way off the edge, so it spends longer on one side and makes the even harmonics a concert flute has, and its low pass is at the note itself, so it bends slowly.
 
 ```calmsynth
 new "Flute.calmsynth"
-replace VA1 flute
+remove WT1
+insert flute before "voice sum" audio
 rename "instrument kit1" flute
 ```
 

@@ -4,11 +4,11 @@ A snare drum is two skins on a shallow shell, with a set of wires stretched acro
 
 ## 1. A stick on a skin
 
-The starting patch's saw becomes a mallet, the stick, and a resonator goes after it, the skin. A hardness of 4000 Hz is a wooden stick tip: in touch with the skin for a quarter of a millisecond. A tenth of its blow is noise, the crack of wood on plastic, and its dynamics of 18 dB is how much softer a ghost note is than a full stroke.
+The starting patch's oscillator, WT1, becomes a mallet, the stick, and a resonator goes after it, the skin. A hardness of 4000 Hz is a wooden stick tip: in touch with the skin for a quarter of a millisecond. A tenth of its blow is noise, the crack of wood on plastic, and its dynamics of 18 dB is how much softer a ghost note is than a full stroke.
 
 ```calmsynth
 new "Acoustic Snare.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 stick
 set stick hardness 4000
 set stick noise 0.1

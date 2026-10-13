@@ -4,17 +4,16 @@ The Commodore 64's sound chip, the SID, has a pulse wave whose width is a 12-bit
 
 ## 1. A table of pulse widths
 
-A pulse whose width changes is a wavetable whose frames are pulses of every width. Replace the saw with a wavetable oscillator and write 64 frames by a wave formula: the width runs from 0.5 at the first frame, a square, down to 0.05 at the last, as z runs from 0 to 1. As in NES Pulse Lead, the last term takes away the pulse's average, so every frame is centred.
+A pulse whose width changes is a wavetable whose frames are pulses of every width. Write 64 frames by a wave formula into WT1, the wavetable oscillator a new patch starts with: the width runs from 0.5 at the first frame, a square, down to 0.05 at the last, as z runs from 0 to 1. As in NES Pulse Lead, the last term takes away the pulse's average, so every frame is centred.
 
 ```calmsynth
 new "SID PWM Bass.calmsynth"
-replace VA1 wavetable
 rename WT1 pulse
 table wave pulse "if(x < 0.5 - 0.45 * z, 1, -1) - (2 * (0.5 - 0.45 * z) - 1)" --frames 1-64
 table rename pulse "SID pulse widths"
 ```
 
-Unlike the NES, the SID's oscillators run at about a megahertz, so its pulse is far less aliased; the oscillator's quality is left where it starts, which keeps only the harmonics below the top of the hearing. Its interpolation, spectral, moves smoothly from frame to frame, and with 64 frames each step is a width only 0.007 of a cycle different from the last, so a sweep across them is heard as one continuous change, as the SID's fine steps are.
+Unlike the NES, the SID's oscillators run at about a megahertz, so its pulse is far less aliased; the oscillator's quality is left where it starts, which keeps only the harmonics below the top of the hearing. Its interpolation, crossfade, moves smoothly from frame to frame, and with 64 frames each step is a width only 0.007 of a cycle different from the last, so a sweep across them is heard as one continuous change, as the SID's fine steps are.
 
 ## 2. The sweep
 

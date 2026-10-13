@@ -6,10 +6,11 @@ Hold one key. The patch never plays the same bar twice.
 
 ## 1. The melody's voice
 
-The starting saw becomes a triangle, an octave up, the melody's voice. A gain after it, renamed melody level, will be its envelope's. Its 3 dB puts the melody about 4 dB under the drone of two saws, as a triangle has far less in it than a saw.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting saw becomes a triangle, an octave up, the melody's voice. A gain after it, renamed melody level, will be its envelope's. Its 3 dB puts the melody about 4 dB under the drone of two saws, as a triangle has far less in it than a saw.
 
 ```calmsynth
 new "Lorenz Drone.calmsynth"
+replace WT1 saw
 setting VA1 shape triangle
 rename VA1 melody
 set melody pitch 12

@@ -1,13 +1,14 @@
 # Cloud Smear Pad
 
-Mutable Instruments' Clouds is a texture synthesizer: it records what comes into it and plays it back as grains, with its own diffuser, reverb and feedback after them, so an ordinary chord comes out smeared in time, wide, and grainy, a pad made of the memory of the chord rather than the chord. CalmSynth has Clouds whole, as Surge XT has it, in the Nimbus module. Its controls are Clouds' knobs, from 0 to 1 or from -1 to 1, not natural units. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+Mutable Instruments' Clouds is a texture synthesizer: it records what comes into it and plays it back as grains, with its own diffuser, reverb and feedback after them, so an ordinary chord comes out smeared in time, wide, and grainy, a pad made of the memory of the chord rather than the chord. CalmSynth has Clouds whole, as Surge XT has it, in the Nimbus module. Its controls are Clouds' knobs, from 0 to 1 or from -1 to 1, not natural units. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A soft saw chord
 
-The source is plain: the starting saw under a gentle envelope and a low pass at 1500 Hz, which keeps Clouds' grains from fizzing.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The source is plain: the starting saw under a gentle envelope and a low pass at 1500 Hz, which keeps Clouds' grains from fizzing.
 
 ```calmsynth
 new "Cloud Smear Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

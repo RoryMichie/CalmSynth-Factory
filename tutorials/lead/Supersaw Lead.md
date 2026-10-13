@@ -4,12 +4,10 @@ The Roland JP-8000's supersaw is seven sawtooth oscillators played at once, one 
 
 ## 1. A saw table
 
-A new wavetable oscillator plays a sine. Put one beside VA1, so it takes VA1's place into the voice sum, remove VA1, and write a saw into its table: every harmonic h at 1 / h of full scale.
+A new wavetable oscillator plays a sine. The starting patch's WT1 is one; write a saw into its table: every harmonic h at 1 / h of full scale.
 
 ```calmsynth
 new "Supersaw Lead.calmsynth"
-insert wavetable beside VA1
-remove VA1
 table harmonics WT1 "1 / h"
 table rename WT1 saw
 ```
@@ -63,7 +61,7 @@ set "tone filter" cutoff 12000
 insert "lush reverb" before master audio
 rename "lush reverb1" reverb
 set reverb mix 0.12
-set "voice sum" dB -5.5
+set "voice sum" dB -6
 ```
 
 ## 6. Macros
@@ -126,7 +124,7 @@ set WT2 detune 0.4
 setting WT2 "random phase" 1
 set WT2 pitch 12
 modulate detune value WT2 detune 0 1.2
-set "voice sum" dB -8.5
+set "voice sum" dB -9.5
 save "patches/lead/Supersaw Octaves CL.calmsynth"
 ```
 

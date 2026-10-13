@@ -4,11 +4,11 @@ A steel pan is the end of an oil drum, hammered into a shallow bowl and then int
 
 ## 1. A stick on a tuned note
 
-The starting patch's saw becomes a mallet, the stick, and a resonator goes after it, the pan. The formula kind places its modes where its ratio formula says: the first three at the whole multiples, and the rest at 1.07 times their number with a little of `rand`, a draw from -1 to 1 different for each mode, so they sit off the harmonics as an untuned plate's modes do. The level formula gives the three tuned modes their weight, the octave 3 dB and the twelfth 5 dB under the note, and the rest a sixth of that and less.
+The starting patch's oscillator, WT1, becomes a mallet, the stick, and a resonator goes after it, the pan. The formula kind places its modes where its ratio formula says: the first three at the whole multiples, and the rest at 1.07 times their number with a little of `rand`, a draw from -1 to 1 different for each mode, so they sit off the harmonics as an untuned plate's modes do. The level formula gives the three tuned modes their weight, the octave 3 dB and the twelfth 5 dB under the note, and the rest a sixth of that and less.
 
 ```calmsynth
 new "Steel Drum.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 stick
 set stick hardness 1500
 set stick noise 0.03

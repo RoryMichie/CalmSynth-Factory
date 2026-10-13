@@ -6,10 +6,11 @@ Each marimba is built from parts: a mallet, which gives a blow, into a resonator
 
 ## 1. The low bar
 
-A resonator, inserted before the voice sum's audio, takes the starting saw; replacing the saw with a mallet makes the mallet strike it. A marimba's bars are cut away underneath so that their second mode is two octaves above the first and the third about three octaves and a third above, where a plain bar's are at 2.76 and 5.40 times. The resonator's formula kind takes the ratios as a formula of the mode's number n: 1, 4, and 9.9, three modes, each quieter by its number. The bar rings 1.2 seconds at its lowest mode and 0.3 at 4 kHz. The mallet's hardness of 1500 Hz is a hard rubber mallet; it brings the note's velocity into the blow of itself, softer and duller for a softer note. A pan puts the low bar a little to the left.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A resonator, inserted before the voice sum's audio, takes the starting saw; replacing the saw with a mallet makes the mallet strike it. A marimba's bars are cut away underneath so that their second mode is two octaves above the first and the third about three octaves and a third above, where a plain bar's are at 2.76 and 5.40 times. The resonator's formula kind takes the ratios as a formula of the mode's number n: 1, 4, and 9.9, three modes, each quieter by its number. The bar rings 1.2 seconds at its lowest mode and 0.3 at 4 kHz. The mallet's hardness of 1500 Hz is a hard rubber mallet; it brings the note's velocity into the blow of itself, softer and duller for a softer note. A pan puts the low bar a little to the left.
 
 ```calmsynth
 new "Polymeter Marimba.calmsynth"
+replace WT1 saw
 insert resonator before "voice sum" audio
 rename resonator1 "low bar"
 replace VA1 mallet

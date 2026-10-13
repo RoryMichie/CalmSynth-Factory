@@ -4,11 +4,11 @@ The tam-tam is the orchestra's great flat gong: a plate of bronze a metre across
 
 ## 1. A soft beater on a great plate
 
-The starting patch's saw becomes a mallet, the beater, and a resonator goes after it, the plate. The plate kind's modes are spread evenly through the range, and 768 of them from 30 Hz reach past 12 kHz. A felt blow at 200 Hz, five milliseconds against the bronze, drives the plate fully only below 100 Hz: the boom.
+The starting patch's oscillator, WT1, becomes a mallet, the beater, and a resonator goes after it, the plate. The plate kind's modes are spread evenly through the range, and 768 of them from 30 Hz reach past 12 kHz. A felt blow at 200 Hz, five milliseconds against the bronze, drives the plate fully only below 100 Hz: the boom.
 
 ```calmsynth
 new "Tam-tam.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 beater
 setting beater blow felt
 set beater hardness 200

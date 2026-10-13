@@ -1,13 +1,14 @@
 # Sine Pluck
 
-A sine wave has one harmonic and no edge, so on its own it starts as softly as it sustains. Sweep its pitch down from a few octaves above the note in the first hundredth of a second and the ear hears that sweep not as a pitch but as a click: the attack of a struck thing. A pitch envelope on a sine is the whole idea here, and it is how many a drum machine's kick and a great many plucks and blips are made. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+A sine wave has one harmonic and no edge, so on its own it starts as softly as it sustains. Sweep its pitch down from a few octaves above the note in the first hundredth of a second and the ear hears that sweep not as a pitch but as a click: the attack of a struck thing. A pitch envelope on a sine is the whole idea here, and it is how many a drum machine's kick and a great many plucks and blips are made. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A sine that dies away
 
-Set the oscillator's shape to sine. An envelope on the voice sum's amplitude, multiplying it from 0 to 1, shapes each note. With the decay shape exponential and a sustain of 0, the note falls away the way a plucked or struck thing does, fastest at first: the 0.9 seconds is the time to fall 60 dB. The short release lets a note held past its decay end cleanly.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Set the oscillator's shape to sine. An envelope on the voice sum's amplitude, multiplying it from 0 to 1, shapes each note. With the decay shape exponential and a sustain of 0, the note falls away the way a plucked or struck thing does, fastest at first: the 0.9 seconds is the time to fall 60 dB. The short release lets a note held past its decay end cleanly.
 
 ```calmsynth
 new "Sine Pluck.calmsynth"
+replace WT1 saw
 setting VA1 shape sine
 insert envelope free
 rename "free env1" "amp env"

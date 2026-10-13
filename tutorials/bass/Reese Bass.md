@@ -4,11 +4,10 @@ The reese is the bass of drum and bass, named after Kevin Saunderson's "Just Wan
 
 ## 1. Two saws
 
-Replace the starting saw with a wavetable oscillator and write a saw into its one frame by formula: every harmonic at 2 over pi h, which is a saw of full scale. Two unison copies with a detune of 0.12 semitones sit 0.12 either side of the note, 24 cents apart: at C2 they beat about once a second. A spread of 0.5 puts them half apart in the stereo field, wide but not so wide that a mono club system loses them.
+Write a saw by formula into the one frame of WT1, the wavetable oscillator a new patch starts with: every harmonic at 2 over pi h, which is a saw of full scale. Two unison copies with a detune of 0.12 semitones sit 0.12 either side of the note, 24 cents apart: at C2 they beat about once a second. A spread of 0.5 puts them half apart in the stereo field, wide but not so wide that a mono club system loses them.
 
 ```calmsynth
 new "Reese Bass.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h)" --phase 0
 table rename WT1 saw
 setting WT1 unison 2

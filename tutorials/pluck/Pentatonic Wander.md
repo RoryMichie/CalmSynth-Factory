@@ -6,10 +6,11 @@ The sound is a sine with a second sine an octave up bending its phase, the class
 
 ## 1. The clock and the coin
 
-A square LFO at 8 Hz, tempo synced and restarting with each note, ticks sixteenths. The probability gate sends each opening of its trigger to its output a with its probability, or else to b. At a probability of 0.6, three ticks in five go to a, at random. Its draws come from a stream seeded the same way every time, so a render from the start is the same each time it is made; within one performance the stream runs on, and each held note plays a different line.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A square LFO at 8 Hz, tempo synced and restarting with each note, ticks sixteenths. The probability gate sends each opening of its trigger to its output a with its probability, or else to b. At a probability of 0.6, three ticks in five go to a, at random. Its draws come from a stream seeded the same way every time, so a render from the start is the same each time it is made; within one performance the stream runs on, and each held note plays a different line.
 
 ```calmsynth
 new "Pentatonic Wander.calmsynth"
+replace WT1 saw
 setting VA1 shape sine
 insert square free
 rename "free VA1" clock

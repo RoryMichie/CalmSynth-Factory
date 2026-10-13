@@ -4,11 +4,11 @@ The TR-808's snare is two halves mixed: a drum and its wires. The drum is two br
 
 ## 1. Two resonances
 
-As in the 808 Kick tutorial, the starting patch's saw becomes a mallet, the trigger pulse, and a resonator with a single mode is a bridged-T. Read from the recordings, the 808 snare's two resonances are at 179.7 and 331.7 Hz, the higher a little under a ninth above the lower, and they never move: every snare in the collection has them there, whatever its tone and snappy. With key tracking off each rings at its own frequency whatever key is played.
+As in the 808 Kick tutorial, the starting patch's oscillator becomes a mallet, the trigger pulse, and a resonator with a single mode is a bridged-T. Read from the recordings, the 808 snare's two resonances are at 179.7 and 331.7 Hz, the higher a little under a ninth above the lower, and they never move: every snare in the collection has them there, whatever its tone and snappy. With key tracking off each rings at its own frequency whatever key is played.
 
 ```calmsynth
 new "808 Snare.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 pulse
 insert resonator before "voice sum" audio
 rename resonator1 "low head"

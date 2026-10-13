@@ -4,11 +4,11 @@ The laser of every space game is a tone whose pitch falls several octaves in a t
 
 ## 1. A two-operator kit and its amplitude
 
-Replace the saw with the classic FM kit. A new kit is two operators in a stack: operator 2 feeds the phase of operator 1, which is heard. An envelope on the voice sum's amplitude, one-shot so the laser plays out however short the key, rises in a millisecond and falls in 0.35 seconds, a straight line in amplitude that ends cleanly at nothing.
+Replace the starting oscillator, WT1, with the classic FM kit. A new kit is two operators in a stack: operator 2 feeds the phase of operator 1, which is heard. An envelope on the voice sum's amplitude, one-shot so the laser plays out however short the key, rises in a millisecond and falls in 0.35 seconds, a straight line in amplitude that ends cleanly at nothing.
 
 ```calmsynth
 new "FM Laser.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

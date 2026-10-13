@@ -1,13 +1,14 @@
 # Shimmer Pad
 
-Shimmer is a reverb whose tail climbs: a pitch shifter an octave up sits in a feedback loop that feeds the reverb, so every pass round the loop adds the sound an octave higher, and a held chord blooms into a halo of octaves above itself. It was made famous by the Eventide H8000 and Brian Eno and Daniel Lanois's records with it, and it suits any simple sound. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+Shimmer is a reverb whose tail climbs: a pitch shifter an octave up sits in a feedback loop that feeds the reverb, so every pass round the loop adds the sound an octave higher, and a held chord blooms into a halo of octaves above itself. It was made famous by the Eventide H8000 and Brian Eno and Daniel Lanois's records with it, and it suits any simple sound. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A plain, soft source
 
-Shimmer adds its own brightness, so the source is plain: a triangle, which has only odd harmonics falling steeply, under a slow envelope. A one-second attack and a three-second release let the chord fade in and hang.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Shimmer adds its own brightness, so the source is plain: a triangle, which has only odd harmonics falling steeply, under a slow envelope. A one-second attack and a three-second release let the chord fade in and hang.
 
 ```calmsynth
 new "Shimmer Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

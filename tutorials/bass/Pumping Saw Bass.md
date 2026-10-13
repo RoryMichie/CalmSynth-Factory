@@ -4,10 +4,11 @@ The bass of big-room pop EDM in the manner of Zedd: two saws a little apart, pla
 
 ## 1. Two saws
 
-The starting patch's saw, pitched 10 cents down, and a second saw beside it 10 cents up. Twenty cents apart, the two beat a few times a second: enough to sound like two analog oscillators, not so much that a chord of them turns sour.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting patch's saw, pitched 10 cents down, and a second saw beside it 10 cents up. Twenty cents apart, the two beat a few times a second: enough to sound like two analog oscillators, not so much that a chord of them turns sour.
 
 ```calmsynth
 new "Pumping Saw Bass.calmsynth"
+replace WT1 saw
 set VA1 pitch -0.1
 insert saw beside VA1
 set VA2 pitch 0.1

@@ -4,10 +4,11 @@ A talking bass is a bright bass note pushed through the resonances of a mouth, w
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1, so the note sounds while the key is held. A sustain of 1 keeps the note at full level; the talking comes from the mouth, not the envelope. The short release ends each note cleanly.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1, so the note sounds while the key is held. A sustain of 1 keeps the note at full level; the talking comes from the mouth, not the envelope. The short release ends each note cleanly.
 
 ```calmsynth
 new "Talking Bass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

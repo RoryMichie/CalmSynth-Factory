@@ -4,10 +4,11 @@ Ring modulation multiplies two sounds together. Two sine waves multiplied give n
 
 ## 1. The ring modulator
 
-Set the oscillator's shape to sine and put a gain module after it, before the voice sum. A gain's amplitude is a plain multiplier, and what is connected to it multiplies, so anything connected there multiplies the sound: a gain is a ring modulator waiting for a second signal.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Set the oscillator's shape to sine and put a gain module after it, before the voice sum. A gain's amplitude is a plain multiplier, and what is connected to it multiplies, so anything connected there multiplies the sound: a gain is a ring modulator waiting for a second signal.
 
 ```calmsynth
 new "Ring Mod Bell.calmsynth"
+replace WT1 saw
 setting VA1 shape sine
 insert gain before "voice sum" audio
 rename gain1 ring

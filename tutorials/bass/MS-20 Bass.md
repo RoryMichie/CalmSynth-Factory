@@ -1,13 +1,14 @@
 # MS-20 Bass
 
-The Korg MS-20 has two filters in series, a high pass and then a low pass, and both of them resonate. Turn both peaks up and the sound is squeezed between two whistles, with the high pass cutting the bottom away and ringing where it cuts, and the low pass ringing at the top: a hollow, snarling band that moves as either cutoff moves. The filters are the Korg 35 circuit, which saturates inside its own feedback loop, so pushed hard they growl rather than simply get louder. This tutorial builds an MS-20 bass from the starting patch, a saw straight into the voice sum.
+The Korg MS-20 has two filters in series, a high pass and then a low pass, and both of them resonate. Turn both peaks up and the sound is squeezed between two whistles, with the high pass cutting the bottom away and ringing where it cuts, and the low pass ringing at the top: a hollow, snarling band that moves as either cutoff moves. The filters are the Korg 35 circuit, which saturates inside its own feedback loop, so pushed hard they growl rather than simply get louder. This tutorial builds an MS-20 bass from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: a gentle fall to a sustain of 0.7, and a short release of 60 milliseconds, as a bass line wants.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1: a gentle fall to a sustain of 0.7, and a short release of 60 milliseconds, as a bass line wants.
 
 ```calmsynth
 new "MS-20 Bass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

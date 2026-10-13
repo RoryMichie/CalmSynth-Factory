@@ -1,13 +1,14 @@
 # String Machine
 
-The string machines of the 1970s, the ARP Solina above all, made their strings from an organ's insides: one set of oscillators divided down to every key, sawtooths at two footages, and an ensemble chorus that turned that plain buzz into an orchestra. The ensemble is the whole idea. It is three delay lines, each swung by a slow and a fast wobble together, mixed: the slow wobble detunes the copies against each other as a section of players is out of tune, and the fast one gives each a vibrato. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+The string machines of the 1970s, the ARP Solina above all, made their strings from an organ's insides: one set of oscillators divided down to every key, sawtooths at two footages, and an ensemble chorus that turned that plain buzz into an orchestra. The ensemble is the whole idea. It is three delay lines, each swung by a slow and a fast wobble together, mixed: the slow wobble detunes the copies against each other as a section of players is out of tune, and the fast one gives each a vibrato. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. An organ's envelope
 
-A string machine's keys open and close a gate, softened by an attack and a release and no more: there is no decay, and the sustain is full. An attack of 0.35 seconds is the bow settling on the string; a release of 1.2 seconds lets each chord hang a moment.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A string machine's keys open and close a gate, softened by an attack and a release and no more: there is no decay, and the sustain is full. An attack of 0.35 seconds is the bow settling on the string; a release of 1.2 seconds lets each chord hang a moment.
 
 ```calmsynth
 new "String Machine.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

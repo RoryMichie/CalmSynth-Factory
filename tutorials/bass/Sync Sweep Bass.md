@@ -4,11 +4,10 @@ Hard sync is two oscillators, one restarting the other. The sync source runs at 
 
 ## 1. The synced oscillator
 
-Replace the saw with a wavetable oscillator, as only the wavetable oscillator has a sync input, and write a sawtooth into its table: the harmonics formula "1 / h" gives every harmonic at one over its number, which is a saw. Rename the table to say so, and turn the oscillator's sync to hard.
+The starting oscillator, WT1, is a wavetable oscillator, which alone has a sync input; write a sawtooth into its table: the harmonics formula "1 / h" gives every harmonic at one over its number, which is a saw. Rename the table to say so, and turn the oscillator's sync to hard.
 
 ```calmsynth
 new "Sync Sweep Bass.calmsynth"
-replace VA1 wavetable
 rename WT1 "synced osc"
 table harmonics "synced osc" "1 / h"
 table rename "synced osc" saw

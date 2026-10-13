@@ -4,10 +4,11 @@ The sample and hold on a resonant filter is the oldest generative sound in synth
 
 ## 1. The filter that follows the key
 
-A state-variable low pass with a key tracking of 1 has its cutoff set for the A at 440 Hz and multiplied by the note's frequency over 440. So a cutoff of 440 times a number is that harmonic of whatever note is played: 3080 Hz is the seventh harmonic of A, and of C3 it is 916 Hz, the seventh of C3. The cutoff rests at 0, as everything is to come from the map. A Q of 12 makes the filter ring at its cutoff, a narrow peak that sings the harmonic it sits on.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A state-variable low pass with a key tracking of 1 has its cutoff set for the A at 440 Hz and multiplied by the note's frequency over 440. So a cutoff of 440 times a number is that harmonic of whatever note is played: 3080 Hz is the seventh harmonic of A, and of C3 it is 916 Hz, the seventh of C3. The cutoff rests at 0, as everything is to come from the map. A Q of 12 makes the filter ring at its cutoff, a narrow peak that sings the harmonic it sits on.
 
 ```calmsynth
 new "Random Harmonic Bleeps.calmsynth"
+replace WT1 saw
 insert "low pass" before "voice sum" audio
 rename filter1 filter
 setting filter "key tracking" 1

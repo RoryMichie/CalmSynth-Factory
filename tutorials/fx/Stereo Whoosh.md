@@ -4,11 +4,11 @@ A whoosh is something passing by: it comes up out of nothing, peaks as it passes
 
 ## 1. Noise through a band pass
 
-Replace the saw with white noise, which is stereo, each side its own noise, so that the pan has two sides to move between. Put a band pass before the voice sum's audio with a Q of 2, narrow enough to be heard as a pitch of air rather than as hiss. Its cutoff rests at 0; the next step gives it all its hertz.
+Replace the starting oscillator, WT1, with white noise, which is stereo, each side its own noise, so that the pan has two sides to move between. Put a band pass before the voice sum's audio with a Q of 2, narrow enough to be heard as a pitch of air rather than as hiss. Its cutoff rests at 0; the next step gives it all its hertz.
 
 ```calmsynth
 new "Stereo Whoosh.calmsynth"
-replace VA1 "white noise"
+replace WT1 "white noise"
 insert "band pass" before "voice sum" audio
 rename filter1 band
 set band cutoff 0

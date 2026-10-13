@@ -1,11 +1,14 @@
 # Shepard Pad
 
-Roger Shepard's tone is a chord of octaves, every octave of one note at once, under a fixed bell-shaped curve of loudness: the octaves in the middle of the hearing range loud, those at the bottom and the top fading to nothing. Play a C and then the C above it, and the curve has not moved: the second note sounds the same as the first. So the pitch has a name but no octave, and a scale played upward goes on rising forever without getting higher. Risset's endless glissando, which Endless Riser builds from eight gliding sines, is the same idea in motion; here it is a playable pad, where every note is a Shepard tone and the keyboard is a circle. It is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+Roger Shepard's tone is a chord of octaves, every octave of one note at once, under a fixed bell-shaped curve of loudness: the octaves in the middle of the hearing range loud, those at the bottom and the top fading to nothing. Play a C and then the C above it, and the curve has not moved: the second note sounds the same as the first. So the pitch has a name but no octave, and a scale played upward goes on rising forever without getting higher. Risset's endless glissando, which Endless Riser builds from eight gliding sines, is the same idea in motion; here it is a playable pad, where every note is a Shepard tone and the keyboard is a circle. It is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The envelope
 
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw.
+
 ```calmsynth
 new "Shepard Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

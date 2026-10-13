@@ -4,10 +4,11 @@ A tape stop is a turntable or tape machine losing power: the music slows, its pi
 
 ## 1. The sound to stop
 
-Any sound will do; here it is two saws an octave apart, a tenth of a semitone apart in tune, through a low pass at 2500 Hz, held at full level while the key is down.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Any sound will do; here it is two saws an octave apart, a tenth of a semitone apart in tune, through a low pass at 2500 Hz, held at full level while the key is down.
 
 ```calmsynth
 new "Tape Stop.calmsynth"
+replace WT1 saw
 insert saw beside VA1
 set VA2 pitch -12
 set VA1 pitch 0.1

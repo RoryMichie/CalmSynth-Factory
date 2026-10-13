@@ -4,11 +4,11 @@ A crash cymbal played backwards is the swell that sucks into a downbeat: it star
 
 ## 1. Metal from two operators
 
-Replace the saw with the classic FM kit and make both operators fixed, so the cymbal sounds the same whatever key is played: operator 1 at 587 Hz and operator 2 at 1349 Hz, a ratio of 2.3 that lines up with no harmonic series. Operator 2 drives operator 1 with an index of 12 radians, which spreads sidebands across the whole spectrum, and its feedback of 2 radians turns its own sine to noise, so the sidebands smear into a hiss with a metallic grain. A high pass at 2500 Hz takes away the body below a cymbal's sizzle, and a low pass at 9000 Hz takes off the glassy top that FM spreads up to 20 kHz, where a cymbal has less: it brings the centre of the spectrum down from 13 kHz to about 6.5.
+Replace the starting oscillator, WT1, with the classic FM kit and make both operators fixed, so the cymbal sounds the same whatever key is played: operator 1 at 587 Hz and operator 2 at 1349 Hz, a ratio of 2.3 that lines up with no harmonic series. Operator 2 drives operator 1 with an index of 12 radians, which spreads sidebands across the whole spectrum, and its feedback of 2 radians turns its own sine to noise, so the sidebands smear into a hiss with a metallic grain. A high pass at 2500 Hz takes away the body below a cymbal's sizzle, and a low pass at 9000 Hz takes off the glassy top that FM spreads up to 20 kHz, where a cymbal has less: it brings the centre of the spectrum down from 13 kHz to about 6.5.
 
 ```calmsynth
 new "Reverse Cymbal.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 setting FM1 "operator 1 fixed" on
 setting FM1 "operator 2 fixed" on
 set FM1 "operator 1 frequency" 587

@@ -4,12 +4,11 @@ The lead of future house, as Oliver Heldens and Tchami made it around 2014: a sh
 
 ## 1. The FM pair
 
-The classic FM kit, in VA1's place, starts as two operators: operator 2 modulating operator 1, which is heard. Operator 2 at a ratio of 3 puts its sidebands at the note plus and minus whole multiples of three times its frequency, all on harmonics of the note, but skipping about the series so that the tone is hollow and bright, like struck metal tubing. An index of 1.5 radians is where it rests; a little feedback on operator 1, 0.2, roughens the carrier towards a saw.
+The classic FM kit, in the starting oscillator's place, starts as two operators: operator 2 modulating operator 1, which is heard. Operator 2 at a ratio of 3 puts its sidebands at the note plus and minus whole multiples of three times its frequency, all on harmonics of the note, but skipping about the series so that the tone is hollow and bright, like struck metal tubing. An index of 1.5 radians is where it rests; a little feedback on operator 1, 0.2, roughens the carrier towards a saw.
 
 ```calmsynth
 new "Metallic House Lead.calmsynth"
-insert "classic fm" beside VA1
-remove VA1
+replace WT1 "classic fm"
 set FM1 "operator 2 ratio" 3
 set FM1 "operator 2 index" 1.5
 set FM1 "operator 1 feedback" 0.2

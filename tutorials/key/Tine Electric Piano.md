@@ -4,11 +4,11 @@ The Rhodes is a hammer, a tine, and a pickup. A neoprene-tipped hammer strikes a
 
 ## 1. The hammer and the tine
 
-The starting patch is a saw into the voice sum. Replace the saw with a mallet, which gives one blow a note, and put a resonator between it and the voice sum. The resonator's kind is tine, a bar held at one end, whose modes are at 1, 6.27, 17.55, and 34.39 times the note: four modes are all a tine has worth hearing. The strike point near the held end and the pickup point at the free tip are where a Rhodes is struck and heard.
+The starting patch is a wavetable sine, WT1, into the voice sum. Replace it with a mallet, which gives one blow a note, and put a resonator between it and the voice sum. The resonator's kind is tine, a bar held at one end, whose modes are at 1, 6.27, 17.55, and 34.39 times the note: four modes are all a tine has worth hearing. The strike point near the held end and the pickup point at the free tip are where a Rhodes is struck and heard.
 
 ```calmsynth
 new "Tine Electric Piano.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 hammer
 insert resonator before "voice sum" audio
 rename resonator1 tine

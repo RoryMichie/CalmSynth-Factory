@@ -1,13 +1,14 @@
 # Jupiter Sync Lead
 
-Hard sync is two oscillators where one restarts the other: every time the first begins a cycle, the second is thrown back to the start of its own, wherever it was. The note's pitch stays the first oscillator's, but the second's own pitch, set higher, decides what happens inside each cycle, and moving it sweeps a band of harmonics through the note like a resonant filter, only harder and more vocal. The Roland Jupiter-8's lead is that sweep, played by an envelope at the start of every note. This tutorial builds it from the starting patch, a saw straight into the voice sum.
+Hard sync is two oscillators where one restarts the other: every time the first begins a cycle, the second is thrown back to the start of its own, wherever it was. The note's pitch stays the first oscillator's, but the second's own pitch, set higher, decides what happens inside each cycle, and moving it sweeps a band of harmonics through the note like a resonant filter, only harder and more vocal. The Roland Jupiter-8's lead is that sweep, played by an envelope at the start of every note. This tutorial builds it from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with a sustain of 0.85 after a half-second decay, and a release of 0.2 seconds.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude, which rests at 0.25 and is multiplied from 0 to 1, with a sustain of 0.85 after a half-second decay, and a release of 0.2 seconds.
 
 ```calmsynth
 new "Jupiter Sync Lead.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

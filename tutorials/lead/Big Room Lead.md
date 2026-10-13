@@ -8,8 +8,6 @@ A wavetable oscillator with a saw table and seven copies half a semitone out at 
 
 ```calmsynth
 new "Big Room Lead.calmsynth"
-insert wavetable beside VA1
-remove VA1
 table harmonics WT1 "1 / h"
 table rename WT1 saw
 setting WT1 unison 7

@@ -4,11 +4,11 @@ The Hohner Clavinet is a keyboard of struck strings with guitar pickups. Each ke
 
 ## 1. The tangent and the string
 
-Replace the saw with a mallet, the tangent, and insert a string before the voice sum. The tangent's hardness of 3000 Hz is a contact a third of a millisecond long, driving the string's partials alike up to about 1500 Hz. The string's strike point and pickup point are where the tangent meets it and where the pickup hears it, as shares of its length; a partial with a still point at either is missing. At a strike point of 0.12 and a pickup point of 0.4, the fifth and tenth partials are missing, as each has a still point at 0.4, and the fundamental, which moves little near the ends, sits a few decibels under the second to fourth.
+Replace the starting oscillator, WT1, with a mallet, the tangent, and insert a string before the voice sum. The tangent's hardness of 3000 Hz is a contact a third of a millisecond long, driving the string's partials alike up to about 1500 Hz. The string's strike point and pickup point are where the tangent meets it and where the pickup hears it, as shares of its length; a partial with a still point at either is missing. At a strike point of 0.12 and a pickup point of 0.4, the fifth and tenth partials are missing, as each has a still point at 0.4, and the fundamental, which moves little near the ends, sits a few decibels under the second to fourth.
 
 ```calmsynth
 new "Funk Clav.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 tangent
 set tangent hardness 3000
 set tangent dynamics 18

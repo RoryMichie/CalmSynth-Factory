@@ -4,10 +4,11 @@ A beatboxer's bass is two sounds from one mouth: a "b", the lips bursting open, 
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1, falling over 0.4 seconds from the burst to a sustain of 0.6, and letting go in a tenth of a second.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1, falling over 0.4 seconds from the burst to a sustain of 0.6, and letting go in a tenth of a second.
 
 ```calmsynth
 new "Beatbox Bass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

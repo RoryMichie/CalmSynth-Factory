@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Big Room Lead",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,8 +21,67 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
+    },
+    {
+      "kind": "wavetable oscillator",
+      "name": "WT1",
+      "voicing": "per_voice",
+      "settings": {
+        "blend law": "even",
+        "detune curve": 1.5,
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
+        "key tracking": 1.0,
+        "quality": "eighth octave steps",
+        "random phase": 1.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
+        "retrigger": "every note",
+        "seed": 0.0,
+        "spectral warp mode": "none",
+        "spread law": "by place",
+        "spread mode": "sides",
+        "sync": "off",
+        "table": {
+          "name": "saw",
+          "table": 0
+        },
+        "unison": 7,
+        "warp mode": "none"
+      },
+      "rests": {
+        "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
+        "detune": 0.5,
+        "frame": 0.0,
+        "frame spread": 0.0,
+        "frequency": 440.0,
+        "phase": 0.0,
+        "pitch": 0.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
+        "spectral warp": 0.0,
+        "spread": 1.0,
+        "sweep": 0.5,
+        "sync": 0.0,
+        "sync window": 0.5,
+        "warp": 0.0,
+        "warp phase": 0.0,
+        "warp spread": 0.0
+      }
     },
     {
       "kind": "summed voices",
@@ -36,57 +95,23 @@
     },
     {
       "kind": "wavetable oscillator",
-      "name": "WT1",
-      "voicing": "per_voice",
-      "settings": {
-        "detune curve": 1.5,
-        "interpolation": "spectral",
-        "key tracking": 1.0,
-        "quality": "eighth octave steps",
-        "random phase": 1.0,
-        "random seed": "by note",
-        "rebuild time": 7.0,
-        "retrigger": "every note",
-        "spectral warp mode": "none",
-        "spread mode": "sides",
-        "sync": "off",
-        "table": {
-          "name": "saw",
-          "table": 0
-        },
-        "unison": 7,
-        "warp mode": "none"
-      },
-      "rests": {
-        "blend": 0.800000011920929,
-        "detune": 0.5,
-        "frame": 0.0,
-        "frequency": 440.0,
-        "phase": 0.0,
-        "pitch": 0.0,
-        "spectral warp": 0.0,
-        "spread": 1.0,
-        "sweep": 0.5,
-        "sync": 0.0,
-        "sync window": 0.5,
-        "warp": 0.0,
-        "warp phase": 0.0
-      }
-    },
-    {
-      "kind": "wavetable oscillator",
       "name": "WT2",
       "voicing": "per_voice",
       "settings": {
+        "blend law": "even",
         "detune curve": 1.5,
-        "interpolation": "spectral",
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
         "key tracking": 1.0,
         "quality": "eighth octave steps",
         "random phase": 1.0,
-        "random seed": "by note",
-        "rebuild time": 7.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
         "retrigger": "every note",
+        "seed": 0.0,
         "spectral warp mode": "none",
+        "spread law": "by place",
         "spread mode": "sides",
         "sync": "off",
         "table": {
@@ -98,18 +123,27 @@
       },
       "rests": {
         "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
         "detune": 0.20000000298023224,
         "frame": 0.0,
+        "frame spread": 0.0,
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 12.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
         "spectral warp": 0.0,
         "spread": 1.0,
         "sweep": 0.5,
         "sync": 0.0,
         "sync window": 0.5,
         "warp": 0.0,
-        "warp phase": 0.0
+        "warp phase": 0.0,
+        "warp spread": 0.0
       }
     },
     {
@@ -129,6 +163,7 @@
         "decay": 0.4000000059604645,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.800000011920929
@@ -164,6 +199,7 @@
         "decay": 0.11999999731779099,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -204,6 +240,7 @@
         "shape": "soft"
       },
       "rests": {
+        "amount": 0.5,
         "bias": 0.20000000298023224,
         "drive": 8.0,
         "mix": 1.0
@@ -608,6 +645,20 @@
     },
     {
       "data": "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"
+    }
+  ],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
     }
   ]
 }

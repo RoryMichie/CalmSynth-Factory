@@ -4,11 +4,11 @@ The NES's drums are mostly its noise channel. It is a shift register clocked at 
 
 ## 1. The clock
 
-A sample and hold with its source random draws a new value at random at its rate and holds it until the next: that is the shift register, values held for a clock each. Replace the saw with one, make it per voice so each hit is its own, and set its key tracking to 1, so the keyboard sets its rate as it sets an oscillator's pitch. Its pitch of 76 semitones puts the rate, at C3, at about 11 kHz, a snare's hiss; every key up or down changes the rate by a semitone, so the keyboard plays the noise's pitches as the NES's sixteen rates do, only finer.
+A sample and hold with its source random draws a new value at random at its rate and holds it until the next: that is the shift register, values held for a clock each. Replace the starting oscillator, WT1, with one, make it per voice so each hit is its own, and set its key tracking to 1, so the keyboard sets its rate as it sets an oscillator's pitch. Its pitch of 76 semitones puts the rate, at C3, at about 11 kHz, a snare's hiss; every key up or down changes the rate by a semitone, so the keyboard plays the noise's pitches as the NES's sixteen rates do, only finer.
 
 ```calmsynth
 new "NES Noise Drums.calmsynth"
-replace VA1 "sample and hold"
+replace WT1 "sample and hold"
 rename S&H1 "noise clock"
 voicing "noise clock" per-voice
 setting "noise clock" "key tracking" 1

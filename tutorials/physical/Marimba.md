@@ -4,11 +4,12 @@ The instrument kit's marimba preset is a round mallet striking a bar of 24 modes
 
 ## 1. The kit
 
-Replace the starting saw with the marimba. It is the instrument kit with its marimba preset: a round hammer, which is the mallet module's smooth hump, on a bar free at both ends, struck near its middle at 0.45 and heard at 0.3, with no dampers, so every note rings until it dies.
+Remove the starting oscillator, WT1, and put the marimba before the voice sum's audio input. It is the instrument kit with its marimba preset: a round hammer, which is the mallet module's smooth hump, on a bar free at both ends, struck near its middle at 0.45 and heard at 0.3, with no dampers, so every note rings until it dies.
 
 ```calmsynth
 new "Marimba.calmsynth"
-replace VA1 marimba
+remove WT1
+insert marimba before "voice sum" audio
 rename "instrument kit1" marimba
 ```
 

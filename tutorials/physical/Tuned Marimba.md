@@ -4,13 +4,13 @@ A marimba bar is not a plain bar. A plain wooden bar free at both ends rings at 
 
 ## 1. The mallet and the carved bar
 
-Replace the saw with a mallet, and put a resonator between it and the voice sum. A mallet gives one blow a note, as long as it is in touch with the bar: 3000 Hz is a hard rubber mallet, a third of a millisecond, which drives the bar fully up to about 1500 Hz and not at all from 6000. Softer notes are struck more softly and with a softer mallet, by the mallet's dynamics and stiffening, with nothing connected.
+Replace the starting oscillator, WT1, with a mallet, and put a resonator between it and the voice sum. A mallet gives one blow a note, as long as it is in touch with the bar: 3000 Hz is a hard rubber mallet, a third of a millisecond, which drives the bar fully up to about 1500 Hz and not at all from 6000. Softer notes are struck more softly and with a softer mallet, by the mallet's dynamics and stiffening, with nothing connected.
 
 The resonator's kind is formula, so its modes go where its ratio formula puts them: `(3 * n ^ 2 - 3 * n + 2) / 2` gives 1, 4, 10, and 19 for the first four modes, the carved bar's tuning. Four modes are enough; the mallet barely reaches the fourth.
 
 ```calmsynth
 new "Tuned Marimba.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 mallet
 set mallet hardness 3000
 insert resonator before "voice sum" audio

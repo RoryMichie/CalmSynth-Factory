@@ -4,11 +4,11 @@ The Roland TR-808's bass drum has no oscillator. Its heart is a bridged-T networ
 
 ## 1. A pulse into a resonance
 
-The starting patch's saw becomes a mallet, which gives one short blow at each note: here it is the trigger pulse. A resonator after it is the bridged-T. Its formula kind with a single mode is one resonance and nothing else, the purest ringing CalmSynth has; with key tracking off it rings at its own frequency whatever key is played, 50.3 Hz, which is where the 808s in the collection measured ring at the end of their notes.
+The starting patch's oscillator, WT1, becomes a mallet, which gives one short blow at each note: here it is the trigger pulse. A resonator after it is the bridged-T. Its formula kind with a single mode is one resonance and nothing else, the purest ringing CalmSynth has; with key tracking off it rings at its own frequency whatever key is played, 50.3 Hz, which is where the 808s in the collection measured ring at the end of their notes.
 
 ```calmsynth
 new "808 Kick.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 pulse
 set pulse hardness 550
 insert resonator before "voice sum" audio

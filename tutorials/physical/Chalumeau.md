@@ -4,11 +4,11 @@ The chalumeau is the clarinet's ancestor: a single reed on a cylindrical pipe, b
 
 ## 1. The loop
 
-Replace the saw with a breath, whose kind is reed, and put a tube between it and the voice sum. The tube's mouth is closed, as a reed closes it, so it plays a clarinet's pitch with the odd harmonics. Then wire the tube's back output, what returns from the bell to the mouth, into the reed's back input. That closes a cycle, and the patch makes the connection delayed by a sample, which the tube already allows for in its length.
+Replace the starting oscillator, WT1, with a breath, whose kind is reed, and put a tube between it and the voice sum. The tube's mouth is closed, as a reed closes it, so it plays a clarinet's pitch with the odd harmonics. Then wire the tube's back output, what returns from the bell to the mouth, into the reed's back input. That closes a cycle, and the patch makes the connection delayed by a sample, which the tube already allows for in its length.
 
 ```calmsynth
 new "Chalumeau.calmsynth"
-replace VA1 breath
+replace WT1 breath
 rename breath1 reed
 insert tube before "voice sum" audio
 rename tube1 bore

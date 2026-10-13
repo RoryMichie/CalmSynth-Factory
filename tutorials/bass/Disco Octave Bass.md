@@ -4,10 +4,11 @@ The disco bass line that jumps an octave on every off-beat eighth, root and octa
 
 ## 1. The clock
 
-A square LFO, inserted free, with no edge smoothing, is a gate open for the first half of each cycle. At 4 Hz with tempo sync, a cycle is an eighth note at any tempo: tempo sync multiplies hertz by the tempo over 120, and at 120 an eighth lasts a quarter of a second. It restarts with each note, so the first eighth falls with the key.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A square LFO, inserted free, with no edge smoothing, is a gate open for the first half of each cycle. At 4 Hz with tempo sync, a cycle is an eighth note at any tempo: tempo sync multiplies hertz by the tempo over 120, and at 120 an eighth lasts a quarter of a second. It restarts with each note, so the first eighth falls with the key.
 
 ```calmsynth
 new "Disco Octave Bass.calmsynth"
+replace WT1 saw
 insert square free
 rename "free VA1" clock
 set clock frequency 4

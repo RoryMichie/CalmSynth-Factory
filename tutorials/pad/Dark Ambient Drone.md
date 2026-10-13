@@ -1,13 +1,14 @@
 # Dark Ambient Drone
 
-The drone of dark ambient music, of Lustmord and of every horror score, is a low, thick tone that never settles: a stack of detuned saws held under a closed, resonant filter, a bed of rumbling noise beneath it, the filter wandering by itself, and a long, dark hall around it all. It is meant to be held for a long time, on one or two low notes. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+The drone of dark ambient music, of Lustmord and of every horror score, is a low, thick tone that never settles: a stack of detuned saws held under a closed, resonant filter, a bed of rumbling noise beneath it, the filter wandering by itself, and a long, dark hall around it all. It is meant to be held for a long time, on one or two low notes. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A very slow envelope
 
-Three seconds to fade in, six to fade out: the drone rises out of nothing and sinks back into it.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Three seconds to fade in, six to fade out: the drone rises out of nothing and sinks back into it.
 
 ```calmsynth
 new "Dark Ambient Drone.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

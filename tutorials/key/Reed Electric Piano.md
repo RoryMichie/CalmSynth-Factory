@@ -4,11 +4,11 @@ The Wurlitzer 200A is built like the Rhodes, a hammer striking a steel part held
 
 ## 1. The hammer and the reed
 
-Replace the starting saw with a mallet, and put a resonator of the tine kind between it and the voice sum: a reed held at one end has the same modes as a tine. The reed's top decay is shorter than a tine's, 0.12 seconds, so its bright upper modes are a quick bite at the front of the note; the damper stops it in 0.06 seconds when the key comes up.
+Replace the starting oscillator, WT1, with a mallet, and put a resonator of the tine kind between it and the voice sum: a reed held at one end has the same modes as a tine. The reed's top decay is shorter than a tine's, 0.12 seconds, so its bright upper modes are a quick bite at the front of the note; the damper stops it in 0.06 seconds when the key comes up.
 
 ```calmsynth
 new "Reed Electric Piano.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 hammer
 insert resonator before "voice sum" audio
 rename resonator1 reed

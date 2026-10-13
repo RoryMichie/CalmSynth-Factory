@@ -4,12 +4,10 @@ The hoover is the Roland Alpha Juno's "What the" patch as rave records used it f
 
 ## 1. The saw stack
 
-A wavetable oscillator with a saw table, four copies 0.3 semitones out, at random phases, in place of VA1.
+A wavetable oscillator with a saw table, four copies 0.3 semitones out, at random phases, the starting patch's WT1.
 
 ```calmsynth
 new "Hoover.calmsynth"
-insert wavetable beside VA1
-remove VA1
 table harmonics WT1 "1 / h"
 table rename WT1 saw
 setting WT1 unison 4

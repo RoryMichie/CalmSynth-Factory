@@ -4,11 +4,10 @@ The Nintendo Entertainment System's melodies are played on two pulse channels. E
 
 ## 1. A table of three pulses
 
-The VA oscillator's square is a 50 percent pulse only, so the pulses are drawn as a wavetable. Replace the saw with a wavetable oscillator, and write three frames by a wave formula: frame 1 a 50 percent pulse, frame 2 a 25 percent pulse, frame 3 12.5 percent. The width of frame n is 0.5 divided by 2 to the power n - 1; the wave is 1 below that share of the cycle and -1 above it. A narrow pulse spends most of its cycle low, so its average is not 0; the last term of the formula takes that average away, as the high-pass filter at the NES's output does, so the wave is centred.
+The VA oscillator's square is a 50 percent pulse only, so the pulses are drawn as a wavetable. Write three frames by a wave formula into WT1, the wavetable oscillator a new patch starts with: frame 1 a 50 percent pulse, frame 2 a 25 percent pulse, frame 3 12.5 percent. The width of frame n is 0.5 divided by 2 to the power n - 1; the wave is 1 below that share of the cycle and -1 above it. A narrow pulse spends most of its cycle low, so its average is not 0; the last term of the formula takes that average away, as the high-pass filter at the NES's output does, so the wave is centred.
 
 ```calmsynth
 new "NES Pulse Lead.calmsynth"
-replace VA1 wavetable
 rename WT1 pulse
 table wave pulse "if(x < 0.5 / 2 ^ (frame - 1), 1, -1) - (1 / 2 ^ (frame - 1) - 1)" --frames 1-3
 table rename pulse "NES pulses"

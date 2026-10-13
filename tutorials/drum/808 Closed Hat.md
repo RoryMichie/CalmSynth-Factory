@@ -4,10 +4,11 @@ The TR-808 makes its hi-hats and cymbal from six square-wave oscillators soundin
 
 ## 1. Six oscillators
 
-The starting patch's saw becomes the first square. Each one after it is inserted beside the first, so that all six go into whatever comes next, and renamed as it is made; with key tracking at 0 each plays its own frequency whatever key is played.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting patch's saw becomes the first square. Each one after it is inserted beside the first, so that all six go into whatever comes next, and renamed as it is made; with key tracking at 0 each plays its own frequency whatever key is played.
 
 ```calmsynth
 new "808 Closed Hat.calmsynth"
+replace WT1 saw
 rename VA1 osc1
 setting osc1 shape square
 setting osc1 "key tracking" 0

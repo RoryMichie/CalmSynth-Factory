@@ -8,7 +8,6 @@ The follower is a saw. Written by harmonic formula, `2 / (pi * h)` in sine phase
 
 ```calmsynth
 new "Hard Sync Lead.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h)" --phase 0
 ```
 

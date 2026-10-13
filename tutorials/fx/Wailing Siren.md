@@ -4,10 +4,11 @@ An electronic siren is an oscillator whose pitch an LFO sweeps up and down: slow
 
 ## 1. The tone
 
-Make the saw a square, the hollow tone of an electronic siren, and take off its harshest top with a low pass at 3000 Hz. An envelope on the voice sum's amplitude, with an attack of 0.1 seconds, a sustain of 1, and a release of 0.6, lets the siren come in quickly and fade as the key comes up.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Make the saw a square, the hollow tone of an electronic siren, and take off its harshest top with a low pass at 3000 Hz. An envelope on the voice sum's amplitude, with an attack of 0.1 seconds, a sustain of 1, and a release of 0.6, lets the siren come in quickly and fade as the key comes up.
 
 ```calmsynth
 new "Wailing Siren.calmsynth"
+replace WT1 saw
 setting VA1 shape square
 rename VA1 horn
 insert "low pass" before "voice sum" audio

@@ -4,11 +4,11 @@ A plucked string starts with every harmonic the pick gives it and loses its uppe
 
 ## 1. Three operators
 
-Replace the saw with the classic FM kit and give it three operators. Operator 1 is the carrier, the string's level. Operator 2, at the note's own frequency, modulates it: a 1:1 ratio puts the sidebands on every harmonic, so the tone stays a harmonic series however bright it gets. Operator 3, at three times the note, will be the pick. Every index rests at 0 so that envelopes can add to them, except operator 2's, which rests at 0.7 so that the note never quite becomes a sine; and operator 2 is fed back on itself a little, 0.5 radians, which bends its sine toward a saw and fills in the upper harmonics.
+Replace the starting oscillator, WT1, with the classic FM kit and give it three operators. Operator 1 is the carrier, the string's level. Operator 2, at the note's own frequency, modulates it: a 1:1 ratio puts the sidebands on every harmonic, so the tone stays a harmonic series however bright it gets. Operator 3, at three times the note, will be the pick. Every index rests at 0 so that envelopes can add to them, except operator 2's, which rests at 0.7 so that the note never quite becomes a sine; and operator 2 is fed back on itself a little, 0.5 radians, which bends its sine toward a saw and fills in the upper harmonics.
 
 ```calmsynth
 new "FM Nylon Guitar.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 rename FM1 guitar
 setting guitar operators 3
 setting guitar "operator 3 destination" "operator 1"

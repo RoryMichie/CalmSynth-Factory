@@ -4,11 +4,11 @@ A conga is a skin stretched over a tall barrel, played with the hands. What make
 
 ## 1. A hand on a skin
 
-The starting patch's saw becomes a mallet, the hand, and a resonator goes after it, the skin. The membrane kind gives the modes of a round skin held at its edge, which are not whole multiples of the lowest: 1, 1.59, 2.14, 2.30, 2.65, and on, crowding closer together as they rise. That crowding is the sound of a drum rather than a string. With key tracking off the skin is at one pitch, 220 Hz, whatever key is played, as a conga is tuned and stays.
+The starting patch's oscillator, WT1, becomes a mallet, the hand, and a resonator goes after it, the skin. The membrane kind gives the modes of a round skin held at its edge, which are not whole multiples of the lowest: 1, 1.59, 2.14, 2.30, 2.65, and on, crowding closer together as they rise. That crowding is the sound of a drum rather than a string. With key tracking off the skin is at one pitch, 220 Hz, whatever key is played, as a conga is tuned and stays.
 
 ```calmsynth
 new "Conga.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 hand
 insert resonator before "voice sum" audio
 rename resonator1 head

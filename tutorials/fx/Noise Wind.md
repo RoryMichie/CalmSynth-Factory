@@ -4,11 +4,11 @@ Noise is every frequency at once. A band pass filter keeps only those near its c
 
 ## 1. Noise through a band pass
 
-Replace the saw with pink noise, and put a band pass before the voice sum. Its key tracking of 1 makes the cutoff follow the keys, so the key played sets the whistle's pitch: 700 Hz at the A above middle C, an octave lower an octave down. A Q of 5 keeps a band about a fifth of an octave wide: noisy, but with a pitch to it. Pink noise, not white, because pink noise has the same energy in every octave: a band pass whose width is a share of its cutoff then passes the same level wherever the cutoff is, so the wind does not get louder as it rises in pitch. White noise has the same energy in every hertz, and through the same band pass gains 3 dB an octave.
+Replace the starting oscillator, WT1, with pink noise, and put a band pass before the voice sum. Its key tracking of 1 makes the cutoff follow the keys, so the key played sets the whistle's pitch: 700 Hz at the A above middle C, an octave lower an octave down. A Q of 5 keeps a band about a fifth of an octave wide: noisy, but with a pitch to it. Pink noise, not white, because pink noise has the same energy in every octave: a band pass whose width is a share of its cutoff then passes the same level wherever the cutoff is, so the wind does not get louder as it rises in pitch. White noise has the same energy in every hertz, and through the same band pass gains 3 dB an octave.
 
 ```calmsynth
 new "Noise Wind.calmsynth"
-replace VA1 "pink noise"
+replace WT1 "pink noise"
 insert "band pass" before "voice sum" audio
 rename filter1 whistle
 setting whistle "key tracking" 1

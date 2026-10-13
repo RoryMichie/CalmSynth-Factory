@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Vocoder Chord Growl Hollow",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,33 +21,34 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
-    },
-    {
-      "kind": "summed voices",
-      "name": "voice sum",
-      "voicing": "per_voice",
-      "settings": {},
-      "rests": {
-        "amplitude": 0.25,
-        "dB": 0.0
-      }
     },
     {
       "kind": "wavetable oscillator",
       "name": "WT1",
       "voicing": "per_voice",
       "settings": {
+        "blend law": "even",
         "detune curve": 1.5,
-        "interpolation": "spectral",
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
         "key tracking": 1.0,
         "quality": "eighth octave steps",
         "random phase": 1.0,
-        "random seed": "by note",
-        "rebuild time": 7.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
         "retrigger": "every note",
+        "seed": 0.0,
         "spectral warp mode": "none",
+        "spread law": "by place",
         "spread mode": "sides",
         "sync": "off",
         "table": {
@@ -59,18 +60,37 @@
       },
       "rests": {
         "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
         "detune": 0.20000000298023224,
         "frame": 0.0,
+        "frame spread": 0.0,
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 0.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
         "spectral warp": 0.0,
         "spread": 1.0,
         "sweep": 0.5,
         "sync": 0.0,
         "sync window": 0.5,
         "warp": 0.0,
-        "warp phase": 0.0
+        "warp phase": 0.0,
+        "warp spread": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
       }
     },
     {
@@ -90,6 +110,7 @@
         "decay": 0.30000001192092896,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.20000000298023224,
         "release halfway": 0.5,
         "sustain": 0.699999988079071
@@ -127,15 +148,20 @@
       "name": "mouth",
       "voicing": "global",
       "settings": {
+        "blend law": "even",
         "detune curve": 1.5,
-        "interpolation": "spectral",
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
         "key tracking": 0.0,
         "quality": "eighth octave steps",
         "random phase": 0.0,
-        "random seed": "by note",
-        "rebuild time": 7.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
         "retrigger": "free running",
+        "seed": 0.0,
         "spectral warp mode": "none",
+        "spread law": "by place",
         "spread mode": "sides",
         "sync": "off",
         "table": {
@@ -147,18 +173,27 @@
       },
       "rests": {
         "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
         "detune": 0.20000000298023224,
         "frame": 0.0,
+        "frame spread": 0.0,
         "frequency": 110.0,
         "phase": 0.0,
         "pitch": 0.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
         "spectral warp": 0.0,
         "spread": 1.0,
         "sweep": 0.5,
         "sync": 0.0,
         "sync window": 0.5,
         "warp": 0.0,
-        "warp phase": 0.0
+        "warp phase": 0.0,
+        "warp spread": 0.0
       }
     },
     {
@@ -491,6 +526,20 @@
     },
     {
       "data": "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"
+    }
+  ],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
     }
   ]
 }

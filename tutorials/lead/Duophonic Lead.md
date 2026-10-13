@@ -1,13 +1,14 @@
 # Duophonic Lead
 
-The ARP Odyssey can play two notes at once, but it has only one filter. Hold one key and play a melody above it, and both notes go through the same filter, which its envelope throws open every time a new key goes down: the held note brightens with each note of the melody, as if the two were one instrument. That is the idea here, a filter shared by the voices rather than one for each, along with the Odyssey's ring modulator, which multiplies its two oscillators together. This tutorial builds it from the starting patch, a saw straight into the voice sum.
+The ARP Odyssey can play two notes at once, but it has only one filter. Hold one key and play a melody above it, and both notes go through the same filter, which its envelope throws open every time a new key goes down: the held note brightens with each note of the melody, as if the two were one instrument. That is the idea here, a filter shared by the voices rather than one for each, along with the Odyssey's ring modulator, which multiplies its two oscillators together. This tutorial builds it from a saw straight into the voice sum.
 
 ## 1. Two voices
 
-The patch plays two notes at a time, as the Odyssey does. With a third key, the oldest note gives way.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The patch plays two notes at a time, as the Odyssey does. With a third key, the oldest note gives way.
 
 ```calmsynth
 new "Duophonic Lead.calmsynth"
+replace WT1 saw
 voices 2
 ```
 

@@ -4,11 +4,11 @@ A cymbal is a thin metal plate, and a plate's modes are nothing like a drum's or
 
 ## 1. A stick on a plate
 
-The starting patch's saw becomes a mallet, the stick, and a resonator goes after it, the cymbal. The plate kind gives a rectangular plate's modes, at m squared plus n over the aspect squared for every pair of whole numbers: there are as many between 2 and 3 kHz as between 7 and 8, which is what makes a plate shimmer rather than ring. With the lowest at 40 Hz, 512 modes reach past 12 kHz.
+The starting patch's oscillator, WT1, becomes a mallet, the stick, and a resonator goes after it, the cymbal. The plate kind gives a rectangular plate's modes, at m squared plus n over the aspect squared for every pair of whole numbers: there are as many between 2 and 3 kHz as between 7 and 8, which is what makes a plate shimmer rather than ring. With the lowest at 40 Hz, 512 modes reach past 12 kHz.
 
 ```calmsynth
 new "Ride Cymbal.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 stick
 set stick hardness 6000
 set stick noise 0.2
@@ -43,7 +43,7 @@ A cymbal is one plate, so the patch is mono with retriggering: each stroke lands
 
 ```calmsynth
 mono retrigger
-set "voice sum" dB 1
+set "voice sum" dB 4.5
 insert "classic reverb" before master audio
 rename "classic reverb1" room
 set room decay 1.2
@@ -88,7 +88,7 @@ Each starts from Ride Cymbal and changes the plate or where it is struck.
 
 ### 5.1. Crash Cymbal
 
-A crash is thinner and struck on its edge with the stick's shoulder, for a burst of noise that blooms and falls away in a few seconds. Struck near the plate's corner, at 0.9, the blow reaches every mode; the stick is broader, half of it noise; the plate is lower and its decays shorter. The shoulder macro reaches only 1500 Hz down from the crash's softer stick, and needs only a decibel to keep its loudness.
+A crash is thinner and struck on its edge with the stick's shoulder, for a burst of noise that blooms and falls away in a few seconds. Struck near the plate's corner, at 0.9, the blow reaches every mode; the stick is broader, half of it noise; the plate is lower and its decays shorter. The shoulder macro reaches only 1500 Hz down from the crash's softer stick, and takes the voice sum down 3.5 dB at its top, to keep the broader blow's peaks clear of clipping.
 
 ```calmsynth
 load "patches/drum/Ride Cymbal CL.calmsynth"
@@ -100,8 +100,8 @@ set cymbal decay 3
 set cymbal "top decay" 2.5
 setting cymbal "level formula" "min(1, (n / 60) ^ 1.5)"
 set "shoulder depth" maximum -1500
-set "shoulder level" maximum 1
-set "voice sum" dB 8
+set "shoulder level" maximum -3.5
+set "voice sum" dB 10.7
 save "patches/drum/Crash Cymbal CL.calmsynth"
 ```
 
@@ -119,7 +119,7 @@ set cymbal decay 4
 set cymbal "top decay" 3
 set stick noise 0.05
 set "room depth" maximum 0.1
-set "voice sum" dB 12.5
+set "voice sum" dB 17
 save "patches/drum/Ride Bell CL.calmsynth"
 ```
 
@@ -133,10 +133,10 @@ set cymbal frequency 90
 set cymbal decay 1.2
 set cymbal "top decay" 1
 set cymbal "strike point" 0.85
-set stick noise 0.4
+set stick noise 0.3
 set "wash level" maximum -8
 set "shoulder level" maximum 0
-set "voice sum" dB 15
+set "voice sum" dB 16.3
 save "patches/drum/Splash Cymbal CL.calmsynth"
 ```
 

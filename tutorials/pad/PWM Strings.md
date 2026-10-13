@@ -6,7 +6,6 @@ Pulse-width modulation is the sound of the string machines and of the Juno's pad
 
 ```calmsynth
 new "PWM Strings.calmsynth"
-replace VA1 wavetable
 ```
 
 ## 2. The pulse, by harmonic formula

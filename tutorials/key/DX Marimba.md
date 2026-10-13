@@ -4,11 +4,11 @@ The DX7's marimba is two sine waves, one modulating the other's phase at a ratio
 
 ## 1. The classic FM kit
 
-Replace the saw with the classic FM kit. A new kit is two operators as a stack: operator 2 feeds the phase of operator 1, and operator 1 goes to the output. Each operator's index is the amplitude of its output: for operator 1, which goes to the output, it is the level; for operator 2, it is how far it pushes operator 1's phase, in radians, which sets how many sidebands are heard. Both indexes rest at 0 here, so envelopes can add to them, and operator 2 runs at 3.5 times the note.
+Replace the starting oscillator, WT1, with the classic FM kit. A new kit is two operators as a stack: operator 2 feeds the phase of operator 1, and operator 1 goes to the output. Each operator's index is the amplitude of its output: for operator 1, which goes to the output, it is the level; for operator 2, it is how far it pushes operator 1's phase, in radians, which sets how many sidebands are heard. Both indexes rest at 0 here, so envelopes can add to them, and operator 2 runs at 3.5 times the note.
 
 ```calmsynth
 new "DX Marimba.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 rename FM1 marimba
 set marimba "operator 1 index" 0
 set marimba "operator 2 index" 0

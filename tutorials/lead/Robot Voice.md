@@ -6,10 +6,11 @@ Nothing recorded goes into this one. The voice is built in the patch: a saw at o
 
 ## 1. The amplitude envelope
 
-An envelope on the voice sum's amplitude multiplies it from 0 to 1, so each note sounds while its key is held, and ends over a tenth of a second.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. An envelope on the voice sum's amplitude multiplies it from 0 to 1, so each note sounds while its key is held, and ends over a tenth of a second.
 
 ```calmsynth
 new "Robot Voice.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

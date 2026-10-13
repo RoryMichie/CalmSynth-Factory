@@ -10,7 +10,6 @@ The phase formula 0 starts every harmonic as a sine; normalizing brings the loud
 
 ```calmsynth
 new "Vowel Growl.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h) * (0.1 + exp(0 - ((log2(h) - log2(if(z < 0.5, lerp(5, 11, 2 * z), lerp(11, 4, 2 * z - 1)))) / 0.25) ^ 2) + 0.7 * exp(0 - ((log2(h) - log2(if(z < 0.5, lerp(10, 17, 2 * z), lerp(17, 35, 2 * z - 1)))) / 0.25) ^ 2))" --phase 0 --frames 1-64
 table normalize WT1
 table rename WT1 "oo ah ee"

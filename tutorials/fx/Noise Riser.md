@@ -4,11 +4,11 @@ The riser is the build before a drop: white noise through a low pass that opens 
 
 ## 1. Noise and a synced envelope
 
-Replace the saw with white noise. An envelope on the voice sum's amplitude, multiplying it from 0 to 1, is the rise. With tempo sync on, its seconds are divided by the tempo over 120, so a second is a minim at any tempo: an attack of 2 seconds is one bar of four beats, whatever the host plays at. The sustain of 1 holds the top for as long as the key is held, so the player decides where the rise ends by letting go at the drop, and the release of 0.4 seconds lets it fall away rather than stop dead.
+Replace the starting oscillator, WT1, with white noise. An envelope on the voice sum's amplitude, multiplying it from 0 to 1, is the rise. With tempo sync on, its seconds are divided by the tempo over 120, so a second is a minim at any tempo: an attack of 2 seconds is one bar of four beats, whatever the host plays at. The sustain of 1 holds the top for as long as the key is held, so the player decides where the rise ends by letting go at the drop, and the release of 0.4 seconds lets it fall away rather than stop dead.
 
 ```calmsynth
 new "Noise Riser.calmsynth"
-replace VA1 "white noise"
+replace WT1 "white noise"
 insert envelope free
 rename "free env1" rise
 modulate rise level "voice sum" amplitude 0 1

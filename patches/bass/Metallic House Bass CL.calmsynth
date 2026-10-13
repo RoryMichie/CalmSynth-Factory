@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Metallic House Bass",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -22,7 +22,13 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
     },
     {
@@ -40,6 +46,7 @@
       "name": "FM1",
       "voicing": "per_voice",
       "settings": {
+        "laws": "free",
         "operator 1 destination": "output",
         "operator 1 feedback from": "itself",
         "operator 1 fixed": false,
@@ -82,6 +89,7 @@
         "decay": 0.25,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.10000000149011612,
         "release halfway": 0.5,
         "sustain": 0.5
@@ -117,6 +125,7 @@
         "decay": 0.4000000059604645,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 0.30000001192092896,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -144,6 +153,7 @@
         "shape": "soft"
       },
       "rests": {
+        "amount": 0.5,
         "bias": 0.20000000298023224,
         "drive": 14.0,
         "mix": 1.0
@@ -303,15 +313,20 @@
       "name": "WT1",
       "voicing": "per_voice",
       "settings": {
+        "blend law": "even",
         "detune curve": 1.5,
-        "interpolation": "spectral",
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
         "key tracking": 1.0,
         "quality": "eighth octave steps",
         "random phase": 0.0,
-        "random seed": "by note",
-        "rebuild time": 7.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
         "retrigger": "every note",
+        "seed": 0.0,
         "spectral warp mode": "none",
+        "spread law": "by place",
         "spread mode": "sides",
         "sync": "off",
         "table": {
@@ -323,18 +338,27 @@
       },
       "rests": {
         "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
         "detune": 0.20000000298023224,
         "frame": 0.0,
+        "frame spread": 0.0,
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 0.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
         "spectral warp": 0.0,
         "spread": 1.0,
         "sweep": 0.5,
         "sync": 0.0,
         "sync window": 0.5,
         "warp": 0.0,
-        "warp phase": 0.0
+        "warp phase": 0.0,
+        "warp spread": 0.0
       }
     }
   ],
@@ -607,6 +631,24 @@
   "tables": [
     {
       "data": "eAHt0DEKg0AARNERUuZouUWOkEDaXMoT2GrhjfwMYmUtFn/4sLDNLu/9+X2HJMMjx9b5OS7za9ov/p4V0KEM0SGdDmWIDul0KEN0SKdDGaJDOh3KEB3S6VCG6JBOhzJEh3SXOPCS74BAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAOoBAt3A4+Uc2ve4F7A=="
+    }
+  ],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    },
+    {
+      "number": 4,
+      "value": 0.0
     }
   ]
 }

@@ -1,13 +1,14 @@
 # Moog Bass
 
-The Minimoog's bass is two sawtooth oscillators an octave apart through a four-pole low-pass ladder filter, its cutoff low and an envelope throwing it open at each note and letting it fall. That falling filter envelope is the whole idea: the note starts bright and closes to a round tone within half a second, so every note has a pluck at its front and a weight behind it. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+The Minimoog's bass is two sawtooth oscillators an octave apart through a four-pole low-pass ladder filter, its cutoff low and an envelope throwing it open at each note and letting it fall. That falling filter envelope is the whole idea: the note starts bright and closes to a round tone within half a second, so every note has a pluck at its front and a weight behind it. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The amplitude envelope
 
-The starting patch sounds as long as a key is held, at one level. An envelope on the voice sum's amplitude shapes each note. The amplitude rests at 0.25 and its connections multiply, so the envelope multiplies it from 0 to 1: silent before the note, full at the peak.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting patch sounds as long as a key is held, at one level. An envelope on the voice sum's amplitude shapes each note. The amplitude rests at 0.25 and its connections multiply, so the envelope multiplies it from 0 to 1: silent before the note, full at the peak.
 
 ```calmsynth
 new "Moog Bass.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

@@ -1,6 +1,6 @@
 # Granular Bell Cloud
 
-Granular synthesis breaks a sound into grains, short stretches each faded in and out, and plays many of them at once from about a moving place in it: the sound is smeared in time into a cloud, its pitch kept, its order lost. A cloud made from a bell keeps the bell's colours, its strike and its glass, but scatters them into a shimmering, ever-changing held chord. The source here is a sound of this library: one note of Glass Bell Pad, rendered and loaded into the granular oscillator. It is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+Granular synthesis breaks a sound into grains, short stretches each faded in and out, and plays many of them at once from about a moving place in it: the sound is smeared in time into a cloud, its pitch kept, its order lost. A cloud made from a bell keeps the bell's colours, its strike and its glass, but scatters them into a shimmering, ever-changing held chord. The source here is a sound of this library: one note of Glass Bell Pad, rendered and loaded into the granular oscillator. It is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The source
 
@@ -12,10 +12,11 @@ Its first second is the bell's strike fading as the glass pad swells; the rest i
 
 ## 2. The envelope and the oscillator
 
-A slow envelope, as for any pad. Then replace VA1 with a granular oscillator, load the render into it, and embed it, so the patch carries the audio and needs no file beside it. Its root key is C4, as the note was, so at every key the grains are read at that key's pitch.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A slow envelope, as for any pad. Then replace VA1 with a granular oscillator, load the render into it, and embed it, so the patch carries the audio and needs no file beside it. Its root key is C4, as the note was, so at every key the grains are read at that key's pitch.
 
 ```calmsynth
 new "Granular Bell Cloud.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

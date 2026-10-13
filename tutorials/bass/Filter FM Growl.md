@@ -1,13 +1,14 @@
 # Filter FM Growl
 
-A filter's cutoff is usually moved slowly, by an envelope or an LFO. Move it at audio rate, with an oscillator, and the filter no longer sweeps: it opens and closes hundreds of times a second, in step with the note, and that flutter is heard as new harmonics, a buzzing, rasping edge that no setting of a still filter gives. That is filter FM, the trick of modular and semi-modular synthesizers for snarling basses. With the modulating oscillator at half the note, the rasp sits under the note as a growl; tuned a few cents off the half, the growl rolls over slowly. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+A filter's cutoff is usually moved slowly, by an envelope or an LFO. Move it at audio rate, with an oscillator, and the filter no longer sweeps: it opens and closes hundreds of times a second, in step with the note, and that flutter is heard as new harmonics, a buzzing, rasping edge that no setting of a still filter gives. That is filter FM, the trick of modular and semi-modular synthesizers for snarling basses. With the modulating oscillator at half the note, the rasp sits under the note as a growl; tuned a few cents off the half, the growl rolls over slowly. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A resonant low pass
 
-Put a low pass before the voice sum, at 500 Hz with a Q of 4: a saw through a resonant filter, a plain, slightly nasal bass.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Put a low pass before the voice sum, at 500 Hz with a Q of 4: a saw through a resonant filter, a plain, slightly nasal bass.
 
 ```calmsynth
 new "Filter FM Growl.calmsynth"
+replace WT1 saw
 insert "low pass" before "voice sum" audio
 rename filter1 filter
 set filter cutoff 500
@@ -111,6 +112,6 @@ load "patches/bass/Filter FM Growl CL.calmsynth"
 setting "amp env" "decay shape" exponential
 set "amp env" decay 0.9
 set "amp env" sustain 0
-set "voice sum" dB 4
+set "voice sum" dB 3.7
 save "patches/bass/Filter FM Growl Pluck CL.calmsynth"
 ```

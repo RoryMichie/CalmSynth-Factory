@@ -4,10 +4,11 @@ Lo-fi hip hop's keys are a plain, soft synth piano made to sound as if it has be
 
 ## 1. The synth piano
 
-The starting saw becomes a triangle, and a sine beside it plays an octave up: a soft tone with a little shine above it. They go through a low pass at 900 Hz, and an envelope on the voice sum's amplitude, exponential with no sustain, lets each note fall 60 dB in 3 seconds as a struck note does.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting saw becomes a triangle, and a sine beside it plays an octave up: a soft tone with a little shine above it. They go through a low pass at 900 Hz, and an envelope on the voice sum's amplitude, exponential with no sustain, lets each note fall 60 dB in 3 seconds as a struck note does.
 
 ```calmsynth
 new "Lo-fi Tape Keys.calmsynth"
+replace WT1 saw
 setting VA1 shape triangle
 insert sine beside VA1
 set VA2 pitch 12

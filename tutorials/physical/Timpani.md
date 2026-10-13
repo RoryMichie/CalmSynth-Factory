@@ -4,11 +4,11 @@ A timpano is a skin stretched over a copper bowl, tuned to a definite note. A pl
 
 ## 1. A felt stick on a tuned kettle
 
-The starting patch's saw becomes a mallet, the stick, and a resonator goes after it, the kettle. The felt blow and a hardness of 600 Hz are a general timpani stick. The dynamics of 24 dB is the timpani's great range from a whisper to a blow.
+The starting patch's oscillator, WT1, becomes a mallet, the stick, and a resonator goes after it, the kettle. The felt blow and a hardness of 600 Hz are a general timpani stick. The dynamics of 24 dB is the timpani's great range from a whisper to a blow.
 
 ```calmsynth
 new "Timpani.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 stick
 setting stick blow felt
 set stick hardness 600

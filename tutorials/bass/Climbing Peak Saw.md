@@ -4,11 +4,10 @@ A thick saw played as chords, with a resonant peak running up and down its harmo
 
 ## 1. The table by formula
 
-Replace the starting saw with a wavetable oscillator and write 64 frames with one harmonic formula. `2 / (pi * h)` is a saw of full scale. The factor after it is 1 everywhere but near one harmonic, where it rises to 5, 14 dB: a bump shaped as a bell curve in octaves, 0.35 of an octave wide, centred on harmonic 2 ^ (1 + 5 z). `z` runs from 0 at the first frame to 1 at the last, so the peak sits on the second harmonic in frame 1 and climbs to the 64th by frame 64. The phase formula 0 starts every harmonic as a sine. The table's peak is then about 2; normalizing it brings the loudest frame to 1 and keeps the frames' levels against one another. The table is renamed for what it is.
+Write 64 frames into WT1, the wavetable oscillator a new patch starts with, with one harmonic formula. `2 / (pi * h)` is a saw of full scale. The factor after it is 1 everywhere but near one harmonic, where it rises to 5, 14 dB: a bump shaped as a bell curve in octaves, 0.35 of an octave wide, centred on harmonic 2 ^ (1 + 5 z). `z` runs from 0 at the first frame to 1 at the last, so the peak sits on the second harmonic in frame 1 and climbs to the 64th by frame 64. The phase formula 0 starts every harmonic as a sine. The table's peak is then about 2; normalizing it brings the loudest frame to 1 and keeps the frames' levels against one another. The table is renamed for what it is.
 
 ```calmsynth
 new "Climbing Peak Saw.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h) * (1 + 4 * exp(0 - ((log2(h) - (1 + 5 * z)) / 0.35) ^ 2))" --phase 0 --frames 1-64
 table normalize WT1
 table rename WT1 "climbing peak"

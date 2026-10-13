@@ -4,11 +4,11 @@ A woodblock is a block of hard wood hollowed by a slit, struck with a stick: a s
 
 ## 1. A stick on a bar
 
-The starting patch's saw becomes a mallet, the stick, and a resonator goes after it, the block. With key tracking off it is at 900 Hz on every key. The stick strikes a quarter of the way along and the block is heard near its end, where every mode moves, so both the lowest and the 2.76 sound; the level formula of 1 over n squared turns each higher mode down so the lowest leads. The decay of a quarter of a second and the top decay of 0.08 make the block dry: its 2.76 mode is gone in a seventh of a second and its 5.40 in a sixteenth.
+The starting patch's oscillator, WT1, becomes a mallet, the stick, and a resonator goes after it, the block. With key tracking off it is at 900 Hz on every key. The stick strikes a quarter of the way along and the block is heard near its end, where every mode moves, so both the lowest and the 2.76 sound; the level formula of 1 over n squared turns each higher mode down so the lowest leads. The decay of a quarter of a second and the top decay of 0.08 make the block dry: its 2.76 mode is gone in a seventh of a second and its 5.40 in a sixteenth.
 
 ```calmsynth
 new "Woodblock.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 stick
 set stick hardness 5000
 set stick noise 0.05

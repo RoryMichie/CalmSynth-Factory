@@ -4,11 +4,10 @@ A chord growl puts a growl's vowel on a whole chord, the way colour bass does: a
 
 ## 1. The supersaw chord
 
-Replace the starting saw with a wavetable oscillator, write a saw into it by formula, and spread it into seven unison copies, 0.2 semitones apart at the outside, at random phases. An envelope on the voice sum's amplitude opens and closes each chord. The vocoder can only give back what the carrier has, so the carrier is as bright and dense as it can be.
+Write a saw by formula into WT1, the wavetable oscillator a new patch starts with, and spread it into seven unison copies, 0.2 semitones apart at the outside, at random phases. An envelope on the voice sum's amplitude opens and closes each chord. The vocoder can only give back what the carrier has, so the carrier is as bright and dense as it can be.
 
 ```calmsynth
 new "Vocoder Chord Growl.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h)" --phase 0
 table rename WT1 saw
 setting WT1 unison 7

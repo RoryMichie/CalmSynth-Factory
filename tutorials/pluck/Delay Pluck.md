@@ -4,10 +4,11 @@ The progressive house pluck, as Deadmau5 and Eric Prydz used it: a short, resona
 
 ## 1. Saw and square
 
-The starting patch's saw, and a square beside it an octave up. The square has no even harmonics, so an octave above the saw it reinforces the saw's 2nd, 6th, 10th harmonics and so on, and the pair is heard as one hollow, bright tone.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting patch's saw, and a square beside it an octave up. The square has no even harmonics, so an octave above the saw it reinforces the saw's 2nd, 6th, 10th harmonics and so on, and the pair is heard as one hollow, bright tone.
 
 ```calmsynth
 new "Delay Pluck.calmsynth"
+replace WT1 saw
 insert square beside VA1
 set VA2 pitch 12
 ```

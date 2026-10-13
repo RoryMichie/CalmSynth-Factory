@@ -10,7 +10,6 @@ Frame 1 is a sine; frame 2 a saw, falling across the cycle; frame 3 a soft squar
 
 ```calmsynth
 new "Game Boy Wave Bass.calmsynth"
-replace VA1 wavetable
 rename WT1 wave
 table wave wave "round((sin(tau * (floor(x * 32) + 0.5) / 32) + 1) * 7.5) / 7.5 - 1" --frames 1
 table wave wave "round((1 - 2 * (floor(x * 32) + 0.5) / 32 + 1) * 7.5) / 7.5 - 1" --frames 2

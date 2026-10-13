@@ -1,5 +1,5 @@
 {
-  "calmsynth": 5,
+  "calmsynth": 6,
   "name": "Lorenz Drone Major",
   "author": "Claude (Anthropic)",
   "author_tag": "CL",
@@ -21,8 +21,24 @@
       "kind": "note",
       "name": "note",
       "voicing": "per_voice",
-      "settings": {},
+      "settings": {
+        "bend range": 2.0,
+        "mod wheel at start": 0.0,
+        "order counts": "held keys",
+        "random seed": "by time",
+        "seed": 0.0
+      },
       "rests": {}
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": -3.0
+      }
     },
     {
       "kind": "VA oscillator",
@@ -38,16 +54,6 @@
         "frequency": 440.0,
         "phase": 0.0,
         "pitch": 12.0
-      }
-    },
-    {
-      "kind": "summed voices",
-      "name": "voice sum",
-      "voicing": "per_voice",
-      "settings": {},
-      "rests": {
-        "amplitude": 0.25,
-        "dB": -3.0
       }
     },
     {
@@ -123,6 +129,7 @@
         "decay": 0.30000001192092896,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 3.0,
         "release halfway": 0.5,
         "sustain": 1.0
@@ -292,6 +299,7 @@
         "decay": 1.5,
         "decay halfway": 0.5,
         "gate": 1.0,
+        "hold": 0.0,
         "release": 1.0,
         "release halfway": 0.5,
         "sustain": 0.0
@@ -832,5 +840,23 @@
       "combines": "adds"
     }
   ],
-  "tables": []
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    },
+    {
+      "number": 4,
+      "value": 0.0
+    }
+  ]
 }

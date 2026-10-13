@@ -4,12 +4,11 @@ The pluck of tropical house, as Kygo and Thomas Jack used it around 2014: a soft
 
 ## 1. The FM pair
 
-The classic FM kit in VA1's place, operator 2 modulating operator 1. Operator 2's ratio is 4, the ratio of a marimba bar's first overtone to its fundamental; with operator 1 at the note, its sidebands fall on the 3rd, 5th, 7th and 9th harmonics. Its index rests at 0, so with nothing moving it the kit plays a pure sine.
+The classic FM kit in the starting oscillator's place, operator 2 modulating operator 1. Operator 2's ratio is 4, the ratio of a marimba bar's first overtone to its fundamental; with operator 1 at the note, its sidebands fall on the 3rd, 5th, 7th and 9th harmonics. Its index rests at 0, so with nothing moving it the kit plays a pure sine.
 
 ```calmsynth
 new "Tropical Marimba Pluck.calmsynth"
-insert "classic fm" beside VA1
-remove VA1
+replace WT1 "classic fm"
 set FM1 "operator 2 ratio" 4
 set FM1 "operator 2 index" 0
 ```

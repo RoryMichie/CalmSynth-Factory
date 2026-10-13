@@ -6,11 +6,10 @@ Here the first sound is a reese, two saws beating, and the second is the same sa
 
 ## 1. The reese
 
-Replace the starting saw with a wavetable oscillator, write a saw into it by formula, and make it two unison copies 0.12 semitones either side of the note: the reese's slow beating.
+Write a saw by formula into WT1, the wavetable oscillator a new patch starts with, and make it two unison copies 0.12 semitones either side of the note: the reese's slow beating.
 
 ```calmsynth
 new "Spectral Morph Bass.calmsynth"
-replace VA1 wavetable
 table harmonics WT1 "2 / (pi * h)" --phase 0
 table rename WT1 saw
 setting WT1 unison 2

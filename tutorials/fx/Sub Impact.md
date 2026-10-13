@@ -6,10 +6,11 @@ The impact is the hit that lands on the drop: a low sine falling in pitch, the s
 
 Make the saw a sine, named sub, and set its pitch 30 semitones down: played at C4, it settles at F sharp 1, 46 Hz, the bottom of what most speakers give. An envelope on the voice sum's amplitude, one-shot so a short tap plays the whole hit, decays over 3.5 seconds with a halfway of 0.35, so the level falls early and the tail is long and quiet.
 
-A second envelope, the drop, adds 0 to 30 semitones to the sub's pitch: the hit starts on the note played and falls to the 46 Hz floor. Its decay is exponential, 1.2 seconds to fall 60 dB, so the fall is fastest at the start: tapped, the pitch is 262 Hz at the strike, 122 Hz a tenth of a second later and 80 Hz at two tenths, a thud, and it glides the last few hertz to 46 under the tail.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A second envelope, the drop, adds 0 to 30 semitones to the sub's pitch: the hit starts on the note played and falls to the 46 Hz floor. Its decay is exponential, 1.2 seconds to fall 60 dB, so the fall is fastest at the start: tapped, the pitch is 262 Hz at the strike, 122 Hz a tenth of a second later and 80 Hz at two tenths, a thud, and it glides the last few hertz to 46 under the tail.
 
 ```calmsynth
 new "Sub Impact.calmsynth"
+replace WT1 saw
 setting VA1 shape sine
 rename VA1 sub
 set sub pitch -30

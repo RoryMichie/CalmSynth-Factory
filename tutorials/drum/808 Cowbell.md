@@ -4,10 +4,11 @@ The TR-808's cowbell is two oscillators at two pitches that are no simple interv
 
 ## 1. Two oscillators a strange interval apart
 
-The 808's two oscillators are the ones its cymbal and hats share, and the cowbell uses two of them. Read from the recording, they sit at 827 Hz and 555.8 Hz. The circuit's oscillators are often called squares, but the recording has strong even harmonics, the second harmonic of the lower oscillator only 1 dB under its first, which a square has none of; a saw has them, and two saws measured nearer the recording than two squares, 7.2 dB apart against 8.2 before the envelope below was set. With key tracking at 0 each plays its own frequency whatever key is played.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The 808's two oscillators are the ones its cymbal and hats share, and the cowbell uses two of them. Read from the recording, they sit at 827 Hz and 555.8 Hz. The circuit's oscillators are often called squares, but the recording has strong even harmonics, the second harmonic of the lower oscillator only 1 dB under its first, which a square has none of; a saw has them, and two saws measured nearer the recording than two squares, 7.2 dB apart against 8.2 before the envelope below was set. With key tracking at 0 each plays its own frequency whatever key is played.
 
 ```calmsynth
 new "808 Cowbell.calmsynth"
+replace WT1 saw
 rename VA1 high
 setting high shape saw
 setting high "key tracking" 0
@@ -62,7 +63,7 @@ set limit drive 0
 insert gain before master audio
 rename gain1 output
 set output dB -4
-set "voice sum" dB 20
+set "voice sum" dB 21.2
 ```
 
 Pushed this far, the strike is 1 to 3 dB softer against the ring than in the recording, and the heard difference to it is 4.5 dB rather than 4.2.
@@ -103,7 +104,7 @@ load "patches/drum/808 Cowbell CL.calmsynth"
 set high frequency 551
 set low frequency 370
 set band cutoff 610
-set "voice sum" dB 21
+set "voice sum" dB 22.2
 save "patches/drum/808 Cowbell Low CL.calmsynth"
 ```
 
@@ -115,7 +116,7 @@ The two oscillators as the 808 is usually described, squares: with no even harmo
 load "patches/drum/808 Cowbell CL.calmsynth"
 setting high shape square
 setting low shape square
-set "voice sum" dB 15
+set "voice sum" dB 16.2
 save "patches/drum/808 Cowbell Square CL.calmsynth"
 ```
 

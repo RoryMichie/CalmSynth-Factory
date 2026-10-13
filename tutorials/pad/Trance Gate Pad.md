@@ -4,10 +4,11 @@ The trance gate chops a held pad into sixteenths, the stuttering chords under ev
 
 ## 1. The pad
 
-Three saws a little apart: the starting saw, and two more beside it, one 12 cents flat and one 12 cents sharp, so the three beat slowly against each other. A ladder low pass at 12 dB an octave and 2500 Hz takes the edge off.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. Three saws a little apart: the starting saw, and two more beside it, one 12 cents flat and one 12 cents sharp, so the three beat slowly against each other. A ladder low pass at 12 dB an octave and 2500 Hz takes the edge off.
 
 ```calmsynth
 new "Trance Gate Pad.calmsynth"
+replace WT1 saw
 insert saw beside VA1
 insert saw beside VA1
 set VA1 pitch -0.12

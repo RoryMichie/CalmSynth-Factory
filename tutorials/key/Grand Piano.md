@@ -4,11 +4,12 @@ The instrument kit's piano preset is a whole grand in one module: a felt hammer 
 
 ## 1. The kit
 
-Replace the starting saw with the piano. The kit takes VA1's place and its connection into the voice sum. No envelope is wanted: the strings ring after the key until the dampers stop them, and the kit holds its voice while they do.
+Remove the starting oscillator, WT1, and put the piano before the voice sum's audio input. No envelope is wanted: the strings ring after the key until the dampers stop them, and the kit holds its voice while they do.
 
 ```calmsynth
 new "Grand Piano.calmsynth"
-replace VA1 piano
+remove WT1
+insert piano before "voice sum" audio
 rename "instrument kit1" piano
 ```
 

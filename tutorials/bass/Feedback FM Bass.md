@@ -4,11 +4,11 @@ An FM operator can modulate its own phase. Fed back a little of its own output, 
 
 ## 1. One operator
 
-Replace the saw with the classic FM kit and set it to one operator. Its index is its level, as it goes to the output; it rests at 0 so that the amplitude envelope can add to it. The envelope rises in 2 milliseconds, falls in half a second to a sustain of 0.8, and releases quickly, as a bass line wants.
+Replace the starting oscillator, WT1, with the classic FM kit and set it to one operator. Its index is its level, as it goes to the output; it rests at 0 so that the amplitude envelope can add to it. The envelope rises in 2 milliseconds, falls in half a second to a sustain of 0.8, and releases quickly, as a bass line wants.
 
 ```calmsynth
 new "Feedback FM Bass.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 rename FM1 "fm bass"
 setting "fm bass" operators 1
 set "fm bass" "operator 1 index" 0

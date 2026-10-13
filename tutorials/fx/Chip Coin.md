@@ -8,7 +8,6 @@ The NES's 50 percent pulse, the square, as in NES Pulse Lead, sections 1 and 2. 
 
 ```calmsynth
 new "Chip Coin.calmsynth"
-replace VA1 wavetable
 rename WT1 pulse
 table wave pulse "if(x < 0.5 / 2 ^ (frame - 1), 1, -1) - (1 / 2 ^ (frame - 1) - 1)" --frames 1-3
 table rename pulse "NES pulses"

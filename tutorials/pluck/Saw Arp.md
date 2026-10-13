@@ -6,10 +6,11 @@ The sound under it is the plainest pluck there is: a saw through a ladder low pa
 
 ## 1. The clock
 
-A square LFO is the clock. Inserted free, a VA oscillator is a global LFO at 2 Hz with no edge smoothing, so its square is exactly 1 for the first half of each cycle and -1 for the second. A gate opens at 0.5, so the square is a gate open for the first half of each tick. At 8 Hz with tempo sync on, a tick is a sixteenth: tempo sync multiplies hertz by the tempo over 120, and at 120 a sixteenth lasts an eighth of a second. Retrigger on every note starts the clock afresh when a key goes down, so the first tick falls with the key.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A square LFO is the clock. Inserted free, a VA oscillator is a global LFO at 2 Hz with no edge smoothing, so its square is exactly 1 for the first half of each cycle and -1 for the second. A gate opens at 0.5, so the square is a gate open for the first half of each tick. At 8 Hz with tempo sync on, a tick is a sixteenth: tempo sync multiplies hertz by the tempo over 120, and at 120 a sixteenth lasts an eighth of a second. Retrigger on every note starts the clock afresh when a key goes down, so the first tick falls with the key.
 
 ```calmsynth
 new "Saw Arp.calmsynth"
+replace WT1 saw
 insert square free
 rename "free VA1" clock
 set clock frequency 8

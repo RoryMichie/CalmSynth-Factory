@@ -4,7 +4,7 @@ A plucked string is the simplest of the physical models and the one where place 
 
 ## 1. Finger and string
 
-Replace the saw with a mallet, renamed finger: one short blow a note, 2500 Hz hard, a fingertip with a little nail, with a touch of noise so no two plucks are alike. Put a string between it and the voice sum. The string is a Karplus-Strong loop, a delay line a period long with a loss filter, which rings at the note and its harmonics.
+Replace the starting oscillator, WT1, with a mallet, renamed finger: one short blow a note, 2500 Hz hard, a fingertip with a little nail, with a touch of noise so no two plucks are alike. Put a string between it and the voice sum. The string is a Karplus-Strong loop, a delay line a period long with a loss filter, which rings at the note and its harmonics.
 
 The strike point of 0.13 is the pluck's place along the string. Each harmonic n is driven by how far the string moves at that point, sin(n pi 0.13), so the eighth harmonic, whose still point is at 0.125, is nearly gone, and the fourth to sixth are strongest: measured on E2, the fourth and fifth harmonics are the loudest, the seventh is 13 dB under them, and the eighth 22 dB under.
 
@@ -12,7 +12,7 @@ The damper is on, so when the key comes up the string falls in 0.25 seconds, a l
 
 ```calmsynth
 new "Classical Guitar.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 finger
 set finger hardness 2500
 set finger noise 0.05

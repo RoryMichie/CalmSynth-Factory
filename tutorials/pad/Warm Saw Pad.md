@@ -1,13 +1,14 @@
 # Warm Saw Pad
 
-The warm analog pad of the Juno and the Oberheim is a stack of slightly detuned sawtooths through a gently resonant low-pass filter, faded in and out slowly, the filter itself swelling open a little as the note comes in. Its warmth is the filter keeping the saw's upper harmonics low; its life is the beating of the detuned copies and a filter that never quite stands still. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+The warm analog pad of the Juno and the Oberheim is a stack of slightly detuned sawtooths through a gently resonant low-pass filter, faded in and out slowly, the filter itself swelling open a little as the note comes in. Its warmth is the filter keeping the saw's upper harmonics low; its life is the beating of the detuned copies and a filter that never quite stands still. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. The slow amplitude envelope
 
-A pad fades in and fades out. An envelope multiplies the voice sum's amplitude from 0 to 1, as on any patch; what makes it a pad is the times. An attack of 0.8 seconds lets a chord bloom rather than strike, and a release of 2.5 seconds lets it hang after the keys come up, so one chord melts into the next.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. A pad fades in and fades out. An envelope multiplies the voice sum's amplitude from 0 to 1, as on any patch; what makes it a pad is the times. An attack of 0.8 seconds lets a chord bloom rather than strike, and a release of 2.5 seconds lets it hang after the keys come up, so one chord melts into the next.
 
 ```calmsynth
 new "Warm Saw Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

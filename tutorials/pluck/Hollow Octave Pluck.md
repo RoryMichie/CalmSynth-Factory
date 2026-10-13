@@ -6,7 +6,6 @@ A saw is its odd harmonics and its even ones together. The odd ones alone are a 
 
 ```calmsynth
 new "Hollow Octave Pluck.calmsynth"
-replace VA1 wavetable
 ```
 
 ## 2. The odd-to-even morph, by harmonic formula

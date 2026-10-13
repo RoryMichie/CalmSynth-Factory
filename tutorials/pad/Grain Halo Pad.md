@@ -1,13 +1,14 @@
 # Grain Halo Pad
 
-The granulator is the grain engine turned on live sound: it keeps the last seconds of what goes through it, and plays grains of that memory back, each from a different moment, each moved in pitch. Set an octave up and scattered over a second and a half, its grains are the chord as it was a moment ago, an octave higher, flickering across the stereo field: a halo that trails the chord and catches up with it when it is held. Here it is built in CalmSynth from the starting patch, a saw straight into the voice sum.
+The granulator is the grain engine turned on live sound: it keeps the last seconds of what goes through it, and plays grains of that memory back, each from a different moment, each moved in pitch. Set an octave up and scattered over a second and a half, its grains are the chord as it was a moment ago, an octave higher, flickering across the stereo field: a halo that trails the chord and catches up with it when it is held. Here it is built in CalmSynth from a saw straight into the voice sum.
 
 ## 1. A soft saw chord
 
-The starting saw under a gentle envelope, through a low pass at 1800 Hz: the grains will add the brightness.
+A new patch plays a wavetable sine; this one starts from the VA oscillator's saw. The starting saw under a gentle envelope, through a low pass at 1800 Hz: the grains will add the brightness.
 
 ```calmsynth
 new "Grain Halo Pad.calmsynth"
+replace WT1 saw
 insert envelope free
 rename "free env1" "amp env"
 modulate "amp env" level "voice sum" amplitude 0 1

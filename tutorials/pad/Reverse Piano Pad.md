@@ -4,7 +4,7 @@ Resampling turns a sound into a wavetable: the patch plays one held note at a ra
 
 ## 1. Resampling the piano
 
-Load the piano and insert a wavetable oscillator free: it is an LFO for all voices, connected to nothing, so it adds nothing to what the patch plays and is there only to hold the table. `table resample` plays the patch, here the piano, and cuts what it plays into 256 frames, each brought to its own peak of 1, so the table holds the piano's timbre and not its fading level. `--seconds 0.75` plays it for three quarters of a second, the key whose periods last nearest to that: 256 periods in 0.75 seconds is about 340 Hz, F4. The piano's strike and the first part of its decay, where its timbre changes most, are spread across the whole table.
+Load the piano and insert a wavetable oscillator free: it is an LFO for all voices, connected to nothing, so it adds nothing to what the patch plays and is there only to hold the table. `table resample` plays the patch, here the piano, and cuts what it plays into 256 frames, and brings the whole table to a peak of 1 by one gain, so the frames keep their levels against one another. The FM piano's level holds better than its timbre: a frame's RMS falls only from 0.41 at the strike to 0.22 at the end, about 5 dB, so the table is mostly the piano's timbre and little of its fading level. `--seconds 0.75` plays it for three quarters of a second, the key whose periods last nearest to that: 256 periods in 0.75 seconds is about 340 Hz, F4. The piano's strike and the first part of its decay, where its timbre changes most, are spread across the whole table.
 
 ```calmsynth
 new "Reverse Piano Pad.calmsynth"
@@ -16,15 +16,14 @@ table save "free WT1" "wavetables/FM Piano Strike.wav"
 table show "free WT1"
 ```
 
-`table show` gives a line a frame. The first quarter of the frames is the strike, with a brightness, the mean harmonic by power, from 47 to over 100: the FM piano's tine, high above the note. By frame 65 the brightness is under 2, and it falls on toward 1, a near sine, by the last frame. Every frame peaks at 1, and the DC, what the wave sits on, is up to 0.14 in places, which a DC blocker will take away.
+`table show` gives a line a frame. The first quarter of the frames is the strike, with a brightness, the mean harmonic by power, from 47 to over 100: the FM piano's tine, high above the note. By frame 65 the brightness is under 2, and it falls on toward 1, a near sine, by the last frame. The loudest frame, the sixth, peaks at 1 and the last at 0.31, as the tine's sharp peaks go; the DC, what the wave sits on, is up to 0.11 in places, which a DC blocker will take away.
 
 ## 2. A new patch on the table
 
-Start afresh, replace the saw with a wavetable oscillator, and load the table from the file just saved. The table was resampled at F4, but it has no pitch of its own: each frame is one period, played at whatever note is struck. A DC blocker between the oscillator and the voice sum takes away the offset the resample kept.
+Start afresh and load the table from the file just saved into WT1, the wavetable oscillator a new patch starts with. The table was resampled at F4, but it has no pitch of its own: each frame is one period, played at whatever note is struck. A DC blocker between the oscillator and the voice sum takes away the offset the resample kept.
 
 ```calmsynth
 new "Reverse Piano Pad.calmsynth"
-replace VA1 wavetable
 wavetable WT1 "wavetables/FM Piano Strike.wav"
 insert "dc blocker" before "voice sum" audio
 ```
@@ -59,7 +58,7 @@ setting WT1 unison 3
 set WT1 detune 0.12
 insert reverb before master audio
 set reverb1 mix 0.15
-set "voice sum" dB -4
+set "voice sum" dB -0.5
 ```
 
 ## 5. Macros
@@ -107,7 +106,7 @@ setting "amp env" "decay shape" exponential
 set "amp env" decay 3
 set "amp env" sustain 0
 set "amp env" release 0.4
-set "voice sum" dB 0.5
+set "voice sum" dB 4
 save "patches/key/Resynth Piano Keys CL.calmsynth"
 ```
 
@@ -123,21 +122,21 @@ insert sine free
 rename "free VA1" wander
 set wander frequency 0.09
 modulate wander audio WT1 frame -0.04 0.04
-set "voice sum" dB -2
+set "voice sum" dB 0.5
 save "patches/pad/Frozen Piano Pad CL.calmsynth"
 ```
 
 ### 6.3. Reverse Piano Swell
 
-The pad played as a key would be in reverse: no sustain on the amplitude, so the note dies as it reaches the strike, a reversed piano in a single gesture, three seconds long. The swell macro lengthens the amplitude's attack with the strike's, so the note still dies as it reaches the strike however slow the swell.
+The pad played as a key would be in reverse: no sustain on the amplitude, so the note dies away within half a second of reaching the strike, a reversed piano in a single gesture, three seconds long. The swell macro lengthens the amplitude's attack with the strike's, so the note still dies as it reaches the strike however slow the swell.
 
 ```calmsynth
 load "patches/pad/Reverse Piano Pad CL.calmsynth"
 set "amp env" attack 3
-set "amp env" decay 0.15
+set "amp env" decay 0.5
 set "amp env" sustain 0
 set "amp env" release 0.3
 modulate swell value "amp env" attack 0 6
-set "voice sum" dB 0
+set "voice sum" dB 1.5
 save "patches/pad/Reverse Piano Swell CL.calmsynth"
 ```

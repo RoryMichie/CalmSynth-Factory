@@ -4,13 +4,13 @@ A piano built from parts: a felt hammer, a course of three strings, a damper, an
 
 ## 1. Hammer and strings
 
-Replace the saw with a mallet, renamed hammer, and set its blow to felt: a hardening spring rather than a smooth hump, whose pulse rises steeply and keeps more of its spectrum above its hardness. A little noise is the felt's rasp. The dynamics of 18 dB and stiffening of 1.5 octaves make the softest note 18 dB quieter and a softer, duller blow.
+Replace the starting oscillator, WT1, with a mallet, renamed hammer, and set its blow to felt: a hardening spring rather than a smooth hump, whose pulse rises steeply and keeps more of its spectrum above its hardness. A little noise is the felt's rasp. The dynamics of 18 dB and stiffening of 1.5 octaves make the softest note 18 dB quieter and a softer, duller blow.
 
 Put a string between it and the voice sum, with a unison of three strings 0.02 semitones apart, as a piano's middle and treble notes have, so the note beats slowly as it rings. The damper falls in 0.15 seconds when the key comes up, unless the sustain pedal is down. Connecting the string's struck output back to the hammer's string input lets the felt feel the string it strikes: the patch makes that connection delayed by a sample, and the hammer's give of 0.3 says how far the string's motion pushes back on the felt, so a string still moving from the last blow shortens or lengthens the next.
 
 ```calmsynth
 new "Parlour Piano.calmsynth"
-replace VA1 mallet
+replace WT1 mallet
 rename mallet1 hammer
 setting hammer blow felt
 set hammer noise 0.04

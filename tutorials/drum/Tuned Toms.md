@@ -4,11 +4,11 @@ The Conga and Acoustic Kick tutorials build a drum from parts: a mallet into a r
 
 ## 1. A kit of membranes
 
-The starting patch's saw is removed and the kit inserted free, with its marimba preset, the round hammer on a bar. Its voice output, each note's own drum, goes to the voice sum: the kit's audio output is the whole instrument summed once, which the voice sum's amplitude and dB do not touch, while the voice output is per voice like any oscillator's. The part becomes a membrane of 48 modes, and the marimba's tubes are switched off.
+The starting patch's oscillator, WT1, is removed and the kit inserted free, with its marimba preset, the round hammer on a bar. Its voice output, each note's own drum, goes to the voice sum: the kit's audio output is the whole instrument summed once, which the voice sum's amplitude and dB do not touch, while the voice output is per voice like any oscillator's. The part becomes a membrane of 48 modes, and the marimba's tubes are switched off.
 
 ```calmsynth
 new "Tuned Toms.calmsynth"
-remove VA1
+remove WT1
 insert marimba free
 rename "free instrument kit1" toms
 connect toms voice "voice sum" audio

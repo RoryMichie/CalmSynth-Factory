@@ -4,11 +4,11 @@ The organ bass of early-nineties house is the Korg M1's organ: a few sine waves 
 
 ## 1. Four drawbars
 
-Replace the saw with the classic FM kit, give it four operators, and send every one to the output. Each operator's index is now its level, and its ratio is which harmonic it plays: operator 1 the note (the organ's 8-foot drawbar), operator 2 the octave above (4-foot) at 0.6, operator 3 the twelfth (2 2/3-foot), which rests at 0 for the percussion to come, and operator 4 two octaves up (2-foot) at 0.25, a little air.
+Replace the starting oscillator, WT1, with the classic FM kit, give it four operators, and send every one to the output. Each operator's index is now its level, and its ratio is which harmonic it plays: operator 1 the note (the organ's 8-foot drawbar), operator 2 the octave above (4-foot) at 0.6, operator 3 the twelfth (2 2/3-foot), which rests at 0 for the percussion to come, and operator 4 two octaves up (2-foot) at 0.25, a little air.
 
 ```calmsynth
 new "M1 Organ Bass.calmsynth"
-replace VA1 "classic fm"
+replace WT1 "classic fm"
 rename FM1 drawbars
 setting drawbars operators 4
 setting drawbars "operator 2 destination" output
@@ -61,7 +61,7 @@ One note at a time, each starting the envelopes afresh, with the velocity adding
 ```calmsynth
 mono retrigger
 modulate note velocity "voice sum" dB -6 0
-set "voice sum" dB 1
+set "voice sum" dB 0
 ```
 
 ## 5. Macros
@@ -109,7 +109,7 @@ set drawbars "operator 2 ratio" 5
 set drawbars "operator 2 index" 0.3
 set drawbars "operator 3 index" 0.5
 set drawbars "operator 4 index" 0
-set "voice sum" dB 1
+set "voice sum" dB -0.3
 save "patches/bass/M1 Organ Bass Hollow CL.calmsynth"
 ```
 
