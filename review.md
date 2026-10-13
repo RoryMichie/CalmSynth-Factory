@@ -614,13 +614,7 @@ Six tutorials in tutorials/modern 808s/, 24 patches in patches/modern 808s/, fro
 * **Dispersed Clip 808 CL**: a soft clipper after the disperser: 3rd 13, 5th 23, 7th 34, where without the disperser it would be 11, 17, 22. Listen for: hard but rounder and darker. Measured: -16.5 LUFS, -14.0 dBTP; loses 8.9 LU.
 * **Dispersed Air 808 CL**: 64 stages at 1 kHz: a short metallic chirp in the top. Measured: -15.9 LUFS, -9.1 dBTP.
 
-To be made once the shared calmsynth is rebuilt with the glide's halfway and Always (docs/engine/voices.md, sections 3.3 and 3.4):
-
-* **Sine 808 Always**: glide always on, so a note after a gap slides from the last.
-* **Sine 808 Slow Slide**: a 300 ms glide with a halfway of 0.25, hanging back and rushing into the note, where a bend is heard.
-* **Tube 808 Slow Slide**: the same on Tube 808, where the harmonics make the bend plainer.
-
-## Modern 808s, the glide variants
+### 16.1. The glide variants
 
 Three variants made once the glide's halfway and Always were built (docs/engine/voices.md, sections 3.3 and 3.4). The near-parent warnings are expected: each changes only how the slides move, which the heard-difference measure barely sees.
 
