@@ -45,7 +45,7 @@
       "settings": {
         "description": "RMPx (SynthEdit, 2012), two layers rebuilt from its own netlist and measured against the plugin. Layer 1: eight detuned voices swung by six LFOs over eleven waves, pink noise at the note, an envelope, then a phaser, a pitch-shifting ensemble, low and high pass, echo and Freeverb. Layer 2: a plucked string phase-modulating a sine, saw or triangle, a decaying sine beside it, an envelope and a key-tracked low pass, then chorus and Freeverb. Each layer is poly or mono on its own, plays its own key range, and has an arpeggiator at the host's tempo, on a clock or a sixteen-step gate pattern that starts with the phrase. Controls are RMPx's parameters in its own units: pitches and times in volts (an octave a volt, 5 = 440 Hz; an envelope's full swing takes 10.08 x 2^(value - 10) seconds).",
         "file": "E:\\pypy\\calmsynth\\work\\rmpx\\RMPx CL.calmflow",
-        "version": 0
+        "version": 1
       },
       "rests": {}
     },
@@ -5436,7 +5436,7 @@
         "stereo": false
       },
       "rests": {
-        "frequency": 0.00009999999747378752,
+        "frequency": 9.999999747378752e-05,
         "phase": 0.0,
         "pitch": 0.0
       },
@@ -8045,7 +8045,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "every note",
         "retrigger on glide": false
       },
@@ -8101,17 +8101,6 @@
       "rests": {
         "maximum": 0.10000000149011612,
         "minimum": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l1 p env rel",
-      "voicing": "follow",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -9000,7 +8989,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "every note",
         "retrigger on glide": false
       },
@@ -9014,17 +9003,6 @@
         "release": 0.0,
         "release halfway": 0.5,
         "sustain": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l1 u env rel",
-      "voicing": "follow",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -10904,7 +10882,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "first note",
         "retrigger on glide": false
       },
@@ -10918,17 +10896,6 @@
         "release": 0.0,
         "release halfway": 0.5,
         "sustain": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l1 m env rel",
-      "voicing": "global",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -11486,7 +11453,7 @@
         "stereo": false
       },
       "rests": {
-        "frequency": 0.00009999999747378752,
+        "frequency": 9.999999747378752e-05,
         "phase": 0.0,
         "pitch": 0.0
       },
@@ -13549,7 +13516,7 @@
       },
       "rests": {
         "maximum": 1.0000680685043335,
-        "minimum": 0.0000680272132740356
+        "minimum": 6.80272132740356e-05
       },
       "flow": "RMPx"
     },
@@ -13625,7 +13592,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "every note",
         "retrigger on glide": false
       },
@@ -13681,17 +13648,6 @@
       "rests": {
         "maximum": 0.10000000149011612,
         "minimum": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l2 p env rel",
-      "voicing": "follow",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -15294,7 +15250,7 @@
       },
       "rests": {
         "maximum": 1.0000680685043335,
-        "minimum": 0.0000680272132740356
+        "minimum": 6.80272132740356e-05
       },
       "flow": "RMPx"
     },
@@ -15370,7 +15326,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "every note",
         "retrigger on glide": false
       },
@@ -15384,17 +15340,6 @@
         "release": 0.0,
         "release halfway": 0.5,
         "sustain": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l2 u env rel",
-      "voicing": "follow",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -17491,7 +17436,7 @@
       "settings": {
         "decay shape": "timed",
         "mode": "gated",
-        "release shape": "timed",
+        "release shape": "timed from full",
         "retrigger": "first note",
         "retrigger on glide": false
       },
@@ -17505,17 +17450,6 @@
         "release": 0.0,
         "release halfway": 0.5,
         "sustain": 0.0
-      },
-      "flow": "RMPx"
-    },
-    {
-      "kind": "gain",
-      "name": "rx l2 m env rel",
-      "voicing": "global",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": 0.0
       },
       "flow": "RMPx"
     },
@@ -20753,7 +20687,7 @@
         "longest": 0.2
       },
       "rests": {
-        "time": -0.000022675736545352265
+        "time": -2.2675736545352265e-05
       },
       "flow": "RMPx"
     },
@@ -27585,47 +27519,11 @@
     },
     {
       "from": [
-        "rx l1 p env",
-        "level"
-      ],
-      "to": [
-        "rx l1 p env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
         "rx l1 release t",
         "out"
       ],
       "to": [
         "rx m182",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m182",
-        "modulation"
-      ],
-      "to": [
-        "rx l1 p env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l1 p env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m183",
         "signal"
       ],
       "delayed": false,
@@ -28983,42 +28881,6 @@
       "to": [
         "rx l1 u env",
         "sustain"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx l1 u env",
-        "level"
-      ],
-      "to": [
-        "rx l1 u env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m182",
-        "modulation"
-      ],
-      "to": [
-        "rx l1 u env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l1 u env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m194",
-        "signal"
       ],
       "delayed": false,
       "combines": "adds"
@@ -31587,42 +31449,6 @@
       "to": [
         "rx l1 m env",
         "sustain"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx l1 m env",
-        "level"
-      ],
-      "to": [
-        "rx l1 m env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m182",
-        "modulation"
-      ],
-      "to": [
-        "rx l1 m env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l1 m env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m238",
-        "signal"
       ],
       "delayed": false,
       "combines": "adds"
@@ -34989,47 +34815,11 @@
     },
     {
       "from": [
-        "rx l2 p env",
-        "level"
-      ],
-      "to": [
-        "rx l2 p env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
         "rx l2 release t",
         "out"
       ],
       "to": [
         "rx m347",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m347",
-        "modulation"
-      ],
-      "to": [
-        "rx l2 p env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l2 p env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m348",
         "signal"
       ],
       "delayed": false,
@@ -37215,42 +37005,6 @@
       "to": [
         "rx l2 u env",
         "sustain"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx l2 u env",
-        "level"
-      ],
-      "to": [
-        "rx l2 u env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m347",
-        "modulation"
-      ],
-      "to": [
-        "rx l2 u env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l2 u env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m407",
-        "signal"
       ],
       "delayed": false,
       "combines": "adds"
@@ -40203,42 +39957,6 @@
       "to": [
         "rx l2 m env",
         "sustain"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx l2 m env",
-        "level"
-      ],
-      "to": [
-        "rx l2 m env rel",
-        "audio"
-      ],
-      "delayed": true,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rx m347",
-        "modulation"
-      ],
-      "to": [
-        "rx l2 m env rel",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rx l2 m env rel",
-        "audio"
-      ],
-      "to": [
-        "rx m471",
-        "signal"
       ],
       "delayed": false,
       "combines": "adds"
@@ -47355,6 +47073,78 @@
       "to": [
         "master",
         "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m182",
+        "modulation"
+      ],
+      "to": [
+        "rx m183",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m182",
+        "modulation"
+      ],
+      "to": [
+        "rx m194",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m182",
+        "modulation"
+      ],
+      "to": [
+        "rx m238",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m347",
+        "modulation"
+      ],
+      "to": [
+        "rx m348",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m347",
+        "modulation"
+      ],
+      "to": [
+        "rx m407",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "rx m347",
+        "modulation"
+      ],
+      "to": [
+        "rx m471",
+        "signal"
       ],
       "delayed": false,
       "combines": "adds"
