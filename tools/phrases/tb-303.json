@@ -1,0 +1,5 @@
+{
+  "patches/flows/tb-303/Acid Line CL.calmsynth": "C2:0.5 C2:0.25 D#2:0.25 C2:0.5 G1:0.5 A#1:0.5 C2:1",
+  "patches/flows/tb-303/Square Acid CL.calmsynth": "C2:0.5 C2:0.25 D#2:0.25 C2:0.5 G1:0.5 A#1:0.5 C2:1",
+  "patches/flows/tb-303/Round Sub CL.calmsynth": "C2:0.5 C2:0.25 D#2:0.25 C2:0.5 G1:0.5 A#1:0.5 C2:1"
+}
