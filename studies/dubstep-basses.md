@@ -13,9 +13,10 @@ The seven Hypergrowl presets and BS Expressive Acid are studied in detail in stu
 * **The rates are a quarter bar and a half bar.** Of the LFOs in use, 36 percent run at a quarter bar, 20 percent at half a bar, 18 percent at a bar, 7 percent at an eighth, and 8 percent at triplet lengths: at 140 BPM, 2.33 Hz, 1.17 Hz, 0.58 Hz, 4.67 Hz (section 3.3).
 * **The low end is a separate instrument.** 82 percent of presets have Serum's sub on, nearly always a sine (69 percent) or the rounded rectangle (21 percent), an octave under the note in half of them; 63 percent of those send it straight to the output past the filter and every effect. The sub carries a median half of the sound's power. Where it goes direct, the low end is mono to 26 dB of side under mid, and the processed layer above it is high-passed at a median 110 Hz (section 7.1).
 * **Every preset is compressed in three bands.** 94 percent have Serum's compressor on, 82 percent of all presets in its multiband mode, left at its default thresholds and times with the output gain turned up a median 7.5 dB. Measured with and without, it raises the top three octaves by a median 8 to 9 dB, the band from 80 to 160 Hz by 5 dB, and moves the spectral centroid up by a factor of 1.6 (section 7.3).
-* **The distortion before it is a peak flattener.** 75 percent have the distortion on, Tube in 55 percent of those, always before the compressor (93 percent). Measured on its own, before the compressor, it lowers the crest factor by a median 1.1 dB (2.1 dB at drives over 0.6) and leaves the spectral centroid where it was: on these already dense sources it makes the sound denser, not brighter (section 7.4).
+* **The distortion before it is a peak flattener.** 75 percent have the distortion on, Tube in 55 percent of those, always before the compressor (93 percent). Measured on its own, before the compressor, it lowers the crest factor by a median 1.1 dB and leaves the spectral centroid where it was; at the drives of the hard presets, 0.7 and over, it adds a median 9 harmonics within 40 dB of the loudest, a quarter of them 23 or more, which the compressor then lifts (section 7.4).
 * **Families, by what makes the movement.** Taking each preset's modulations out one kind at a time, the part that makes most of the movement in the mids is: shared among several parts in 24 percent; a high pass (most often Serum's high pass into a peak) in 12 percent; a wavetable frame sweep in 10 percent; a low pass wobble in 8 percent; the sub and mid layers' levels trading in 7 percent; a notch sweep in 7 percent; a band pass, phaser or comb in 6 percent; EQ bells sweeping in 5 percent; FM index in 3 percent; little or none of it modulated in 13 percent (section 5).
-* **CalmSynth has the parts.** The 35 exemplar presets imported into CalmSynth play a median 2.5 dB heard from Serum, 28 of them within 3.5 dB. What is missing is small: polyphonic glide (61 presets rely on it), a modulated band reject width (45 presets), FM from the sub at depth, and the filter's stereo spread on some types (section 9.3).
+* **A semitone from FM sidebands.** Phase modulation with the modulator three octaves above the carrier puts pairs of partials either side of the carrier's 8th, 16th, and 24th harmonics and nothing on them; at an index near 3.8 radians the pair around the 16th, a semitone either side of the note's fourth octave, is as loud as the fundamental (section 5.9).
+* **CalmSynth has the parts.** The 35 exemplar presets imported into CalmSynth play a median 2.5 dB heard from Serum, 28 of them within 3.5 dB. What is missing is small: a modulated band reject width (45 presets), FM from the sub at depth, and the filter's stereo spread on some types (section 9.3). Serum's poly portamento fans every new note out from the last note's pitch, which CalmSynth's smart poly glide does not do; on a one-note bass line the two differ only in overlap (section 9.4).
 
 ## 2. Sources and method
 
@@ -286,6 +287,12 @@ The exemplars below were rendered at the key that puts their lowest part at F1, 
 
 **Exemplars.** BASS - Sinister Bass Growl, BS Move 2 and BS Gotta Go Fast (Sex Whales; the latter chopped at 8 Hz, a sixteenth bar).
 
+**The semitone in BASS - Sinister Bass Growl.** At the top of each stroke this preset sounds a tone a minor second above the note, four octaves up. Played at F3 with its carrier, Osc A, two octaves down at F1 (43.65 Hz) and its modulator, Osc B, an octave up at F4, the ratio of modulator to carrier is 8. Averaged over the high part of each LFO cycle, the carrier's harmonics read: the 1st at 0 dB, the 15th at -18, the 16th at -37, the 17th at -1, the 9th at -30, the 25th at -16, the 33rd at -16. The 17th (742 Hz, F#5) is as loud as the fundamental and the 16th (698 Hz, F5, the note's fourth octave) 36 dB under it: the ear takes the 16th's place as the note and hears the 17th, 17/16 above it, 105 cents, as a semitone over it. Followed through one cycle in 40 ms steps, the 17th stays 7 to 9 dB under the whole sound while the LFO is high and the 16th 36 to 43; as the LFO falls, the energy moves to the 9th and the 17th drops to 25 dB under.
+
+It is the oscillator, not the rack: with every effect off the 17th is still the loudest harmonic (0 dB, the 16th at -38, the 15th at -13). It is phase modulation's sidebands. A sine carrier at f modulated by a sine at r f with index b has partials at 1 and k r plus and minus 1 times f, the k-th pair at the level of the Bessel function J_k(b), and none at the multiples of r. With r = 8 the partials are the 1st, the 7th and 9th, the 15th and 17th, the 23rd and 25th: pairs straddling the 8th, 16th, and 24th harmonics, which are absent. The pair around the 16th is a semitone either side of the note's fourth octave, 16/15 below and 17/16 above. Measured in CalmSynth on two sines three octaves apart: at a depth of 0.6 cycles (an index of 3.8 radians, where J1 crosses nothing) the 15th and 17th stand within 1 dB of the loudest and the 7th and 9th 24 dB under; the 16th is 90 dB or more under at every depth. In the preset the 17th is louder than the 15th, by 13 to 17 dB, where two sines give them alike: its carrier is a table rich in harmonics, each moved n times as far as the fundamental, and their sidebands add on the 17th and cancel on the 15th.
+
+The tube shaper after FM packs what FM leaves out. Every pair's partials differ from each other by even multiples of the carrier, so the shaper's intermodulation lands on the even harmonics, exactly the missing ones: in CalmSynth's rebuild (tutorials/dubstep essentials/Sideband Growl.md) the 2nd, 8th, 16th, and 24th rise from 60 dB under the loudest to 12 to 24 dB under as each stroke falls, while the semitone pair stays 4 to 8 dB under.
+
 ### 5.10. Warp shape, sync, and pitch (4 percent)
 
 Sync swept by the LFO (BASS - Deathtone, riddim revolution: Osc A synced, swept by a quarter-bar ramp, the phaser's frequency on the same ramp, the sub on another; level moving 29 dB at 2.0 Hz, centroid 1.8 octaves from 650 Hz to 2.9 kHz), bends and mirrors moved by the LFO (Death Siren, BASS - Shadowed 06), and pitch dives (BASS - Digital Bass, BASS - Falling). Sync gives a formant at the synced oscillator's own frequency, which rises with the warp while the note stays: a moving resonance made by the oscillator, not a filter.
@@ -376,6 +383,20 @@ Where the distortion and the compressor are both on (545), the distortion's own 
 
 On a source already dense to the top, a resampled table or an FM spectrum, a tube curve at these drives rounds the peaks and fills the troughs of the wave: the sound becomes denser and louder for its peak, which is what the compressor after it then lifts and levels. With the compressor after it, the distortion's net effect on the finished sound is a median 0.1 dB of level and 0.3 dB of crest. Its spectral effect is heavy only in particular presets: BASS - Haunted Dreams' centroid halves with it (drive 0.94), BASS - Dreaded Synth Heavy's crest falls 8 dB.
 
+In what a producer hears as the sound being finished, more harmonics, the distortion's work is plainer. Counting, in each 100 ms of the held note, the harmonics of the note up to 16 kHz that stand within 40 dB of the loudest, with the compressor off in both renders:
+
+| Drive knob | Presets | More harmonics within 40 dB, median | Upper quartile | Within 60 dB, median |
+|---|---|---|---|---|
+| under 0.4 | 217 | 0.5 | 5 | 0 |
+| 0.4 to 0.7 | 180 | 0.75 | 7 | 1 |
+| 0.7 and over | 148 | 9 | 23 | 8 |
+
+Over all 545 the median gain is 1 harmonic within 40 dB (a quarter of presets gain 12 or more, a tenth 37 or more, and a tenth lose 16 or more, where the shaper's own saturation flattens a peaked spectrum). With the compressor after it, as the presets play, the median is 3 more within 40 dB, a quarter 15 or more, a tenth 37 or more. The harmonics above the 20th rise a median 1.6 dB at drives of 0.7 and over, a quarter by 4.8 dB or more. So the distortion's measured work is twofold: on dense sources it rounds the peaks (above), and at the drives the hard presets use it writes in harmonics that were 40 to 60 dB down, which the compressor then lifts into hearing.
+
+In CalmSynth's rebuild of the shared skeleton (tutorials/dubstep essentials/Gated Sub Bass.md), a saw low-passed at 1 kHz has 32 harmonics within 40 dB of its loudest and 65 within 60; the tube shaper alone takes that to 34 and 102, raising the octave from 5 to 10 kHz by 15 dB and the top octave by 20; the compressor alone to 56 and 113; the two together to 87 and 174. Neither does it alone: the shaper makes the harmonics and the compressor brings them up.
+
+The order matters for any filter that cuts a band. A notch swept before the shaper (Serum's voice filter, before the rack) is filled again by it: on a spectrogram of CalmSynth's notch sweep the notch's line is plain with the shaper bypassed and gone with it on at an amount of 0.9, as the shaper writes new harmonics into the gap from the harmonics either side. Placed after the shaper, the notch stays.
+
 ### 7.5. Loudness
 
 At Serum's own levels the renders read a median -13.8 LUFS integrated (a tenth under -18.7, a tenth over -9.0), a true peak a median -1.4 dBTP, and a quarter of presets over +0.6 dBTP: they are made to be put through a clipper or limiter. The loudness range over a held note is a median 1.5 LU. The crest factor over the held note, gaps included, is a median 15 dB.
@@ -402,6 +423,7 @@ In C:\Users\Rory\AppData\Local\Temp\claude\c--CalmComputersCentral-repos-CalmSyn
 | 13 mix chain, distortion off, same gain as full | section 7.4 | 2 LUFS quieter; little change of colour |
 | 14 mix chain, sub off, same gain as full | section 7.1 | the mids alone |
 | 15 mix chain, sub alone, same gain as full | section 7.1 | the sub, here 15 dB under the mids at its peaks |
+| 16 semitone source, Serum preset at F3 | section 5.9 | BASS - Sinister Bass Growl as Serum plays it, unlevelled: the tone a semitone over the note's fourth octave at the top of each stroke |
 
 ## 9. What CalmSynth has, and what it lacks
 
@@ -439,7 +461,7 @@ Every family of section 5 can be built from these, and the cutoffs swept evenly 
 
 Counted over the 794 imports' reports:
 
-* **Polyphonic glide.** Serum glides between the notes of a chord; CalmSynth glides only in mono. 61 presets (8 percent) rely on it.
+* **Serum's polyphonic portamento.** 61 presets (8 percent) are poly with portamento on. What Serum does there is measured in section 9.4; CalmSynth's smart poly glide does something else.
 * **The band reject's width modulated.** The import works the Bandreject's width out at the preset's own Var; 45 presets move it (Bandreject in 27 voice filters and 18 effects filters), and Notch 12 and 24's Var in 8 more. A band reject whose two cutoffs take a modulated width is wanted (studies/growl-and-acid.md, section 8.2 measured one preset from 11.8 to 1.4 dB heard with it).
 * **FM from the sub at depth.** Matched within 0.3 dB heard at a quarter of the knob and 3 to 9 dB apart beyond; 24 oscillators use it, two of the exemplars among the worst imports.
 * **The filter's stereo on combs, phasers, the vowel filter, and the screams**: 38 presets have it set and 12 modulate it.
@@ -447,27 +469,43 @@ Counted over the 794 imports' reports:
 * **An LFO's delay before it starts**, as Serum begins its cycle after the delay: 14 presets.
 * Serum's X-Shaper curves (9 presets) and LFO buses (7 slots).
 
-None of these is needed to build the families of section 5; polyphonic glide and the modulated band reject are the two worth having for the pack.
+None of these is needed to build the families of section 5; the modulated band reject is the one worth having for the pack.
 
-## 10. What the pack should hold
+### 9.4. Serum's polyphonic portamento, measured
 
-From the counts, a set that covers the genre as these presets use it:
+Serum's init patch reduced to its sine sub, poly, its portamento at a glide of 0.93 s, played chord to chord through serum-host, and the pitch of every partial followed in 8192-point windows:
 
-* A shared skeleton: a gated voice, one retriggered MSEG at a quarter bar with a rate macro (quarter, half, eighth, triplet), the sub as a direct mono sine an octave under, the mids high-passed at about 110 Hz, hyper on a width macro, distortion into the three-band compressor with its gain at about +7.5 dB, the reverb on a macro at 0.
-* One patch for each family of section 5 with its mechanism alone, so that each is heard and learned in isolation: high pass into a peak, frame sweep on an odd table and on a full one, low pass wobble, sub and mid trading, notch, band pass or comb, EQ bells, FM index, sync.
-* Then compound patches as the genre builds them (section 5.11): table, filter, and warp on one MSEG.
-* Tables of the pack's own, made by `table resample` from CalmSynth chains, half odd-harmonic and half full (section 6.1).
+* **A held note, then a chord over it** (C3 held; C4, E4, G4 struck while it sounds): all three new notes start at C3 and glide up together, each to its own key, arriving at the same time. C3 itself is untouched and sounds on until its key is let go.
+* **A note, a gap, then a chord** (C3 let go before C4, E4, G4): the first note of the chord jumps to its key; the other two glide up from it.
+* **A chord to a chord of as many notes, overlapping** (C3, E3, G3, then D3, F3, A3): every new note starts from the pitch of the note struck last, here G3, and glides to its key; the old chord sounds on under them until its keys come up. Struck in the other order (G3, E3, C3), every new note starts from C3.
+* **A bass line, one note at a time, overlapping by 50 ms**: each new note glides from the last, and the last sounds on beside it until its key is let go.
+
+So Serum's poly portamento pairs nothing. Every new note gets a voice of its own, which starts at the pitch the most recently struck voice has at that moment and glides to the new key; old voices stay as they are and end with their keys. Struck at once, a chord fans out from one pitch.
+
+CalmSynth's smart poly glide (docs/engine/voices.md, section 7), in either mode, on the same notes:
+
+* **A held note, then a chord:** the old voice is taken and glides from C3 to C4; E4 and G4 wait until it arrives, then begin. Where Serum fans three voices out from C3, CalmSynth moves one and adds two.
+* **A note, a gap, then a chord:** nothing glides, as a chord from silence plays as none; in Serum the chord's later notes glide from its first.
+* **Chord to chord:** each old voice glides to the nearest new note, C3 to D3, E3 to F3, G3 to A3, and the old chord stops sounding; in Serum all three fan out from G3 and the old chord keeps sounding under them.
+
+So smart poly glide does not do what Serum does. For the bass lines of this genre, one note at a time, the difference is only the overlap: both glide the new note from the last, and Serum keeps the last sounding until its key is let go, a few tens of milliseconds of two notes in a legato line, where CalmSynth's mono legato glide or smart glide moves one voice. The pack's patches are mono and lose nothing that can be measured on a line. What would differ for chords, if it were wanted: a third mode, "from the last note", in which every new note is a voice of its own starting at the pitch of the most recently started voice, and voices taken by nothing ring on until their keys are let go.
+
+## 10. The pack
+
+Dubstep Essentials (patches/dubstep essentials/, tutorials/dubstep essentials/) is built on these findings. The design decisions it takes from them:
+
+* **Tempo and register.** Voiced at 140 BPM, the clock synced so that it plays as written at any tempo; the lines around F1, the sub at the note and the processed layer an octave above it.
+* **The shared skeleton,** in tutorials/dubstep essentials/Gated Sub Bass.md: a gate envelope that only cleans the note's edges; one MSEG for each voice, restarted by every note, synced, a quarter bar long, which moves everything; an opening function between it and the gains, so that the note is shut wherever the clock is at nothing and any shape of clock keeps the chop; the sub as a sine straight to the output; the layer through the unison effect, the tube shaper, and the three-band compressor at Serum's resting settings with its gain at 7.5 dB; and a soft clipper and a gain as a ceiling for both.
+* **The compressor in every patch,** at Serum's settings, never resting low: without it the top end is not pronounced enough.
+* **The distortion in every patch,** before the compressor, as what packs the sound with harmonics (section 7.4).
+* **The sub straight out by default,** and through the distortion where that is the sound (Gated Sub Bass Driven), each tutorial saying which.
+* **One tutorial a mechanism,** each with a family: the skeleton (gating, the triplet clock, the driven sub, the sub and layer trading); high pass into a peak; the notch, with band pass and comb; odd and full formant tables swept by frame; EQ bells; FM sidebands, with the semitone pair; the ladder wobble.
+* **Left for later:** the resampled-growl family, from studies/growl-and-acid.md, which waits on `table resample`.
 
 ## 11. Questions for Rory
 
-Each with the files of section 8 to hear.
-
-1. Tempo and register. The measurements are at 120 BPM and with the lowest part at F1. Which tempo should the pack be voiced at (140, 150, half-time at 70 to 75), and which keys does a dubstep bass line live in, so that subs and formants are set for them?
-2. The families (files 01 to 08). Do these mechanisms match how these sounds are told apart by ear, and which matter most for the pack? The counts favour high pass into a peak, frame sweeps, and low pass wobbles; riddim leans on odd-harmonic tables and sub and mid trading.
-3. The compressor (files 10, 11, 12). Matched in loudness, the three-band compressor brightens by a factor of 1.6 in centroid. Is that sound part of every patch, or should its depth be a macro?
-4. The distortion (files 10, 13). Its measured spectral effect is small and its main effect is density. Is something heard in it that the numbers miss?
-5. The sub (files 14, 15). The default proposed is a direct mono sine an octave under the mids, gated by the same LFO, the mids high-passed at about 110 Hz. Should some patches keep the sub through the saturation instead, as 244 of the presets do?
-6. Polyphonic glide. 61 presets rely on Serum gliding between the notes of a chord. Is it wanted in the pack, and so in the engine?
+1. The semitone pair (section 5.9): CalmSynth's Sideband Growl gives the 15th and 17th harmonics alike, where the preset's rich carrier makes the 17th 13 to 17 dB louder than the 15th. Is the upper one alone the sound that satisfies, or the pair?
+2. The ceiling: every patch ends in a soft clipper and a gain of -4 dB, so that no peak passes -3 dBTP. Is the clip heard, and if so is it welcome, as in the presets' own masters, or should the patches be quieter and clean?
 
 ## 12. Open
 
