@@ -1,0 +1,5 @@
+{
+  "patches/flows/juno-106/PWM String Pad CL.calmsynth": "C3+G3+C4+D#4:4",
+  "patches/flows/juno-106/Square Sub Bass CL.calmsynth": "C2:0.5 C2:0.25 D#2:0.25 C2:0.5 G1:0.5 A#1:0.5 C2:1",
+  "patches/flows/juno-106/Brass Stab CL.calmsynth": "C4+E4+G4:1 A3+C4+E4:1 F3+A3+C4:1 G3+B3+D4:1"
+}

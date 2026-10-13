@@ -1,0 +1,5 @@
+{
+  "patches/flows/sh-101/Sub Click Bass CL.calmsynth": "C2:0.5 C2:0.25 D#2:0.25 C2:0.5 G1:0.5 A#1:0.5 C2:1",
+  "patches/flows/sh-101/Bouncing Lead CL.calmsynth": "C4:0.5 D4:0.5 D#4:0.5 G4:0.5 D#4:0.5 D4:0.5 C4:1",
+  "patches/flows/sh-101/Blip Pluck CL.calmsynth": "C4:0.25 D#4:0.25 G4:0.25 C5:0.25 G4:0.25 D#4:0.25 C4:0.5 _:0.5 C4:0.25 D#4:0.25 G4:0.25 C5:0.75"
+}
