@@ -2727,6 +2727,19 @@
         "amplitude": 1.0,
         "dB": 5.599999904632568
       }
+    },
+    {
+      "kind": "modulation",
+      "name": "decay level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -3.5999999046325684,
+        "minimum": 0.0
+      }
     }
   ],
   "connections": [
@@ -5162,6 +5175,30 @@
       "to": [
         "master",
         "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay",
+        "value"
+      ],
+      "to": [
+        "decay level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
       ],
       "delayed": false,
       "combines": "adds"

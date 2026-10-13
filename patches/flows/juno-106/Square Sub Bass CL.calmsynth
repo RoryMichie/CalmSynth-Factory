@@ -2373,6 +2373,19 @@
         "maximum": 2.0,
         "minimum": 0.0
       }
+    },
+    {
+      "kind": "modulation",
+      "name": "cutoff level",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -2.0,
+        "minimum": 0.0
+      }
     }
   ],
   "connections": [
@@ -4316,6 +4329,30 @@
       "to": [
         "juno vcf freq control",
         "value"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "cutoff",
+        "value"
+      ],
+      "to": [
+        "cutoff level",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "cutoff level",
+        "modulation"
+      ],
+      "to": [
+        "voice sum",
+        "dB"
       ],
       "delayed": false,
       "combines": "adds"
