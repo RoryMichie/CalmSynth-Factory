@@ -1,5 +1,6 @@
 {
   "c36f192f08bf2854": "formula: table harmonics layer \"if(h == 1, 1, 0)\", a sine, and the new wavetable oscillator's own sine, in tutorials/dubstep essentials/Sideband Growl.md",
   "c5629c37880e5ee2": "formula: table harmonics layer \"if(h % 2 == 1, 1, 0) / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: odd harmonics with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md",
+  "d7687f7287eaf3f8": "made by resampling in tutorials/dubstep essentials/Resampled Growl.md: a saw through a unison effect of seven copies, 19.74 ms deep at 0.09 Hz, under a saw LFO falling over two bars on the frame, four passes with pre-rolls seeded 1 to 4",
   "e4c1a8a3d900481b": "formula: table harmonics layer \"1 / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: every harmonic with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md"
 }

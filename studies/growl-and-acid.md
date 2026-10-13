@@ -10,9 +10,10 @@ Every heard distance is CalmSynth's `compare` or `differ` ("dB apart on average 
 * The playing design is one retriggered LFO, half a bar long in most, driving ten or more things at once: a window through the table, a state-variable filter's cutoff over 3.6 to 5.2 octaves while its response morphs from low pass through band pass to high pass, the sub's level, two peaking EQ bands moving in opposite directions, and the effects' sends (section 2.2). This is what the removed tutorial lacked most.
 * Five of the seven warp the oscillator by the key, through Serum's remap warp with a flat curve and a drawn mod-matrix curve, so that the table's formants fall as the note rises (section 2.4).
 * The tables are the record of a detuned unison resampled under a falling ramp. Each table says its unison's spread (equivalent to about 3 to 5 cents, rms, for the main ones), and, through how lumpy its mean spectrum is, roughly how many passes made it (three to five). A falling ramp of two bars holds the table's churn at a fixed point whatever the number of passes (section 3).
-* CalmSynth can make the technique: a table made by `table resample` from a saw, eight copies 4 cents out, a falling 2-bar ramp, and a compressor and clipper in the chain, four passes, measures as the preset tables do in its churn, its coherence by band, its odd share, and its lumpiness, though brighter, with a weaker fundamental. The growl rig built from scratch plays preset A's own table within 2.3 dB heard of Serum (section 5).
+* CalmSynth can make the technique. A first table, from a saw, eight copies 4 cents out, a falling 2-bar ramp, and a compressor and clipper in the chain, measured as the preset tables do in its churn, its coherence by band, its odd share, and its lumpiness, but was heard as duller and steadier than preset A's; the chorus-made table of section 3.5 is the one that matches, and tutorials/dubstep essentials/Resampled Growl.md makes it. The growl rig built from scratch plays preset A's own table within 2.3 dB heard of Serum (section 5).
 * What CalmSynth lacks is in the importer and the resample defaults, not the engine: Serum's mod-matrix curves are not read (preset A from 4.5 to 1.9 dB heard once one is put in by hand), the band reject's Var is not modulated (preset E from 11.8 to 1.4 with it taken out of both), and Serum's LFO buses are not known (section 8).
-* BS Expressive Acid responds to nothing a player plays but the notes: velocity, the mod wheel, aftertouch, and pitch bend (beyond its ±2 semitones of pitch) move nothing. Its movement is an eighth-note pluck that restarts with every note, three retriggered patterns a bar or half a bar long, and three macros (section 7). What makes it expressive to a player is a question for Rory (section 9).
+* The tables' watery movement comes from a chorus in the resample chain, not from the oscillator's unison. Followed across the frames, the levels of neighbouring harmonics rise and fall together in the presets' tables (a correlation of 0.63 to 0.81), as a comb's notches sliding across the spectrum make them; a unison makes each harmonic flicker alone (0.1), which sounds steadier and duller. A saw resampled four times through Serum's Hyper at seven copies, 19.7 ms deep, 0.09 Hz, matches preset A's table on every wobble measure taken, nearer to it than the other presets' tables are (section 3.5). Presets A, C, D, F, and G keep Hyper set up, and mostly switched off, as a resample chain would leave it.
+* BS Expressive Acid responds to nothing a player plays but the notes: velocity, the mod wheel, aftertouch, and pitch bend (beyond its ±2 semitones of pitch) move nothing. Its movement is an eighth-note pluck that restarts with every note, three retriggered patterns a bar or half a bar long, and three macros (section 7). Its worth is not playing expression: it is a very clean and refined implementation of the idea of acid bass, and the acid family is to be built on it later.
 
 ## 2. The seven Hypergrowl presets
 
@@ -148,11 +149,40 @@ Common to the main tables (A, C, D, G, and B's Osc B):
 * **E, Osc A** has nearly no detune (0.7 cents, one peak in the detune spectrum at -0.4 cents, a pitch offset more than a unison) and brightens steadily from 29 to 42 harmonics across the table: one pass of a sound opening slowly, or a unison detuned by about a cent.
 * **F, Osc B** shows fringes that fan out from the first frame along curves of h k = constant: the beating of copies that started together, which only the last pass of a resample can show at its start. About 16 cents out, its lumpiness 1.2 dB: two or three passes before it.
 
+### 3.5. What makes a table watery
+
+Preset A's table was heard as much more watery than the unison-made table of section 4.2, which was steadier and duller, though the two agree on the measures of section 3.2. The difference is in how each harmonic's level and phase wobble from frame to frame, measured on frames 9 to 256 for each band of harmonics: the depth of the level's wobble across the table (its standard deviation, dB), the level's change from one frame to the next (dB), the phase's change from one frame to the next once its steady drift is taken out (radians), the centroid of the level wobble's spectrum over the frames (cycles per table), and the correlation between neighbouring harmonics' level series.
+
+| Table | Level depth, harmonics 2 to 7 | Level depth, 16 to 31 | Level step, 64 to 127 | Phase step, 64 to 127 | Wobble rate, 64 to 127 | Neighbours, 32 to 63 | Distance from A |
+|---|---|---|---|---|---|---|---|
+| A | 0.7, 2.7 dB | 10.0 dB | 6.3 dB | 1.04 rad | 32 | 0.64 | 0 |
+| C | 0.7, 5.8 | 12.6 | 6.3 | 1.13 | 27 | 0.67 | 0.65 |
+| D | 0.9, 1.8 | 10.4 | 7.9 | 1.33 | 34 | 0.81 | 0.65 |
+| G, Osc A | 0.4, 2.1 | 11.9 | 5.6 | 1.01 | 25 | 0.63 | 0.59 |
+| Unison of 8, random phases, 4 passes (section 4.2) | 6.6, 8.9 | 9.6 | 6.2 | 1.13 | 41 | 0.09 | 1.40 |
+| Unison of 8, copies started together, 4 passes | 7 to 13 | 13.9 | 6.8 | 1.26 | 35 | 0.34 | 1.52 |
+| Hyper alone at the settings A keeps (0.044 Hz), 3 passes | 0.5, 1.5 | 10.0 | 3.6 | 0.52 | 17 | 0.75 | 1.46 |
+| Hyper at 0.09 Hz, 19.7 ms, 7 copies, 4 passes | 0.4, 3.9 | 11.2 | 6.0 | 1.01 | 26 | 0.66 | 0.39 |
+
+The distance is the root mean square, over the bands from harmonic 4 to 127, of the log ratios of the first four measures and four times the difference of the neighbours' correlation. Against C, D, G, and G's Osc B the chorus-made table stands 0.45 to 0.83 from each, where they stand 0.37 to 0.93 from each other and the unison-made table 1.5 to 1.8.
+
+What separates them:
+
+* **Neighbouring harmonics move together** in the presets' tables (0.63 to 0.81) and alone in a unison's (0.09 with fresh random phases). A unison sums copies whose phases at harmonic h are h times their starting phases, which from one harmonic to the next are unrelated; a chorus sums copies of the sound delayed by milliseconds, a comb whose notches are spaced in hertz, at F0 several harmonics apart (a delay of 5 ms puts them 9 harmonics apart, of 20 ms 2.3), so a notch sliding as the delays swing takes several neighbouring harmonics down together. That is the broad, liquid movement; independent flicker is heard as a steady buzz.
+* **The low harmonics stay still** in the presets' tables (0.4 to 0.9 dB of wobble at harmonics 2 and 3) and wobble 6 to 13 dB in a unison's, where a few copies' sum at a low harmonic depends on where their phases happened to start. A chorus's delay changes move a low harmonic's phase very little.
+* **The wobble's speed** is set by the chorus's rate: at the 0.044 Hz that A keeps on its switched-off Hyper the level and phase steps were half A's; at 0.09 Hz they match. Whether CalmSynth's unison effect runs at half Serum's rate for the same knob, or the rate was changed after the table was made, is not known.
+
+The presets keep the evidence: A, C, and D have Hyper at seven copies with its detune and rate set (A 19.7 ms, C 20.4, D 12.4 ms) and its wet at 0 or switched off; G keeps it at 33.8 ms with retrigger; F keeps a detune of 21.4 ms with its copies at 0. A chorus used to make the table and turned off to play it leaves exactly this. A and D also play their tables on a single oscillator copy, consistent with no unison in the resample.
+
+Passes still count: at 0.09 Hz the distance from A falls from 0.94 after one pass to 0.32 after four and rises again to 0.69 after six, the wobble slowing as each pass replays the last at half speed, and lumpiness reaches A's 2.0 dB at four.
+
 ## 4. The technique, step by step
 
 Each step with what it does to the spectrum and why it is there. The commands are calmsynth batch lines: put them in a file and run `calmsynth --patch growl.calmsynth batch <file>` on a patch made by `calmsynth new growl.calmsynth`, or run them one by one. They were run so, in this order, for every number in section 5.
 
 ### 4.1. The source and the resample chain
+
+This section and the next make the first, unison-made table, which measures right in its churn but not in its wateriness (section 3.5); the chorus-made table that replaces it is made in tutorials/dubstep essentials/Resampled Growl.md, sections 1 and 2.
 
 A saw, for its even harmonics. Eight copies 4 cents out from the middle, Serum's linear spacing (detune curve 0), each starting at a random phase, drawn afresh at every resample (random seed by time, with a pre-roll of random length). A saw LFO, synced, a quarter hertz (a cycle in two bars at any tempo), mapped from 1 down to 0 on the frame: the falling 2-bar ramp. A multiband compressor and a hard clipper after the voices, which brighten what the crossfade between frames would dull, and add the harmonics the clipper makes from peaks. The table crossfades between frames, as Serum's does.
 
@@ -449,7 +479,7 @@ Two cautions found building it: a new patch's voice sum rests at an amplitude of
 | B | 4.8 | Osc B's remap under Note#: 2.9 with the warp off in both |
 | C | 6.1 | the band reject's Var: 3.7 with the effects filter off in both; 1.0 with the warp off as well |
 | D | 4.8 | the band reject and the warp do not account for it: 5.3 with both off; the top, 2 to 12 kHz, 12 dB quiet on the falling half of each stroke; not found |
-| E | 11.8 | the band reject's Var: 1.4 with the effects filter off in both |
+| E | 11.8 | the band reject's Var: 1.4 with the effects filter off in both; with the import that now modulates it, 1.2 at C2, 1.3 at C1 and C3, the rest a blip 11 dB louder in the 0.15 s after the key comes up |
 | F | 2.5 | |
 | G | 1.7 | |
 
@@ -517,7 +547,7 @@ Measured through Serum:
 * **Legato and glide:** mono with every note retriggering, no glide; each note restarts all four LFOs, so a note's start places the eighth-note pluck and the bar-long patterns, and holding a note lets them run.
 * **Macros:** MONO (at 0) takes out Osc A's random phase and detune and lowers the dimension, for a centred bass; TREBLE (at 1) raises the high bell's gain; NOISE (at 0) lets LFO 3's spikes open the noise.
 
-So the preset answers to when notes begin and how long they are held, and to its three macros; nothing in it follows how hard or how a key is played.
+So the preset answers to when notes begin and how long they are held, and to its three macros; nothing in it follows how hard or how a key is played. Its value is elsewhere: as a very clean and refined implementation of the idea of acid bass, every part of it in its place. The acid family is to be built on it later.
 
 ### 7.4. The import
 
@@ -543,19 +573,22 @@ D's import stands 5 dB heard from Serum with its band reject and its warp off in
 
 ### 8.5. Reading a table's history
 
-The measures of section 3, the detune spectrum, the coherence by band, the lumpiness, the steps, were made in numpy for this study. As a `table` command (say `table history`), they would let a player or an agent read how a table was made, set a unison and a pass count to match it, and check a rebuilt table against its model, as `movement` and `partials` do for sound.
+`table history` now reads the measures of section 3.2. Section 3.5 adds what separated a watery table from a dull one, and it belongs there too, as a line or two:
+
+* **Wobble:** for harmonics 2 to 7 and 16 to 31, the depth of each harmonic's level across the frames, in dB (a chorus-made table under 4 and about 10; a unison's 6 to 9 and about 10); for harmonics 64 to 127, the level's step and the phase's step from frame to frame (dB and radians) and the centroid of the level's movement over the frames, in cycles per table.
+* **Neighbours:** the mean correlation between the level series of neighbouring harmonics, in each band, worded as broad shapes sliding through the spectrum (near 0.6 to 0.8, a chorus or comb in the chain) or harmonics flickering alone (near 0, a unison).
+
+Computed in scratch by scripts/wobble.py and scripts/score.py, the distance of section 3.5 included, which could be `table history --against <file>`.
 
 ### 8.6. Resample defaults
 
-For a Serum-faithful hypergrowl, section 4.1 and 4.2 set three things against CalmSynth's defaults: `--normalize table`, the random seed "by time" with a pre-roll, and crossfade interpolation. docs/files/wavetables.md, section 7, says that CalmSynth's resampled tables have slanted streaks where Serum's have round blobs: the streaks are the fringes of copies starting together (section 3.4, F), and fresh random phases each pass, with the passes, turn them to blobs. Whether the defaults should change is for the lead.
+The three defaults of section 6, item 9, are now Serum's: fresh random phases each pass, crossfading, and the whole table normalized. A table made through a free-running chorus wants a pre-roll each pass, and a seed with it where the result must be the same twice, as the tutorial's must.
 
 ## 9. Questions for Rory
 
-1. **Which growl to take forward.** Listen to listen/hypergrowl/01 (A to G, Serum). Which are the sounds the expansion is after? The design is shared; the differences are the table, the LFO's shape and length, and the effects (section 2.2 and 2.3).
-2. **The key warp.** Serum's own A at C1, C2, C3 darkens upward (section 2.4). For the tutorial: Serum's remap window and key curve, as in 4.3, which buzzes slightly at the cycle's end; or CalmSynth's vocode spectral warp, which holds formants in hertz cleanly? I would teach the remap, since it is what the presets do and its buzz is part of their sound, and mention vocode.
-3. **Our table against theirs.** listen/hypergrowl/05 (CalmSynth's table after passes 1 to 5, swept through in 4 seconds), 06 (pass 4 without the compressor and clipper in the chain), and 07 (preset A's own table, swept the same way). Listen for whether pass 4 or 5 has the same kind of vowel churn as 07, and whether 06 sounds dull beside it. Then 08 (the rig with A's table) and 09 (the rig with CalmSynth's), against 01 A, and 10, a short phrase made wholly in CalmSynth.
-4. **The import fixes.** listen/hypergrowl/02 against 03 against 01 A: the import as it is, and with the key curve put in. And 04 against 01 E: E's band reject stuck shut in the import. The last should be plain: the mids missing.
-5. **What is expressive in Expressive Acid?** listen/acid/01 to 04 (Serum and the import, at C2 and C3). Nothing in it answers to velocity, the wheel, or aftertouch (section 7.3). Is it the eighth-note pluck restarting with each note, the bar-long patterns restarting, or something you play on it (the macros, note lengths) that I have not measured? An acid family built on velocity to the pluck's depth and the filter's resonance would be a design choice of ours, not a copy.
+1. Listen to scratchpad\growl\listen2: 01 (preset A's table swept through in 4 seconds), 02 (the old unison-made table), and 03 (the chorus-made table after passes 1 to 4). Does pass 4 have 01's watery churn? If not, which is nearer: pass 3 or pass 4?
+2. The chorus runs at 0.09 Hz, twice what A keeps on its switched-off Hyper. Whether CalmSynth's unison effect runs at half Serum's rate for the same knob can be measured through serum-host; worth doing before the next import-fidelity pass?
+3. 07 to 10 are the pack's patches on its phrase at 140 BPM; 11 is Resampled Growl held at C2 beside Serum's A (06). The patch is not a copy of A: it leaves out A's echo and flanger (in the Echo variation), its bent saw, and its glide, and adds a ceiling. Is the stroke right, and does anything A has want to come back?
 
 ## 10. Open
 
