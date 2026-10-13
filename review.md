@@ -584,3 +584,38 @@ Every patch here is measured, none heard. Struck and plucked instruments have a 
 * **Harpsichord CL**: two strings, quill at 0.1, dampers on every key, 3 dB dynamics. Measured: -18.3 LUFS, -3.5 dBTP; at C4 harmonics 2 to 7 level with the first or above.
 * **Hammered Dulcimer CL**: round hammer, two strings 0.05 apart, undamped. Measured: -17.1 LUFS, -4.8 dBTP.
 * **Clavichord CL**: round hammer at the string's end, 24 dB dynamics. Measured: -19.2 LUFS, -4.2 dBTP.
+
+## 16. Modern 808s
+
+Six tutorials in tutorials/modern 808s/, 24 patches in patches/modern 808s/, from studies/modern-808s.md. Every patch is mono with an 80 ms straight glide, legato: a slide moves the pitch and restarts nothing. The note played is the note heard, at A 440, and there is no kick layer. Each plays its own phrase from tools/phrases/modern-808s.json, an 808 line around F1 with slides up to C2 and G#1 and down to C1 (32.7 Hz), so the check hears the slides. "Loses N LU through the high pass" is the loudness lost through a 24 dB-an-octave high pass at 100 Hz, which stands in for a phone's speaker; a bare sine loses 20.6. Harmonics are in dB under the fundamental, on a held F1. The check's "no heard change" on the release macro means only that the phrase's notes run into one another; release is heard at the phrase's end. The near-parent warnings on Retrigger, Wide, Soft, Knock, Double, and the Dispersed patches are differences in time, width, or texture, which the heard-difference measure, of the middle and averaged, mostly misses.
+
+* **Sine 808 CL** (tutorials/modern 808s/Sine 808.md): a sine, a pitch drop of 24 semitones falling exponentially with a time constant of 39 ms (an exponential decay of 0.27 s), amplitude held while the key is down, release 0.1 s; macros drop depth, punch, release. Listen for: a thump with a pitch at each new note and none on slides; whether 80 ms is the right glide. Measured: -16.0 LUFS short-term, -7.6 dBTP; loses 20.6 LU through the high pass.
+* **Sine 808 Swoop CL**: 36 semitones, decay 0.8 s. Listen for: a swoop into each note, not a punch. Measured: -14.9 LUFS, -10.1 dBTP.
+* **Sine 808 Fading CL**: the note dies away while held, 60 dB in 2 s. Listen for: the drum-like fall under long notes. Measured: -16.4 LUFS, -6.3 dBTP.
+* **Sine 808 Retrigger CL**: the pitch envelope restarts on slides. Listen for: a punch on every slid note, falling onto the glide. Measured: -15.8 LUFS, -7.6 dBTP.
+* **Tube 808 CL** (tutorials/modern 808s/Tube 808.md): Sine 808 through Serum's tube shape at amount 0.9: odd harmonics, 3rd 16, 5th 25, 7th 32; crest 1.7 dB; grit macro drives it 12 dB. Listen for: the same bass, thicker, and still a bass line on a small speaker. Measured: -15.8 LUFS, -11.7 dBTP; loses 11.2 LU.
+* **Square 808 CL**: hard clipper at 20 dB, near square: 3rd 11, 5th 20; crest 0.8 dB. Listen for: hardest and flattest. Measured: -15.8 LUFS, -13.9 dBTP; loses 7.6 LU.
+* **Lopsided 808 CL**: lopsided shaper, bias 0.4: every harmonic, 2nd 17, 3rd 16, 4th 25. Listen for: warmer, octave-up colour. Measured: -16.0 LUFS, -10.4 dBTP; loses 11.1 LU.
+* **Diode 808 CL**: Serum's diode at 0.5: 3rd 12, 5th 18, 7th 22. Listen for: buzz above the body. Measured: -16.0 LUFS, -13.8 dBTP; loses 7.1 LU.
+* **Split 808 CL** (tutorials/modern 808s/Split 808.md): a clean sine beside a copy hard-clipped 24 dB, high-passed at 120 Hz, 15 dB under: 3rd 13, 5th 17, 7th 22, the crest a sine's 3.0 dB. Listen for: a clean, round sub with grit on top, against Tube 808's flattened one. Measured: -15.8 LUFS, -6.8 dBTP; loses 7.6 LU.
+* **Split Fold 808 CL**: a sine wavefolder on the grit path: 3rd to 9th all about 41 dB under, the energy higher. Listen for: glassy buzz over the sub. Measured: -15.2 LUFS, -5.2 dBTP; loses 5.6 LU.
+* **Split Wide 808 CL**: the unison effect on the grit only, sides 20 dB under the middle. Listen for: stereo grit, mono sub; whether it is wide enough. Measured: -16.0 LUFS, -7.1 dBTP.
+* **Split Tonal 808 CL**: grit 18 dB louder through a 100 Hz high pass: 3rd 7 dB over the fundamental, 5th 2 over. Listen for: the note read as its twelfth over the sub; spiky, crest 9 dB, so it sits quieter. Measured: -17.4 LUFS, -4.1 dBTP; loses 0.5 LU.
+* **Noise Clipped 808 CL** (tutorials/modern 808s/Noise Clipped 808.md): white noise 20 dB under the sine, both into a hard clipper at 20 dB: the noise is 32 to 44 dB down at the sine's peaks and whole through its zero crossings, in bursts twice a cycle, 22 dB under the note, centroid 11 kHz. Listen for: grit that moves with the note, not hiss on top of it. Measured: -15.8 LUFS, -11.9 dBTP; loses 7.0 LU.
+* **Noise Clipped 808 Soft CL**: soft clipper at 12 dB: noise only 7.5 dB down at the peaks, swelling and dipping; 3rd 23. Listen for: a pulsing hiss over a rounder body. Measured: -15.8 LUFS, -10.5 dBTP; loses 12.8 LU.
+* **Noise Clipped 808 Pink CL**: pink noise 8 dB up, centroid 2.4 kHz. Listen for: darker crackle. Measured: -15.7 LUFS, -11.8 dBTP.
+* **Noise Clipped 808 Rasp CL**: noise 12 dB under the note. Listen for: half tone, half rasp; too much? Measured: -15.6 LUFS, -9.3 dBTP; loses 4.4 LU.
+* **Click 808 CL** (tutorials/modern 808s/Click 808.md): Tube 808 with a click a cycle (a 1024-harmonic cosine table) high-passed at 3 kHz, locked in phase to the sine's zero crossings; rattle macro. Listen for: a gritty, shaky rattle at the note's rate; whether this is what high-passed clicks meant. Measured: -15.6 LUFS, -4.5 dBTP, crest 7.1 dB; loses 8.9 LU.
+* **Click 808 Knock CL**: clicks at 1 kHz, 8 dB lower. Listen for: a duller, woodier rattle. Measured: -15.8 LUFS, -5.6 dBTP; loses 10.7 LU.
+* **Click 808 Double CL**: a click every half cycle. Listen for: the rattle an octave up. Measured: -15.6 LUFS, -5.3 dBTP.
+* **Click 808 Clean CL**: clicks on the pure sine. Listen for: a clean sub with a tick; on a phone the clicks alone carry it. Measured: -16.8 LUFS, -3.7 dBTP; loses 11.4 LU.
+* **Dispersed 808 CL** (tutorials/modern 808s/Dispersed 808.md): Tube 808 through 32 allpass stages at 200 Hz: the body arrives 60 to 80 ms after the top, a zap ahead of the thump; levels unchanged, crest 1.7 to 3.6 dB, peak 7 dB higher; smear macro halves the frequency. Listen for: the zap on each note's front. Measured: -15.8 LUFS, -4.8 dBTP.
+* **Dispersed Zap 808 CL**: 64 stages, the body 140 to 190 ms late. Listen for: an audible downward zap; whether it smears the line too much. Measured: -17.3 LUFS, -4.8 dBTP.
+* **Dispersed Clip 808 CL**: a soft clipper after the disperser: 3rd 13, 5th 23, 7th 34, where without the disperser it would be 11, 17, 22. Listen for: hard but rounder and darker. Measured: -16.5 LUFS, -14.0 dBTP; loses 8.9 LU.
+* **Dispersed Air 808 CL**: 64 stages at 1 kHz: a short metallic chirp in the top. Measured: -15.9 LUFS, -9.1 dBTP.
+
+To be made once the shared calmsynth is rebuilt with the glide's halfway and Always (docs/engine/voices.md, sections 3.3 and 3.4):
+
+* **Sine 808 Always**: glide always on, so a note after a gap slides from the last.
+* **Sine 808 Slow Slide**: a 300 ms glide with a halfway of 0.25, hanging back and rushing into the note, where a bend is heard.
+* **Tube 808 Slow Slide**: the same on Tube 808, where the harmonics make the bend plainer.

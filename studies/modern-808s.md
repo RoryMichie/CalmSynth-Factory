@@ -52,10 +52,10 @@ Fitted K against that formula: c = 0.1, 11.04 against 10.99; 0.25, 5.43 against 
 
 CalmSynth's glide by time (docs/engine/voices.md, section 3.3) is the same law: a straight line in semitones, the same time for every interval. Rendered at 0.25 s from C3 to C4, its progress at each tenth of the glide is within 0.001 of Serum's, halfway at 125.3 ms against Serum's 125.2. Its glide by rate is Serum's Scaled. Its chunking to 32 samples (0.7 ms at 44.1 kHz) is not heard.
 
-What CalmSynth lacks to match every preset:
+CalmSynth's glide also has Serum's curve and Always (docs/engine/voices.md, sections 3.3 and 3.4):
 
-1. **A glide curve.** No preset in the corpus uses one, so the pack does not need it; the law above is ready if it is added (it is the MSEG's curved segment, reference/serum-preset.md, section 2.5).
-2. **Always.** CalmSynth's mono glide glides only from a key still held. Release hold (docs/engine/voices.md, section 6.1) makes a key pressed within the hold legato, which covers notes played close together, but it also holds the last note's release back by as long. 16 of the 42 gliding presets set Always.
+1. **The curve** is the glide's halfway, 0 to 1, how far of the way the pitch has gone halfway through the glide's time, 0.5 straight. It is the same exponential as above: Serum's knob c is a halfway of c^2.5 / (c^2.5 + (1 - c)^2.5), so Serum's 0.25 is 0.06 and 0.4 is 0.27. No preset in the corpus bends its glide, but at slow glides a bend is heard.
+2. **Always** glides a note begun after every key was let go from where the last note's pitch was, after a silence of any length, as Serum's does; the note is still a new note, with its envelopes begun.
 3. **A pitch drop that replays on a slide.** CalmSynth's envelope has "retrigger on glide", so an envelope used as the pitch drop does what Serum's legato-off does. The MSEG has no such switch: an MSEG pitch drop does not replay on a slide. Building the pitch drop from an envelope (section 3.3) covers both behaviours.
 
 ## 3. The pitch drop
@@ -139,7 +139,7 @@ The families are made by measuring each preset's signature (harmonics, width, th
 | Wide (unison or Hyper) | 8 | -26, -13, -32, -20 | 10 dB | 3.6 dB | 12 dB | 7 |
 | Tonal (harmonics over the fundamental) | 8 | +2, -4, -15, -9 | 4 dB | 5.3 dB | 192 dB | 2 |
 
-The kick layer (section 6.6) runs across all of them.
+The kick layer (section 6.6) runs across all of them. Sections 6.7 to 6.9 are three further families of the pack, measured on its own patches rather than on the presets.
 
 ### 6.1. Clean sine with a pitch drop
 
@@ -165,7 +165,19 @@ A rich table, or a shaper driven so far that the second or third harmonic is as 
 
 ### 6.6. The kick layer
 
-24 presets turn on Serum's noise oscillator playing a one-shot kick-attack sample (from Serum's Attacks_Kick and Attacks_Misc folders, or a kick of the designer's own): a click or thump of a few milliseconds at the note's start, over the pitch drop. Macros named transient, snap, or attack usually turn its level. Serum's samples cannot be shipped; CalmSynth makes the same element from a mallet's blow through a band pass, as the 808 Kick tutorial makes its click (tutorials/drum/808 Kick.md, section 3), or a short noise burst under a fast envelope.
+24 presets turn on Serum's noise oscillator playing a one-shot kick-attack sample (from Serum's Attacks_Kick and Attacks_Misc folders, or a kick of the designer's own): a click or thump of a few milliseconds at the note's start, over the pitch drop. Macros named transient, snap, or attack usually turn its level. The pack leaves it out (section 10): the kick belongs to the drum track.
+
+### 6.7. The noise-clipped sine
+
+White noise added to the sine before a clipper, not after it. The clipper hears the sum: at the sine's peaks the sum is past the clipping point and the noise on it is cut away with the peak; through the zero crossings the sum is small and the noise passes. So the noise comes out in bursts twice a cycle, in time with the note, and is heard as grit belonging to it. Measured with the sine driven 20 dB into a hard clipper and the noise 20 dB under it, taking the same patch without noise from the result and folding what is left by the sine's phase: the noise is 32 to 44 dB down at the peaks and whole through the zero crossings, 22 dB under the note in all, its centroid near 11 kHz. A soft clipper gates less (28 to 30 dB at the same drive, 7.5 dB at 12 dB of drive, where the noise only swells and dips); louder noise widens the bursts until they meet. The noise lives above 1 kHz, so a small speaker plays it: the patch loses 7 LU through the 100 Hz high pass. tutorials/modern 808s/Noise Clipped 808.md builds it.
+
+### 6.8. High-passed clicks
+
+A click on every cycle of the note (a table of every harmonic at one level in cosine phase), high-passed at 3 kHz and added after the shaper. Below 1 kHz it changes nothing; above 3 kHz it is a flat comb at the note's harmonics, heard as a rattle at the note's rate, a gritty, shaking edge. Loudness hardly moves (0.2 LU), but the loss through the 100 Hz high pass falls from 11 to 8.9 LU on a tube-shaped note, and from 20.6 to 11.4 on a pure sine: clicks alone carry a sub as far as the tube's harmonics do. The cost is the peak: a click is a spike, the crest rises from 1.7 to 7 dB, and the clicks set the patch's peak. Locked in phase to the sine, each click falls on a zero crossing and never on the sine's peak; a click that drifts to the peak adds 2 dB to it. tutorials/modern 808s/Click 808.md builds it.
+
+### 6.9. Phase dispersion
+
+A chain of allpass stages after the shaper changes no harmonic's level and only when each arrives. 32 stages at 200 Hz delay the body of the note 60 to 80 ms behind its top (each stage delays near its frequency by about 0.64 Q / f and the bass by about 1 / (pi f Q)), so each note's front is its upper harmonics first, a falling zap ahead of the thump; 64 stages make it 140 to 190 ms, an audible zap. On the held note the harmonics no longer line up into the shaper's flattened wave: the crest rises from 1.7 to 3.6 dB and, at the same loudness, the peak 7 dB. Put before a second clipper, dispersion changes what that clipper makes, as it is fed narrower, taller peaks: the 3rd, 5th, and 7th harmonics 13, 23, and 34 dB under the fundamental where without it they are 11, 17, and 22. tutorials/modern 808s/Dispersed 808.md builds it.
 
 ## 7. Mixing: the fundamental, the harmonics, and small speakers
 
@@ -177,7 +189,7 @@ A rich table, or a shaper driven so far that the second or third harmonic is as 
 
 ## 8. What CalmSynth has, and lacks
 
-Every element is in CalmSynth; the gaps are in the voice's glide modes.
+Every element is in CalmSynth, the glide's curve and Always among them.
 
 | Element | Serum | CalmSynth (docs/modules) |
 |---|---|---|
@@ -186,8 +198,8 @@ Every element is in CalmSynth; the gaps are in the voice's glide modes.
 | Pitch drop | Env 2 or an LFO in envelope mode onto coarse pitch | envelope, exponential decay, into the oscillator's pitch adding semitones (modulators/envelope.md) |
 | Glide, straight, by time or rate | portamento, Scaled | mono glide by time or by rate, the same law to 0.1 ms (docs/engine/voices.md, section 3.3) |
 | Legato or retriggered slide | Legato switch | envelope "retrigger on glide" |
-| Glide between notes that do not overlap | Always | partly, by release hold (section 2.3) |
-| Glide curve | Curve knob | not made; unused in the corpus |
+| Glide between notes that do not overlap | Always | glide always (docs/engine/voices.md, section 3.4) |
+| Glide curve | Curve knob | the glide's halfway (docs/engine/voices.md, section 3.3); unused in the corpus |
 | Pitch drop replaying on a slide, from an LFO shape | retriggered LFO, legato off | not on the MSEG; use an envelope |
 | Saturation | Tube, SoftClip, Diode, HardClip, Asym and the rest | distortion, with Serum's shapes by name (distortion/distortion.md) |
 | Clean sub past the effects | sub Direct Out | a second oscillator into the voice sum, or the band splitter with the shaper on the upper band (filters/splitter.md) |
@@ -203,10 +215,14 @@ As a check of the whole chain, `calmsynth import` of all 88 files rendered again
 
 31 of the 86 carry an A 432 Hz tuning file, every note 31.8 cents flat (the import reads it as a pitch offset of -0.3177 semitones): 10 of the 12 loose root files, every preset in bangin 808, 7 of the 10 in boomin 808, and 4 from two other folders, the products of one or two vendors. The rest are at A 440. The pack is at A 440; this finding leans partly on the root files.
 
-## 10. Open
+## 10. The pack's rules
 
-* Where players put the 808's fundamental: the presets assume 30 to 60 Hz, but whether the pack's patches should sound at the key played or an octave under it is the player's choice to make.
-* Whether a retriggered slide or a legato slide is the default, and whether the pack wants Always (section 2.3).
-* Whether the kick layer belongs in the 808 patches or is left to the drum track.
+* **Legato is the default.** A key pressed while another is held glides to it and restarts nothing: no envelope, no pitch drop. Plain legato is by far the commonest way 808 lines are played, and a slide is an ornament of the line, not a new note. A pitch drop that replays on slides is a variant, Sine 808 Retrigger.
+* **Straight glides, 80 ms.** Every gliding preset measured glides in a straight line in semitones, for a median of 81 ms. A bent glide or Always is a variant, made where it is heard.
+* **No kick layer.** The kick belongs to the drum track: a kick inside the 808 fights the one the producer chose, and cannot be moved, tuned, or left out apart from the bass.
+* **The key played is the key heard.** No patch sounds an octave under its key, so a line written in the piano roll sounds where it is written; the 808's range is then the keys C1 to C3 or so, fundamentals of 33 to 130 Hz.
+* **A 440.** The presets tuned to A 432 are a vendor's choice; the pack plays in tune with everything else.
+
+## 11. Open
+
 * Serum's legato-off slide was measured restarting envelopes and a retriggered LFO; whether it restarts an LFO not set to retrigger is not measured.
-* The curve of Serum's portamento is measured; CalmSynth has no glide curve. Unused in the corpus, it is not needed for the pack.
