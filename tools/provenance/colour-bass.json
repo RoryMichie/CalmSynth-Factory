@@ -1,6 +1,5 @@
 {
   "6210de0f75e9c344": "formula: table harmonics \"2 / (pi * h) * (1 + 4 * exp(0 - ((log2(h) - (1 + 5 * z)) / 0.35) ^ 2))\" --phase 0 --frames 1-64, then table normalize; the climbing peak (tutorials/bass/Climbing Peak Saw.md section 1; also the sidechain's table in tutorials/bass/Spectral Morph Bass.md section 3)",
-  "d11de5d178470ce1": "render: table resample WT1, five passes each followed by table flatten WT1, of the tutorial's own working patch (a square by formula in 10 unison copies with a 2-bar synced falling ramp on the frame), then the fundamental removed, each frame normalized, frames 100 to 150 kept (tutorials/bass/Hypergrowl.md sections 1 to 4)",
   "15ba3f306cf1e14a": "formula: table harmonics \"2 / (pi * h)\" --phase 0, a saw of one frame (tutorials/bass/Reese Bass.md, Spectral Morph Bass.md, Vocoder Chord Growl.md)",
   "648f9855a7342494": "formula: table harmonics \"if(h % 2 == 1, 4 / (pi * h), 0)\" --phase 0, a square of one frame (tutorials/bass/Spectral Morph Bass.md 7.3, Vocoder Chord Growl.md 7.2)",
   "b47cd950b06d2e5f": "render: table resample \"free WT1\" --seconds 1 of patches/bass/Acid Bass CL.calmsynth (C4, velocity 0.8), frames 65 to 256 and 1 removed, sorted by brightness; saved as wavetables/Acid Squelch CL.wav (tutorials/bass/Squelch Growl.md sections 1 and 2)",
