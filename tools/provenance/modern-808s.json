@@ -1,4 +1,3 @@
 {
-  "3cb696f51236a7b0": "formula: table harmonics clicks \"if(h % 2 == 0, 1, 0)\" --phase \"0.25\", normalized, a click every half cycle, in tutorials/modern 808s/Click 808.md",
   "4a37a5df5aecce0e": "formula: table harmonics clicks \"1\" --phase \"0.25\", normalized, a click a cycle, in tutorials/modern 808s/Click 808.md"
 }

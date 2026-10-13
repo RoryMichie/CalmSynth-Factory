@@ -218,12 +218,12 @@
       "voicing": "follow",
       "settings": {
         "oversampling": "4 times",
-        "shape": "tube"
+        "shape": "hard"
       },
       "rests": {
         "amount": 0.8999999761581421,
         "bias": 0.20000000298023224,
-        "drive": 0.0,
+        "drive": 20.0,
         "mix": 1.0
       }
     },
@@ -234,7 +234,7 @@
       "settings": {},
       "rests": {
         "amplitude": 1.0,
-        "dB": -10.5
+        "dB": -14.0
       }
     },
     {
@@ -269,7 +269,7 @@
         "lowest": 0.0
       },
       "rests": {
-        "maximum": -4.0,
+        "maximum": -1.0,
         "minimum": 0.0
       }
     },
@@ -278,11 +278,11 @@
       "name": "disperser1",
       "voicing": "follow",
       "settings": {
-        "stages": 32
+        "stages": 16
       },
       "rests": {
-        "Q": 1.0,
-        "frequency": 200.0,
+        "Q": 2.0,
+        "frequency": 1500.0,
         "mix": 1.0
       }
     },
@@ -305,8 +305,8 @@
         "lowest": 0.0
       },
       "rests": {
-        "maximum": 0.5,
-        "minimum": 1.0
+        "maximum": 4.0,
+        "minimum": 0.0
       }
     }
   ],
@@ -534,10 +534,10 @@
       ],
       "to": [
         "disperser1",
-        "frequency"
+        "Q"
       ],
       "delayed": false,
-      "combines": "multiplies"
+      "combines": "adds"
     }
   ],
   "tables": [

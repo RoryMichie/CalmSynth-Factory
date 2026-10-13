@@ -1,85 +1,87 @@
 # Click 808
 
-Saturation carries an 808 to a small speaker by adding harmonics to the note's body. A train of clicks does it another way: a click on every cycle of the note, high-passed so that only its top is left, is a burst of energy at 3 kHz and up repeating at the note's own frequency. The ear hears its repetition rate as a pitch, the note's, and its edges as a gritty, shaky rattle, like a speaker cone slapping at its limit. This tutorial adds clicks to Tube 808 and measures what they add.
+A train of clicks beside a clean sine, slower than the note: a click on every second cycle, at F1 about 22 a second. High-passed, the clicks add nothing to the bass; they add a regular tick in the upper range, and that tick repeats at half the note's rate. The sine stays as it was, a pure sub, but the whole sound now repeats only every two cycles, and the ear takes that slower repetition as the note's: it feels an octave lower and heavier than it is. This tutorial adds the clicks to Sine 808 and measures why a rate tied to the note reads better than a rate of its own.
 
-## 1. A click on every cycle
+## 1. A click every second cycle
 
-A second wavetable oscillator beside the sine, named clicks, plays a table of a single click: every one of its 1024 harmonics at the same amplitude and all in cosine phase (a quarter cycle), which add up to one sharp spike a cycle and nothing between, then brought to a peak of 1. It follows the key as the sine does, and the pitch envelope drops it with the sine by a modulation of its own, which the drop depth macro deepens as it deepens the sine's. The two then stay locked in phase: both start each note at the start of their cycle, so each click falls where the sine crosses zero, and the click's spike never lands on the sine's peak. Were the two drops different, the click would drift to wherever the difference left it, and at the sine's peak it adds 2 dB to the patch's peak.
+A second wavetable oscillator beside the sine, named clicks, plays a table of a single click: all 1024 harmonics at one level and in cosine phase (a quarter cycle), which add up to one sharp spike a cycle and nothing between, brought to a peak of 1. Its pitch rests 12 semitones down, so it runs at half the note's frequency, one click for every two cycles of the sine. The pitch envelope drops it with the sine by a modulation of its own, which the drop depth macro deepens with the sine's, so the two keep their ratio of exactly a half through the drop.
 
-The clicks do not go through the voice sum, where the tube shaper would round them off; their connection there is taken away. They go through a high pass at 3 kHz, then a gain, into the output after the shaper. The amplitude envelope multiplies that gain, so the clicks start and stop with the note.
+Both oscillators start each note at the start of their cycle, and as their ratio never changes, every click falls on the same point of the sine: where the sine crosses zero, the start of its cycle, never on its peak.
+
+The clicks go through a gain and a high pass at 3 kHz into the voice sum, so the amplitude envelope starts and stops them with the note.
 
 ```calmsynth
-load "patches/modern 808s/Tube 808 CL.calmsynth"
+load "patches/modern 808s/Sine 808 CL.calmsynth"
 insert wavetable beside WT1
 rename WT2 clicks
-disconnect 18
 table harmonics clicks "1" --phase "0.25"
 table normalize clicks
 table rename clicks click
+insert "high pass" between 12
+insert gain between 13
+rename filter1 "click filter"
+set "click filter" cutoff 3000
+rename gain1 "click level"
+set "click level" dB 8
+set clicks pitch -12
 modulate "pitch env" level clicks pitch 0 24 --name "click drop"
 modulate "drop depth" value "click drop" maximum 0 12
-insert "high pass" free
-rename "free filter1" "click filter"
-set "click filter" cutoff 3000
-insert gain free
-rename "free gain1" "click level"
-set "click level" dB 12
-connect clicks audio "click filter" audio
-connect "click filter" audio "click level" audio
-connect "click level" audio output audio
-modulate "amp env" level "click level" amplitude 0 1
 ```
 
-## 2. What the clicks add
+## 2. What the clicks do
 
-On a held F1 the clicks change nothing below 1 kHz: the harmonics the tube made are where they were, the 3rd 16 dB under the fundamental and the 5th 25. Above 3 kHz they add a flat comb of harmonics, every multiple of 43.65 Hz at the same level. The loudness hardly moves, 0.2 LU, but through the 100 Hz high pass the patch now loses 8.9 LU where Tube 808 lost 11: the clicks carry it as well as the harmonics do.
+Below 1 kHz nothing changes: the held note is the pure sine, every harmonic more than 100 dB under its fundamental, and the loudness moves by 0.1 LU. Above 3 kHz the clicks are a flat comb of every multiple of 21.8 Hz.
 
-The cost is the peak. A click is a spike, so the crest factor rises from 1.7 dB to 7.1, and the peak is now the clicks', not the sine's: -4.5 dBTP at 12 dB of clicks, and -1.4 at 15, over the library's limit, which is why they stop at 12.
+The repetition is the point. Measured by the autocorrelation of a held F1: the whole sound repeats every 22.9 ms, the sine's cycle, as the sine is almost all of it. Through a 100 Hz high pass, which leaves what a small speaker plays, it repeats every 45.8 ms, two cycles, with a correlation of 0.80: a pulse at 21.8 Hz, an octave below the note and below the range where the ear hears a pitch, so it is felt as a slow, heavy throb under the tone. Through the same high pass the patch loses 14.1 LU, where Sine 808 loses 20.6.
 
-## 3. The rattle macro
+The rate follows the key: 16.3 Hz at C1, 32.7 Hz at C2, so across an 808's usual keys it stays in the 15 to 30 Hz band where a pulse is felt rather than heard as a note.
 
-The grit macro of Tube 808 becomes rattle. It still drives the tube 12 dB harder, and now also raises the clicks 6 dB, and takes 6 dB in all off the output, which carries both: the clicks' peak stays where it was while the body under them falls, so the balance tips toward the clicks and the body grows rougher.
+A rate of its own does less. The same clicks at a fixed 20 Hz land on a different point of the sine every time, as 20 Hz and the note share no ratio: through the high pass the sound repeats only loosely, the strongest repetition at 100 ms with a correlation of 0.35, a wobble rather than a pulse. And whenever a click lands on the sine's peak the two add, so the patch peaks 8 dB higher for the same clicks, and they must be 8 to 10 dB quieter to stay under the library's limit. Click 808 Free (section 4.2) is that version.
+
+## 3. The tick macro
+
+A fourth macro, tick, raises the clicks by 2 dB, which brings their peak to -3.8 dBTP, against the library's limit of -3. The peak is the clicks' own: the crest is 8.5 dB against a sine's 3.
 
 ```calmsynth
-modulate grit value "click level" dB 0 6
-modulate grit value output dB 0 -2
-rename grit rattle
+insert macro free
+rename "free macro1" tick
+setting tick macro 4
+modulate tick value "click level" dB 0 2
 save "patches/modern 808s/Click 808 CL.calmsynth"
 ```
 
 ## 4. The family
 
-### 4.1. Click 808 Knock
+### 4.1. Click 808 Third
 
-The click filter at 1 kHz and the clicks 8 dB quieter: each click keeps more of its body, so it is a knock rather than a tick, a duller, woodier rattle that sits nearer the harmonics. Lower clicks are wider and less sharp, so the crest stays at the tube's 1.7 dB; through the 100 Hz high pass it loses 10.7 LU.
+A click every third cycle, 14.5 Hz at F1: the pulse is slower and more of a stutter, and the sound repeats every 68.7 ms through the high pass, correlation 0.76. The clicks are farther apart for the same level, so it loses a little more, 14.5 LU.
+
+```calmsynth
+load "patches/modern 808s/Click 808 CL.calmsynth"
+set clicks pitch -19.02
+save "patches/modern 808s/Click 808 Third CL.calmsynth"
+```
+
+### 4.2. Click 808 Free
+
+The clicks at a fixed 20 Hz whatever the key, with no drop: the same pulse on every note, but wandering against the sine, a loose shake rather than a throb. To keep the peak, and the tick macro's top, under the library's limit, the clicks are 10 dB quieter: through the high pass it repeats most strongly at 100 ms with a correlation of only 0.25, and loses 19.2 LU.
+
+```calmsynth
+load "patches/modern 808s/Click 808 CL.calmsynth"
+remove "click drop"
+setting clicks "key tracking" 0
+set clicks frequency 20
+set "click level" dB -2
+save "patches/modern 808s/Click 808 Free CL.calmsynth"
+```
+
+### 4.3. Click 808 Knock
+
+The click filter at 1 kHz and the clicks 2 dB down: each click keeps more of its body, a knock rather than a tick. The pulse is the same, correlation 0.76 through the high pass, and it loses 15.2 LU.
 
 ```calmsynth
 load "patches/modern 808s/Click 808 CL.calmsynth"
 set "click filter" cutoff 1000
-set "click level" dB 4
+set "click level" dB 6
 save "patches/modern 808s/Click 808 Knock CL.calmsynth"
-```
-
-### 4.2. Click 808 Double
-
-A table with the even harmonics only is a click every half cycle: the rattle is at twice the note's rate, an octave up, and as the clicks are half as far apart each is a little less sharp, the crest 5.1 dB. At the start of a deep drop the clicks come eight times as fast and more of them pass the high pass, so they sit 3 dB lower.
-
-```calmsynth
-load "patches/modern 808s/Click 808 CL.calmsynth"
-table harmonics clicks "if(h % 2 == 0, 1, 0)" --phase "0.25"
-table normalize clicks
-set "click level" dB 9
-save "patches/modern 808s/Click 808 Double CL.calmsynth"
-```
-
-### 4.3. Click 808 Clean
-
-The tube shaper's mix to 0, so the body is the pure sine again and the clicks are its only upper part, 10 dB quieter than in Click 808 as the output comes up. On a full-range system it is a clean sub with a tick on it; through the 100 Hz high pass it loses 11.4 LU, where the bare sine loses 20.5: the clicks alone carry the note as far as the tube's harmonics did, with nothing at all between 100 Hz and 3 kHz.
-
-```calmsynth
-load "patches/modern 808s/Click 808 CL.calmsynth"
-set saturation mix 0
-set output dB -1
-set "click level" dB 2
-save "patches/modern 808s/Click 808 Clean CL.calmsynth"
 ```

@@ -236,67 +236,6 @@
       }
     },
     {
-      "kind": "distortion",
-      "name": "saturation",
-      "voicing": "follow",
-      "settings": {
-        "oversampling": "4 times",
-        "shape": "tube"
-      },
-      "rests": {
-        "amount": 0.8999999761581421,
-        "bias": 0.20000000298023224,
-        "drive": 0.0,
-        "mix": 1.0
-      }
-    },
-    {
-      "kind": "gain",
-      "name": "output",
-      "voicing": "follow",
-      "settings": {},
-      "rests": {
-        "amplitude": 1.0,
-        "dB": -10.5
-      }
-    },
-    {
-      "kind": "macro",
-      "name": "rattle",
-      "voicing": "global",
-      "settings": {
-        "macro": 4,
-        "range": "0 to 1"
-      },
-      "rests": {}
-    },
-    {
-      "kind": "modulation",
-      "name": "mod5",
-      "voicing": "follow",
-      "settings": {
-        "highest": 1.0,
-        "lowest": 0.0
-      },
-      "rests": {
-        "maximum": 12.0,
-        "minimum": 0.0
-      }
-    },
-    {
-      "kind": "modulation",
-      "name": "grit trim",
-      "voicing": "follow",
-      "settings": {
-        "highest": 1.0,
-        "lowest": 0.0
-      },
-      "rests": {
-        "maximum": -4.0,
-        "minimum": 0.0
-      }
-    },
-    {
       "kind": "wavetable oscillator",
       "name": "clicks",
       "voicing": "per_voice",
@@ -332,7 +271,7 @@
         "frame spread": 0.0,
         "frequency": 440.0,
         "phase": 0.0,
-        "pitch": 0.0,
+        "pitch": -12.0,
         "remap point 1 halfway": 0.5,
         "remap point 1 length": 1.0,
         "remap point 1 start": 0.0,
@@ -347,32 +286,6 @@
         "warp": 0.0,
         "warp phase": 0.0,
         "warp spread": 0.0
-      }
-    },
-    {
-      "kind": "modulation",
-      "name": "click drop",
-      "voicing": "follow",
-      "settings": {
-        "highest": 1.0,
-        "lowest": 0.0
-      },
-      "rests": {
-        "maximum": 24.0,
-        "minimum": 0.0
-      }
-    },
-    {
-      "kind": "modulation",
-      "name": "mod6",
-      "voicing": "follow",
-      "settings": {
-        "highest": 1.0,
-        "lowest": 0.0
-      },
-      "rests": {
-        "maximum": 12.0,
-        "minimum": 0.0
       }
     },
     {
@@ -395,45 +308,55 @@
       "settings": {},
       "rests": {
         "amplitude": 1.0,
-        "dB": 4.0
+        "dB": 6.0
       }
     },
     {
       "kind": "modulation",
-      "name": "mod7",
+      "name": "click drop",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
         "lowest": 0.0
       },
       "rests": {
-        "maximum": 1.0,
+        "maximum": 24.0,
         "minimum": 0.0
       }
     },
     {
       "kind": "modulation",
-      "name": "mod8",
+      "name": "mod5",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
         "lowest": 0.0
       },
       "rests": {
-        "maximum": 6.0,
+        "maximum": 12.0,
         "minimum": 0.0
       }
     },
     {
+      "kind": "macro",
+      "name": "tick",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
       "kind": "modulation",
-      "name": "mod9",
+      "name": "mod6",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
         "lowest": 0.0
       },
       "rests": {
-        "maximum": -2.0,
+        "maximum": 2.0,
         "minimum": 0.0
       }
     }
@@ -446,6 +369,18 @@
       ],
       "to": [
         "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
         "audio"
       ],
       "delayed": false,
@@ -573,11 +508,23 @@
     },
     {
       "from": [
+        "click filter",
+        "audio"
+      ],
+      "to": [
         "voice sum",
         "audio"
       ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clicks",
+        "audio"
+      ],
       "to": [
-        "saturation",
+        "click level",
         "audio"
       ],
       "delayed": false,
@@ -585,72 +532,12 @@
     },
     {
       "from": [
-        "saturation",
+        "click level",
         "audio"
       ],
       "to": [
-        "output",
+        "click filter",
         "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "output",
-        "audio"
-      ],
-      "to": [
-        "master",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rattle",
-        "value"
-      ],
-      "to": [
-        "mod5",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "mod5",
-        "modulation"
-      ],
-      "to": [
-        "saturation",
-        "drive"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rattle",
-        "value"
-      ],
-      "to": [
-        "grit trim",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "grit trim",
-        "modulation"
-      ],
-      "to": [
-        "output",
-        "dB"
       ],
       "delayed": false,
       "combines": "adds"
@@ -685,7 +572,7 @@
         "value"
       ],
       "to": [
-        "mod6",
+        "mod5",
         "signal"
       ],
       "delayed": false,
@@ -693,7 +580,7 @@
     },
     {
       "from": [
-        "mod6",
+        "mod5",
         "modulation"
       ],
       "to": [
@@ -705,71 +592,11 @@
     },
     {
       "from": [
-        "clicks",
-        "audio"
-      ],
-      "to": [
-        "click filter",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "click filter",
-        "audio"
-      ],
-      "to": [
-        "click level",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "click level",
-        "audio"
-      ],
-      "to": [
-        "output",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "amp env",
-        "level"
-      ],
-      "to": [
-        "mod7",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "mod7",
-        "modulation"
-      ],
-      "to": [
-        "click level",
-        "amplitude"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
-    },
-    {
-      "from": [
-        "rattle",
+        "tick",
         "value"
       ],
       "to": [
-        "mod8",
+        "mod6",
         "signal"
       ],
       "delayed": false,
@@ -777,35 +604,11 @@
     },
     {
       "from": [
-        "mod8",
+        "mod6",
         "modulation"
       ],
       "to": [
         "click level",
-        "dB"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "rattle",
-        "value"
-      ],
-      "to": [
-        "mod9",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "mod9",
-        "modulation"
-      ],
-      "to": [
-        "output",
         "dB"
       ],
       "delayed": false,

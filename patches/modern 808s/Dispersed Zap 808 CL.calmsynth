@@ -213,6 +213,29 @@
       }
     },
     {
+      "kind": "macro",
+      "name": "release",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.6000000238418579,
+        "minimum": 0.0
+      }
+    },
+    {
       "kind": "distortion",
       "name": "saturation",
       "voicing": "follow",
@@ -284,29 +307,6 @@
         "Q": 1.0,
         "frequency": 200.0,
         "mix": 1.0
-      }
-    },
-    {
-      "kind": "macro",
-      "name": "smear",
-      "voicing": "global",
-      "settings": {
-        "macro": 3,
-        "range": "0 to 1"
-      },
-      "rests": {}
-    },
-    {
-      "kind": "modulation",
-      "name": "mod4",
-      "voicing": "follow",
-      "settings": {
-        "highest": 1.0,
-        "lowest": 0.0
-      },
-      "rests": {
-        "maximum": 0.5,
-        "minimum": 1.0
       }
     }
   ],
@@ -421,6 +421,30 @@
     },
     {
       "from": [
+        "release",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "amp env",
+        "release"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
         "voice sum",
         "audio"
       ],
@@ -514,30 +538,6 @@
       ],
       "delayed": false,
       "combines": "adds"
-    },
-    {
-      "from": [
-        "smear",
-        "value"
-      ],
-      "to": [
-        "mod4",
-        "signal"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "mod4",
-        "modulation"
-      ],
-      "to": [
-        "disperser1",
-        "frequency"
-      ],
-      "delayed": false,
-      "combines": "multiplies"
     }
   ],
   "tables": [
