@@ -1,0 +1,4 @@
+{
+  "120dc5ebd74f8f26": "formula: the MS-20 flow's modulation generator, table wave by formula over 33 frames in flows/ms20.py (a triangle rising over the share z of its cycle, and a pulse high for 0.02 + 0.96 z of it)",
+  "1f46fd393798c07e": "formula: the MS-20 flow's modulation generator, table wave by formula over 33 frames in flows/ms20.py (a triangle rising over the share z of its cycle, and a pulse high for 0.02 + 0.96 z of it)"
+}

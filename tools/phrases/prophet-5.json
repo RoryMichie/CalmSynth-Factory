@@ -1,0 +1,5 @@
+{
+  "patches/flows/prophet-5/Poly Brass CL.calmsynth": "C4+E4+G4:1 A3+C4+E4:1 F3+A3+C4:1 G3+B3+D4:1",
+  "patches/flows/prophet-5/Sync Sweep Lead CL.calmsynth": "C4:0.5 D4:0.5 D#4:0.5 G4:0.5 D#4:0.5 D4:0.5 C4:1",
+  "patches/flows/prophet-5/Poly-Mod Clang Bell CL.calmsynth": "C4+E4+G4:1 A3+C4+E4:1 F3+A3+C4:1 G3+B3+D4:1"
+}
