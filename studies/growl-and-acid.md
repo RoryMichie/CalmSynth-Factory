@@ -170,7 +170,7 @@ What separates them:
 
 * **Neighbouring harmonics move together** in the presets' tables (0.63 to 0.81) and alone in a unison's (0.09 with fresh random phases). A unison sums copies whose phases at harmonic h are h times their starting phases, which from one harmonic to the next are unrelated; a chorus sums copies of the sound delayed by milliseconds, a comb whose notches are spaced in hertz, at F0 several harmonics apart (a delay of 5 ms puts them 9 harmonics apart, of 20 ms 2.3), so a notch sliding as the delays swing takes several neighbouring harmonics down together. That is the broad, liquid movement; independent flicker is heard as a steady buzz.
 * **The low harmonics stay still** in the presets' tables (0.4 to 0.9 dB of wobble at harmonics 2 and 3) and wobble 6 to 13 dB in a unison's, where a few copies' sum at a low harmonic depends on where their phases happened to start. A chorus's delay changes move a low harmonic's phase very little.
-* **The wobble's speed** is set by the chorus's rate: at the 0.044 Hz that A keeps on its switched-off Hyper the level and phase steps were half A's; at 0.09 Hz they match. Whether CalmSynth's unison effect runs at half Serum's rate for the same knob, or the rate was changed after the table was made, is not known.
+* **The wobble's speed** is set by the chorus's rate: at the 0.044 Hz that A keeps on its switched-off Hyper the level and phase steps were half A's; at 0.09 Hz they match. CalmSynth's unison effect runs at Serum's Hyper rate for the same knob, within 0.1 percent (CalmSynth's reference/serum-hyper.md, section 2), so A's table was made at another rate than the one A keeps, or not by Hyper alone.
 
 The presets keep the evidence: A, C, and D have Hyper at seven copies with its detune and rate set (A 19.7 ms, C 20.4, D 12.4 ms) and its wet at 0 or switched off; G keeps it at 33.8 ms with retrigger; F keeps a detune of 21.4 ms with its copies at 0. A chorus used to make the table and turned off to play it leaves exactly this. A and D also play their tables on a single oscillator copy, consistent with no unison in the resample.
 
@@ -587,8 +587,7 @@ The three defaults of section 6, item 9, are now Serum's: fresh random phases ea
 ## 9. Questions for Rory
 
 1. Listen to scratchpad\growl\listen2: 01 (preset A's table swept through in 4 seconds), 02 (the old unison-made table), and 03 (the chorus-made table after passes 1 to 4). Does pass 4 have 01's watery churn? If not, which is nearer: pass 3 or pass 4?
-2. The chorus runs at 0.09 Hz, twice what A keeps on its switched-off Hyper. Whether CalmSynth's unison effect runs at half Serum's rate for the same knob can be measured through serum-host; worth doing before the next import-fidelity pass?
-3. 07 to 10 are the pack's patches on its phrase at 140 BPM; 11 is Resampled Growl held at C2 beside Serum's A (06). The patch is not a copy of A: it leaves out A's echo and flanger (in the Echo variation), its bent saw, and its glide, and adds a ceiling. Is the stroke right, and does anything A has want to come back?
+2. 07 to 10 are the pack's patches on its phrase at 140 BPM; 11 is Resampled Growl held at C2 beside Serum's A (06). The patch is not a copy of A: it leaves out A's echo and flanger (in the Echo variation), its bent saw, and its glide, and adds a ceiling. Is the stroke right, and does anything A has want to come back?
 
 ## 10. Open
 
