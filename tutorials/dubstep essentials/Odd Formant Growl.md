@@ -10,14 +10,13 @@ The layer's saw is replaced by 32 frames written from one formula of the harmoni
 
 * `if(h % 2 == 1, 1, 0) / h` is a square: odd harmonics only, each at one over its number.
 * `exp(-((log2(h) - c) ^ 2) / 0.18)` is a bump on the harmonics, centred c octaves above the fundamental, about two thirds of an octave wide where it is half its height: a formant.
-* The first formant's centre runs from 2 octaves (the 4th harmonic) at z of 0 to 5.5 octaves (the 45th) at z of 1, raised 8 times (18 dB, the presets' median); a second, half its height, runs from 3.3 to 6.3 octaves. The square multiplied by 1 plus both is the frame.
+* The first formant's centre runs from 3 octaves above the fundamental (the 8th harmonic) at z of 0 to 7 octaves (the 128th) at z of 1, raised 16 times (24 dB, past the hardest quarter of the presets' tables, whose formants stand a median 18 dB and a quarter of them 25 dB or more above the slope); a second, half its height, runs from 4.3 to 7.8 octaves. Four octaves of travel is the presets' tables' upper quartile. The square multiplied by 1 plus both is the frame.
 
-At the layer's pitch, F2 for an F1 note, the first formant goes from 350 Hz to 3.9 kHz and the second from 860 Hz to 6.9 kHz.
+At the layer's pitch, the note itself, F1 for an F1 note, the first formant goes from 350 Hz to 5.6 kHz and the second from 860 Hz to 9.7 kHz.
 
 ```calmsynth
 load "patches/dubstep essentials/Gated Sub Bass CL.calmsynth"
-bypass tone
-table harmonics layer "if(h % 2 == 1, 1, 0) / h * (1 + 8 * exp(-((log2(h) - (2 + 3.5 * z)) ^ 2) / 0.18) + 4 * exp(-((log2(h) - (3.3 + 3 * z)) ^ 2) / 0.18))" --frames 1-32
+table harmonics layer "if(h % 2 == 1, 1, 0) / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))" --frames 1-32
 table rename layer "odd formants"
 table normalize layer --each
 setting layer interpolation "audio-rate crossfade"
@@ -27,7 +26,7 @@ setting layer interpolation "audio-rate crossfade"
 
 ## 2. The clock as a ramp
 
-The clock is redrawn as a rising ramp: from nothing to full in 480 ms, then back to nothing in 20 ms. The opening shuts the note only for the first 48 ms of each stroke, where the ramp is under a tenth, so each stroke is a separate hit; and the ramp drives the table's frame from the first to the last. So every stroke is a vowel opening from a closed "oo" to a bright "ah", as the presets' frame sweeps do.
+The clock is redrawn as a rising ramp: from nothing to full in 480 ms, then back to nothing in 20 ms. The opening shuts the note only for the first 48 ms of each stroke, where the ramp is under a tenth, so each stroke is a separate hit; and the ramp drives the table's frame from the first to the last. So every stroke is a vowel opening from a closed "oo" to a bright "ah", as the presets' frame sweeps do; the same ramp raises the layer's level and opens the skeleton's low pass from 200 Hz to 6.4 kHz, so the vowel, the filter, and the level all open together.
 
 ```calmsynth
 setting clock points 2
@@ -36,11 +35,11 @@ set clock "point 1 length" 0.48
 set clock "point 2 start" 1
 set clock "point 2 length" 0.02
 modulate clock audio layer frame 0 1
-set output dB -3.1
+set output dB -6.7
 save "patches/dubstep essentials/Odd Formant Growl CL.calmsynth"
 ```
 
-`movement --notes F1:4` reads the centroid moving 1.1 octaves at 2 Hz, from 360 to 800 Hz, the level only 5 dB. With the shaper and the compressor passed by it moves 2.1 octaves: the compressor levels the formant's height by half, as it does in the presets, whose frame-sweep family's centroid moves 1.1 to 1.4 octaves.
+Measured on a held F1, the centroid travels 2.1 octaves a stroke (1.5 before the formants were raised to 24 dB and their travel to four octaves, and the low pass and level made to open with the ramp), and the layer has 351 partials within 40 dB of its loudest at the stroke's top, past the presets' median of 306. The compressor levels the formant's height, as it does in the presets: measured against the partials around it, the formant stands 15 dB proud at the stroke's top, the presets' median.
 
 ## 3. The family
 
@@ -50,10 +49,10 @@ The same formants on every harmonic, as a saw has them: the other kind of table,
 
 ```calmsynth
 load "patches/dubstep essentials/Odd Formant Growl CL.calmsynth"
-table harmonics layer "1 / h * (1 + 8 * exp(-((log2(h) - (2 + 3.5 * z)) ^ 2) / 0.18) + 4 * exp(-((log2(h) - (3.3 + 3 * z)) ^ 2) / 0.18))" --frames 1-32
+table harmonics layer "1 / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))" --frames 1-32
 table rename layer "full formants"
 table normalize layer --each
-set output dB -2.2
+set output dB -5.1
 save "patches/dubstep essentials/Full Formant Growl CL.calmsynth"
 ```
 
@@ -69,18 +68,4 @@ set clock "point 2 length" 0.23
 set clock "point 3 start" 0.05
 set clock "point 3 length" 0.02
 save "patches/dubstep essentials/Odd Formant Growl Yoy CL.calmsynth"
-```
-
-### 3.3. Odd Formant Growl Phased
-
-A static phaser, eight stages at 490 Hz, after the table, as one of the presets in this family has its filter: notches at fixed places that the moving formants pass through, so the vowel flickers as it opens.
-
-```calmsynth
-load "patches/dubstep essentials/Odd Formant Growl CL.calmsynth"
-insert "static phaser" before "low cut" audio --name phase
-setting phase "key tracking" off
-setting phase stages 8
-set phase frequency 490
-set phase mix 0.5
-save "patches/dubstep essentials/Odd Formant Growl Phased CL.calmsynth"
 ```

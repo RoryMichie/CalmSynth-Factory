@@ -15,7 +15,7 @@ The seven Hypergrowl presets and BS Expressive Acid are studied in detail in stu
 * **Every preset is compressed in three bands.** 94 percent have Serum's compressor on, 82 percent of all presets in its multiband mode, left at its default thresholds and times with the output gain turned up a median 7.5 dB. Measured with and without, it raises the top three octaves by a median 8 to 9 dB, the band from 80 to 160 Hz by 5 dB, and moves the spectral centroid up by a factor of 1.6 (section 7.3).
 * **The distortion before it is a peak flattener.** 75 percent have the distortion on, Tube in 55 percent of those, always before the compressor (93 percent). Measured on its own, before the compressor, it lowers the crest factor by a median 1.1 dB and leaves the spectral centroid where it was; at the drives of the hard presets, 0.7 and over, it adds a median 9 harmonics within 40 dB of the loudest, a quarter of them 23 or more, which the compressor then lifts (section 7.4).
 * **Families, by what makes the movement.** Taking each preset's modulations out one kind at a time, the part that makes most of the movement in the mids is: shared among several parts in 24 percent; a high pass (most often Serum's high pass into a peak) in 12 percent; a wavetable frame sweep in 10 percent; a low pass wobble in 8 percent; the sub and mid layers' levels trading in 7 percent; a notch sweep in 7 percent; a band pass, phaser or comb in 6 percent; EQ bells sweeping in 5 percent; FM index in 3 percent; little or none of it modulated in 13 percent (section 5).
-* **A semitone from FM sidebands.** Phase modulation with the modulator three octaves above the carrier puts pairs of partials either side of the carrier's 8th, 16th, and 24th harmonics and nothing on them; at an index near 3.8 radians the pair around the 16th, a semitone either side of the note's fourth octave, is as loud as the fundamental (section 5.9).
+* **A tone at a fixed frequency.** The tone near F#5 in one FM growl stays between 720 and 870 Hz at five keys from F1 to F3: it is a high pass at Q 3.5 whose cutoff the LFO raises to about 770 Hz, standing up whatever partial of a dense FM spectrum lies there, not a harmonic of the note (section 5.9).
 * **CalmSynth has the parts.** The 35 exemplar presets imported into CalmSynth play a median 2.5 dB heard from Serum, 28 of them within 3.5 dB. What is missing is small: a modulated band reject width (45 presets), FM from the sub at depth, and the filter's stereo spread on some types (section 9.3). Serum's poly portamento fans every new note out from the last note's pitch, which CalmSynth's smart poly glide does not do; on a one-note bass line the two differ only in overlap (section 9.4).
 
 ## 2. Sources and method
@@ -287,11 +287,23 @@ The exemplars below were rendered at the key that puts their lowest part at F1, 
 
 **Exemplars.** BASS - Sinister Bass Growl, BS Move 2 and BS Gotta Go Fast (Sex Whales; the latter chopped at 8 Hz, a sixteenth bar).
 
-**The semitone in BASS - Sinister Bass Growl.** At the top of each stroke this preset sounds a tone a minor second above the note, four octaves up. Played at F3 with its carrier, Osc A, two octaves down at F1 (43.65 Hz) and its modulator, Osc B, an octave up at F4, the ratio of modulator to carrier is 8. Averaged over the high part of each LFO cycle, the carrier's harmonics read: the 1st at 0 dB, the 15th at -18, the 16th at -37, the 17th at -1, the 9th at -30, the 25th at -16, the 33rd at -16. The 17th (742 Hz, F#5) is as loud as the fundamental and the 16th (698 Hz, F5, the note's fourth octave) 36 dB under it: the ear takes the 16th's place as the note and hears the 17th, 17/16 above it, 105 cents, as a semitone over it. Followed through one cycle in 40 ms steps, the 17th stays 7 to 9 dB under the whole sound while the LFO is high and the 16th 36 to 43; as the LFO falls, the energy moves to the 9th and the 17th drops to 25 dB under.
+**The tone near F#5 in BASS - Sinister Bass Growl.** At the top of each stroke this preset sounds a tone near F#5, about 740 Hz. At F3 that frequency is the 17th harmonic of its carrier (Osc A, two octaves down at F1, 43.65 Hz, modulated by Osc B at eight times it), and the 16th, the note's fourth octave, is 36 dB under it; but rendered at five keys the tone does not follow the note. The strongest partials between 500 Hz and 1.1 kHz, averaged over the high part of each LFO cycle:
 
-It is the oscillator, not the rack: with every effect off the 17th is still the loudest harmonic (0 dB, the 16th at -38, the 15th at -13). It is phase modulation's sidebands. A sine carrier at f modulated by a sine at r f with index b has partials at 1 and k r plus and minus 1 times f, the k-th pair at the level of the Bessel function J_k(b), and none at the multiples of r. With r = 8 the partials are the 1st, the 7th and 9th, the 15th and 17th, the 23rd and 25th: pairs straddling the 8th, 16th, and 24th harmonics, which are absent. The pair around the 16th is a semitone either side of the note's fourth octave, 16/15 below and 17/16 above. Measured in CalmSynth on two sines three octaves apart: at a depth of 0.6 cycles (an index of 3.8 radians, where J1 crosses nothing) the 15th and 17th stand within 1 dB of the loudest and the 7th and 9th 24 dB under; the 16th is 90 dB or more under at every depth. In the preset the 17th is louder than the 15th, by 13 to 17 dB, where two sines give them alike: its carrier is a table rich in harmonics, each moved n times as far as the fundamental, and their sidebands add on the 17th and cancel on the 15th.
+| Note | Carrier | Strongest partials (dB from the loudest anywhere) |
+|---|---|---|
+| F1 | 10.9 Hz | 783 Hz at 0, 695 at -3, 860 at -4 |
+| A1 | 13.75 Hz | 727 and 754 Hz at 0, 782 at -1 |
+| C2 | 16.35 Hz | 865 Hz at 0, 799 at -1 |
+| F2 | 21.8 Hz | 762 Hz at 0, 719 at -1 |
+| F3 | 43.65 Hz | 741 Hz at -2 (the 17th harmonic) |
 
-The tube shaper after FM packs what FM leaves out. Every pair's partials differ from each other by even multiples of the carrier, so the shaper's intermodulation lands on the even harmonics, exactly the missing ones: in CalmSynth's rebuild (tutorials/dubstep essentials/Sideband Growl.md) the 2nd, 8th, 16th, and 24th rise from 60 dB under the loudest to 12 to 24 dB under as each stroke falls, while the semitone pair stays 4 to 8 dB under.
+Between 720 and 870 Hz in every key, and at F1, A1, F2, and F3 the loudest partial of the whole sound. With the voice filter switched off, the same region falls to 9 to 16 dB under the loudest at every key but F3, where the 17th stays, being the FM's own. With every effect off and the filter on, it stays. So the tone is the voice filter's: Serum's HP 12, a high pass into a peak, here at a resonance of 0.27 raised by the LFO. Followed in CalmSynth's import, its high pass's cutoff rises with each stroke from 150 Hz to 871 Hz in 50 ms and settles from 811 to 755 Hz through the stroke's body, at a Q of 3.4 to 3.6; the peak stage behind it sits at 10 to 70 Hz and does nothing audible. A high pass at Q 3.5 lifts what lies at its cutoff about 11 dB and takes away what lies below, so the band at 750 to 810 Hz is the bottom edge of the sound and its loudest part: a resonance at a fixed frequency, not a harmonic. Its carrier is a rich table two octaves under the note, so there are partials a quarter of the note's frequency apart, and always one at the edge for it to stand up.
+
+The FM is what fills the sound. A sine carrier at f modulated by a sine at r f with index b has partials at 1 and k r plus and minus 1 times f, the k-th pair at the level of the Bessel function J_k(b), and none at the multiples of r; with r = 8, the 1st, the 7th and 9th, the 15th and 17th, the 23rd and 25th. Measured in CalmSynth on two sines three octaves apart, at a depth of 0.6 cycles (3.8 radians) the 15th and 17th stand within 1 dB of the loudest and the 7th and 9th 24 dB under. On a rich carrier each harmonic n is moved n times as far, its sidebands overlap, and the spectrum fills densely, which is what the edge picks from. At F3 the FM's 17th harmonic lands on the edge, which is why the tone is strongest there.
+
+Rebuilt in CalmSynth (tutorials/dubstep essentials/Sideband Growl.md) with a saw carrier two octaves under the note, a sine modulator three octaves above it, and a high pass at Q 3.5 whose cutoff the clock raises from 150 to 740 Hz, the loudest partial between 300 Hz and 3 kHz is at 743, 719, 705, 743, and 742 Hz at F1, A1, C2, F2, and F3. With a sine carrier at the note instead, sparse, it is at 742, 825, 589, 786, and 1571 Hz: the edge needs dense material to pick from.
+
+The tube shaper after FM packs what FM leaves out: every pair's partials differ by even multiples of the carrier, so the shaper's intermodulation lands on the missing even harmonics, which rise from 60 dB under the loudest to 12 to 24 dB under as each stroke falls.
 
 ### 5.10. Warp shape, sync, and pitch (4 percent)
 
@@ -494,18 +506,41 @@ So smart poly glide does not do what Serum does. For the bass lines of this genr
 
 Dubstep Essentials (patches/dubstep essentials/, tutorials/dubstep essentials/) is built on these findings. The design decisions it takes from them:
 
-* **Tempo and register.** Voiced at 140 BPM, the clock synced so that it plays as written at any tempo; the lines around F1, the sub at the note and the processed layer an octave above it.
-* **The shared skeleton,** in tutorials/dubstep essentials/Gated Sub Bass.md: a gate envelope that only cleans the note's edges; one MSEG for each voice, restarted by every note, synced, a quarter bar long, which moves everything; an opening function between it and the gains, so that the note is shut wherever the clock is at nothing and any shape of clock keeps the chop; the sub as a sine straight to the output; the layer through the unison effect, the tube shaper, and the three-band compressor at Serum's resting settings with its gain at 7.5 dB; and a soft clipper and a gain as a ceiling for both.
-* **The compressor in every patch,** at Serum's settings, never resting low: without it the top end is not pronounced enough.
-* **The distortion in every patch,** before the compressor, as what packs the sound with harmonics (section 7.4).
-* **The sub straight out by default,** and through the distortion where that is the sound (Gated Sub Bass Driven), each tutorial saying which.
-* **One tutorial a mechanism,** each with a family: the skeleton (gating, the triplet clock, the driven sub, the sub and layer trading); high pass into a peak; the notch, with band pass and comb; odd and full formant tables swept by frame; EQ bells; FM sidebands, with the semitone pair; the ladder wobble.
+* **Tempo and register.** Voiced at 140 BPM, the clock synced so that it plays as written at any tempo; the lines around F1, the sub and the processed layer both at the note, the layer high-passed at 110 Hz above the sub.
+* **The shared skeleton,** in tutorials/dubstep essentials/Gated Sub Bass.md: a gate envelope that only cleans the note's edges; one MSEG for each voice, restarted by every note, synced, a quarter bar long, which moves everything: the layer's level (directly, and through an opening function that shuts the note wherever the clock is at nothing), the sub's level, and a low pass swept five octaves; the sub as a sine straight to the output; the layer through the unison effect, the tube shaper at its full amount driven 9 dB, and the three-band compressor at Serum's resting thresholds with its gain at 13 dB; and a soft clipper and -5 dB as a ceiling for both.
+* **The compressor and the distortion in every patch,** the distortion first, as what packs the sound with harmonics (section 7.4).
+* **The sub straight out by default,** and through the distortion where that is the sound (Gated Sub Bass Driven).
+* **One tutorial a mechanism,** each with a family: the skeleton (gating, the triplet clock, the driven sub, the sub and layer trading); high pass into a peak; the notch, with band pass and comb; odd and full formant tables swept by frame; EQ bells; FM with a resonant edge at a fixed frequency; the ladder wobble.
 * **Left for later:** the resampled-growl family, from studies/growl-and-acid.md, which waits on `table resample`.
+
+### 10.1. How hard the presets lean, and the pack against them
+
+Every preset was rendered again on a held note at the key putting its lowest part at F1, and measured as the pack's patches are:
+
+* **centroid travel:** the 95th less the 5th percentile of the centroid (100 Hz to 12 kHz) over 10 ms frames within 30 dB of the loudest, in octaves;
+* **band movement:** the same for each band's level, in dB;
+* **formant pride:** at the stroke's top (the loudest fifth of frames), how far the strongest partial between 150 Hz and 6 kHz stands above the median of the partials within half an octave of it, in dB;
+* **partials:** at the stroke's top, the spectral peaks of 6 dB prominence or more, 50 Hz to 16 kHz, within 40 dB of the loudest.
+
+| Measure | Lower quartile | Median | Upper quartile | Top tenth |
+|---|---|---|---|---|
+| Centroid travel (octaves) | 0.9 | 1.5 | 2.3 | 3.4 |
+| Sub movement (dB) | 8.4 | 15.7 | 23.1 | 30.7 |
+| Bass movement | 11.9 | 19.3 | 26.6 | 34.1 |
+| Low mids movement | 16.8 | 24.7 | 35.1 | 46.0 |
+| Mids movement | 14.9 | 24.6 | 34.8 | 46.6 |
+| Upper mids movement | 12.4 | 22.0 | 32.3 | 48.2 |
+| Presence movement | 12.2 | 21.1 | 32.8 | 48.2 |
+| Air movement | 11.5 | 21.1 | 32.7 | 50.7 |
+| Formant pride (dB) | 12.4 | 15.6 | 21.0 | 28.2 |
+| Partials within 40 dB | 180 | 306 | 385 | 422 |
+
+As first built, the pack sat under the median in most of these: centroid travel under the median in 14 of 23 patches (0.7 octaves at the least), the mids moving under the median in 20, and every patch under the median count of partials (46 to 253). They were clean basses with a feature, not growls. The pushes that moved them, each said in its tutorial: the layer moved down to the note, doubling the harmonics it has to fill; the shaper at its full amount and 9 dB harder; the compressor's gain from 7.5 to 13 dB; the skeleton's low pass swept five octaves by the clock, and the layer's level falling through each stroke; every family's sweep made wider and its resonance or formant stronger, and the resonant filters moved after the compressor where the compressor had flattened them. After them, centroid travel is at or past the median in 23 of 24 patches and past the upper quartile in 15; the mids move at or past the median in 10 and the upper mids in 11; the partials are at or past the median in 7 and within a fifth of it in 16. Formant pride went the other way, from past the median in 19 of 23 to under it in 22 of 24: the measure is easily high on a sparse spectrum, where a peak has few partials beside it, and falls as the spectrum fills. review.d/dubstep-essentials.md has every patch's numbers before and after.
 
 ## 11. Questions for Rory
 
-1. The semitone pair (section 5.9): CalmSynth's Sideband Growl gives the 15th and 17th harmonics alike, where the preset's rich carrier makes the 17th 13 to 17 dB louder than the 15th. Is the upper one alone the sound that satisfies, or the pair?
-2. The ceiling: every patch ends in a soft clipper and a gain of -4 dB, so that no peak passes -3 dBTP. Is the clip heard, and if so is it welcome, as in the presets' own masters, or should the patches be quieter and clean?
+1. Formant pride: the pack's resonances measure 7 to 13 dB above the partials around them at the stroke's top, against the presets' median of 15.6, now that the spectra are as dense as the presets'. Should the resonances be made louder still, at the cost of more of the sound going into one band?
+2. The skeleton's stroke now falls from full to 0.35 through its body, a hit that dies rather than a flat block. Is that the right growl, or should some patches keep the flat gate?
 
 ## 12. Open
 

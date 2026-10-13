@@ -67,7 +67,7 @@
         "frame spread": 0.0,
         "frequency": 440.0,
         "phase": 0.0,
-        "pitch": 12.0,
+        "pitch": 0.0,
         "remap point 1 halfway": 0.5,
         "remap point 1 length": 1.0,
         "remap point 1 start": 0.0,
@@ -103,10 +103,9 @@
         "response": "low pass"
       },
       "rests": {
-        "Q": 0.7071067690849304,
-        "cutoff": 1000.0
-      },
-      "bypassed": true
+        "Q": 2.0,
+        "cutoff": 0.0
+      }
     },
     {
       "kind": "filter",
@@ -289,6 +288,59 @@
       }
     },
     {
+      "kind": "function",
+      "name": "tone path",
+      "voicing": "follow",
+      "settings": {
+        "formula": "200 * 2 ^ (5 * x)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "tone sweep",
+      "voicing": "follow",
+      "settings": {
+        "highest": 6400.0,
+        "lowest": 200.0
+      },
+      "rests": {
+        "maximum": 6400.0,
+        "minimum": 200.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "stroke",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
       "kind": "unison effect",
       "name": "width",
       "voicing": "follow",
@@ -302,7 +354,7 @@
         "dimension mix": 0.0,
         "dry": 0.7221999764442444,
         "rate": 0.1599999964237213,
-        "wet": 0.25
+        "wet": 0.4000000059604645
       }
     },
     {
@@ -314,9 +366,9 @@
         "shape": "tube"
       },
       "rests": {
-        "amount": 0.8999999761581421,
+        "amount": 1.0,
         "bias": 0.20000000298023224,
-        "drive": 0.0,
+        "drive": 9.0,
         "mix": 1.0
       }
     },
@@ -328,7 +380,7 @@
       "rests": {
         "attack": 0.09000000357627869,
         "dry": 0.0,
-        "gain": 7.5,
+        "gain": 13.0,
         "high threshold": -35.5,
         "low threshold": -33.79999923706055,
         "mid threshold": -30.200000762939453,
@@ -344,7 +396,7 @@
       "settings": {},
       "rests": {
         "amplitude": 1.0,
-        "dB": -2.5
+        "dB": -11.600000381469727
       }
     },
     {
@@ -369,7 +421,7 @@
       "settings": {},
       "rests": {
         "amplitude": 1.0,
-        "dB": -4.0
+        "dB": -5.0
       }
     },
     {
@@ -415,7 +467,7 @@
     },
     {
       "kind": "modulation",
-      "name": "mod4",
+      "name": "mod5",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
@@ -438,14 +490,14 @@
     },
     {
       "kind": "modulation",
-      "name": "mod5",
+      "name": "mod6",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
         "lowest": 0.0
       },
       "rests": {
-        "maximum": 18.0,
+        "maximum": 15.0,
         "minimum": 0.0
       }
     },
@@ -461,7 +513,7 @@
     },
     {
       "kind": "modulation",
-      "name": "mod6",
+      "name": "mod7",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
@@ -480,9 +532,9 @@
         "band": "bell"
       },
       "rests": {
-        "Q": 4.0,
+        "Q": 8.0,
         "frequency": 0.0,
-        "gain": 12.0
+        "gain": 24.0
       }
     },
     {
@@ -490,7 +542,7 @@
       "name": "low path",
       "voicing": "follow",
       "settings": {
-        "formula": "300 * 2 ^ (2 * x)",
+        "formula": "250 * 2 ^ (3 * x)",
         "memory": "off",
         "range": "0 to 1"
       },
@@ -501,7 +553,7 @@
     },
     {
       "kind": "modulation",
-      "name": "mod7",
+      "name": "mod8",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
@@ -514,15 +566,15 @@
     },
     {
       "kind": "modulation",
-      "name": "mod8",
+      "name": "mod9",
       "voicing": "follow",
       "settings": {
-        "highest": 1200.0,
-        "lowest": 300.0
+        "highest": 2000.0,
+        "lowest": 250.0
       },
       "rests": {
-        "maximum": 1200.0,
-        "minimum": 300.0
+        "maximum": 2000.0,
+        "minimum": 250.0
       }
     },
     {
@@ -533,9 +585,9 @@
         "band": "bell"
       },
       "rests": {
-        "Q": 4.0,
+        "Q": 8.0,
         "frequency": 0.0,
-        "gain": 12.0
+        "gain": 24.0
       }
     },
     {
@@ -543,7 +595,7 @@
       "name": "high path",
       "voicing": "follow",
       "settings": {
-        "formula": "2400 * 2 ^ (-1.585 * x)",
+        "formula": "4000 * 2 ^ (-2.737 * x)",
         "memory": "off",
         "range": "0 to 1"
       },
@@ -554,7 +606,7 @@
     },
     {
       "kind": "modulation",
-      "name": "mod9",
+      "name": "mod10",
       "voicing": "follow",
       "settings": {
         "highest": 1.0,
@@ -567,15 +619,15 @@
     },
     {
       "kind": "modulation",
-      "name": "mod10",
+      "name": "mod11",
       "voicing": "follow",
       "settings": {
-        "highest": 2400.0,
-        "lowest": 799.9791870117188
+        "highest": 4000.0,
+        "lowest": 599.9857177734375
       },
       "rests": {
-        "maximum": 2400.0,
-        "minimum": 800.0
+        "maximum": 4000.0,
+        "minimum": 600.0
       }
     }
   ],
@@ -599,6 +651,18 @@
       ],
       "to": [
         "low cut",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "low cut",
+        "audio"
+      ],
+      "to": [
+        "layer level",
         "audio"
       ],
       "delayed": false,
@@ -750,6 +814,78 @@
     },
     {
       "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "tone path",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tone path",
+        "out"
+      ],
+      "to": [
+        "tone sweep",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "tone sweep",
+        "modulation"
+      ],
+      "to": [
+        "tone",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clock",
+        "audio"
+      ],
+      "to": [
+        "stroke",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "stroke",
+        "modulation"
+      ],
+      "to": [
+        "layer level",
+        "amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
         "voice sum",
         "audio"
       ],
@@ -779,18 +915,6 @@
       ],
       "to": [
         "multiband",
-        "audio"
-      ],
-      "delayed": false,
-      "combines": "adds"
-    },
-    {
-      "from": [
-        "multiband",
-        "audio"
-      ],
-      "to": [
-        "output",
         "audio"
       ],
       "delayed": false,
@@ -874,7 +998,7 @@
         "value"
       ],
       "to": [
-        "mod4",
+        "mod5",
         "signal"
       ],
       "delayed": false,
@@ -882,7 +1006,7 @@
     },
     {
       "from": [
-        "mod4",
+        "mod5",
         "modulation"
       ],
       "to": [
@@ -898,7 +1022,7 @@
         "value"
       ],
       "to": [
-        "mod5",
+        "mod6",
         "signal"
       ],
       "delayed": false,
@@ -906,7 +1030,7 @@
     },
     {
       "from": [
-        "mod5",
+        "mod6",
         "modulation"
       ],
       "to": [
@@ -922,7 +1046,7 @@
         "value"
       ],
       "to": [
-        "mod6",
+        "mod7",
         "signal"
       ],
       "delayed": false,
@@ -930,7 +1054,7 @@
     },
     {
       "from": [
-        "mod6",
+        "mod7",
         "modulation"
       ],
       "to": [
@@ -942,7 +1066,7 @@
     },
     {
       "from": [
-        "low cut",
+        "multiband",
         "audio"
       ],
       "to": [
@@ -958,7 +1082,7 @@
         "audio"
       ],
       "to": [
-        "mod7",
+        "mod8",
         "signal"
       ],
       "delayed": false,
@@ -966,7 +1090,7 @@
     },
     {
       "from": [
-        "mod7",
+        "mod8",
         "modulation"
       ],
       "to": [
@@ -982,7 +1106,7 @@
         "out"
       ],
       "to": [
-        "mod8",
+        "mod9",
         "signal"
       ],
       "delayed": false,
@@ -990,7 +1114,7 @@
     },
     {
       "from": [
-        "mod8",
+        "mod9",
         "modulation"
       ],
       "to": [
@@ -1018,7 +1142,7 @@
         "audio"
       ],
       "to": [
-        "layer level",
+        "output",
         "audio"
       ],
       "delayed": false,
@@ -1030,7 +1154,7 @@
         "audio"
       ],
       "to": [
-        "mod9",
+        "mod10",
         "signal"
       ],
       "delayed": false,
@@ -1038,7 +1162,7 @@
     },
     {
       "from": [
-        "mod9",
+        "mod10",
         "modulation"
       ],
       "to": [
@@ -1054,7 +1178,7 @@
         "out"
       ],
       "to": [
-        "mod10",
+        "mod11",
         "signal"
       ],
       "delayed": false,
@@ -1062,7 +1186,7 @@
     },
     {
       "from": [
-        "mod10",
+        "mod11",
         "modulation"
       ],
       "to": [

@@ -4,21 +4,21 @@ The oldest of the families, and still 8 percent of the dubstep presets measured 
 
 ## 1. The ladder
 
-The layer's low pass is replaced by the digital ladder, Serum's MG filter, at 24 dB an octave with a little resonance, its feedback 1.2 (Serum's resonance knob at 0.3, the feedback four times it). Its cutoff rests at nothing and is given its whole travel by a function, `150 * 2 ^ (5.7 * x)`, 150 Hz at x of 0 and 5.7 octaves higher, 7.8 kHz, at x of 1.
+The layer's low pass is replaced by the digital ladder, Serum's MG filter, at 24 dB an octave with a little resonance, its feedback 2.4 (Serum's resonance knob at 0.6, the feedback four times it, past the upper quartile of the presets' resonance, 0.51): at the bottom of each swell the ladder sings at its cutoff. Replacing the low pass keeps what was connected to its cutoff, the clock's path through the tone function, so that path is reshaped rather than made again: `150 * 2 ^ (5.7 * x)`, 150 Hz at x of 0 and 5.7 octaves higher, 7.8 kHz, at x of 1, its modulation's ends set to match. That is twice the travel of the skeleton's own tone sweep and more than twice the presets' low-pass family's median centroid travel of 2.3 octaves.
 
 ```calmsynth
 load "patches/dubstep essentials/Gated Sub Bass CL.calmsynth"
 replace tone dladder
 set tone cutoff 0
-set tone feedback 1.2
-insert function free --name "cut path"
-setting "cut path" formula "150 * 2 ^ (5.7 * x)"
-modulate "cut path" out tone cutoff 150 7800
+set tone feedback 2.4
+setting "tone path" formula "150 * 2 ^ (5.7 * x)"
+set "tone sweep" minimum 150
+set "tone sweep" maximum 7800
 ```
 
 ## 2. The clock as a swell
 
-The clock is redrawn as the presets' commonest wobble shape, a rise and fall of two bent segments: up from nothing to full over 250 ms, starting slowly and arriving fast, then down to nothing over 230 ms the same way round, and 20 ms of silence. It drives the cutoff's path. At half a bar, half the speed of the other patches here, it is the presets' second commonest length.
+The clock is redrawn as the presets' commonest wobble shape, a rise and fall of two bent segments: up from nothing to full over 250 ms, starting slowly and arriving fast, then down to nothing over 230 ms the same way round, and 20 ms of silence. It already drives the cutoff's path. At half a bar, half the speed of the other patches here, it is the presets' second commonest length.
 
 ```calmsynth
 setting clock points 3
@@ -33,12 +33,11 @@ set clock "point 2 halfway" 0.7
 set clock "point 3 start" 0
 set clock "point 3 length" 0.02
 set clock speed 0.5
-modulate clock audio "cut path" x 0 1
-set output dB -0.4
+set output dB -3
 save "patches/dubstep essentials/Ladder Wobble Bass CL.calmsynth"
 ```
 
-`movement --notes F1:4` reads the mids and upper mids each moving 36 to 39 dB at 1 Hz, half a bar, and the centroid 1.8 octaves.
+Measured on a held F1, the mids move 35 dB and the upper mids 39 a stroke, the presets' upper quartile, and the centroid travels 3.4 octaves.
 
 ## 3. The family
 

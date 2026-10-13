@@ -6,7 +6,7 @@ This tutorial takes Gated Sub Bass, redraws its clock as a stroke that jumps ope
 
 ## 1. A stroke instead of a gate
 
-The clock is redrawn in three points: up from nothing in 20 ms, then falling from full to nothing over 400 ms along a curve that falls fast and then lingers (its halfway at 0.3: at half the time, 30 percent of the height is left), then 80 ms of silence. The opening still shuts the note only where the clock is at nothing, so a second modulation from the clock itself multiplies the layer's level too: each stroke is a hit that decays, as the tearout presets' are. The low pass that darkened the layer is passed by, so the top is open for the peak to work in.
+The clock is redrawn in three points: up from nothing in 20 ms, then falling from full to nothing over 400 ms along a curve that falls fast and then lingers (its halfway at 0.3: at half the time, 30 percent of the height is left), then 80 ms of silence. The stroke modulation from Gated Sub Bass, the clock multiplying the layer's level directly, now follows this shape: each stroke is a hit that decays, as the tearout presets' are. The low pass that darkened the layer is passed by, so the top is open for the peak to work in.
 
 ```calmsynth
 load "patches/dubstep essentials/Gated Sub Bass CL.calmsynth"
@@ -20,49 +20,49 @@ setting clock "point 2 curve" curved
 set clock "point 2 halfway" 0.3
 set clock "point 3 start" 0
 set clock "point 3 length" 0.08
-modulate clock audio "layer level" amplitude 0 1 --name stroke
 ```
 
 ## 2. A high pass rising as the stroke dies
 
-The ear hears a cutoff's travel in octaves, so a function stands between the clock and the cutoff: `70 * 2 ^ (4.2 * x)` is 70 Hz at x of 0 and 4.2 octaves higher, 1.3 kHz, at x of 1. The clock drives x the other way round, from 1 at its lowest to 0 at its highest, so the high pass sits at 70 Hz at the start of each stroke and rises as the stroke dies away: every hit starts full and thins as it fades. The function's output adds to the cutoff by its own range, so its numbers pass through unchanged, and the cutoff's own rest is set to 0.
+The ear hears a cutoff's travel in octaves, so a function stands between the clock and the cutoff: `70 * 2 ^ (5 * x)` is 70 Hz at x of 0 and 5 octaves higher, 2.24 kHz, at x of 1: past the presets' median travel of 4.2 octaves, so that the stroke thins to almost nothing but its top. The clock drives x the other way round, from 1 at its lowest to 0 at its highest, so the high pass sits at 70 Hz at the start of each stroke and rises as the stroke dies away: every hit starts full and thins as it fades. The function's output adds to the cutoff by its own range, so its numbers pass through unchanged, and the cutoff's own rest is set to 0.
 
 ```calmsynth
 set "low cut" cutoff 0
-set "low cut" Q 1.2
+set "low cut" Q 2
 insert function free --name "cut path"
-setting "cut path" formula "70 * 2 ^ (4.2 * x)"
+setting "cut path" formula "70 * 2 ^ (5 * x)"
 modulate clock audio "cut path" x 1 0
-modulate "cut path" out "low cut" cutoff 70 1288.2
+modulate "cut path" out "low cut" cutoff 70 2240
 ```
 
 ## 3. The peak
 
-A peak filter after the high pass: the state-variable filter's peak response, at Q 3, lifts a narrow band about 9.5 dB above the rest. A function of its own moves it three octaves, from 220 Hz to 1.76 kHz, by the same clock and the same way round, so the vowel rises as the stroke thins.
+A peak filter, placed after the three-band compressor so that the compressor cannot level it back down (before it, the peak measured only 8.5 dB above the partials around it at the stroke's top): the state-variable filter's peak response, at Q 5, lifts a narrow band about 14 dB above the rest, past the hardest quarter of the presets, whose strongest formant or resonance stands a median 18 dB and a quarter of them 26 dB above the partials around it once everything else in the chain has had its say. A function of its own moves it four octaves, from 220 Hz to 3.5 kHz, by the same clock and the same way round, so the vowel rises as the stroke thins.
 
 ```calmsynth
-insert peak before "layer level" audio --name vowel
+insert peak before output audio --name vowel
 set vowel cutoff 0
-set vowel Q 3
+set vowel Q 5
 insert function free --name "vowel path"
-setting "vowel path" formula "220 * 2 ^ (3 * x)"
+setting "vowel path" formula "220 * 2 ^ (4 * x)"
 modulate clock audio "vowel path" x 1 0
-modulate "vowel path" out vowel cutoff 220 1760
-set output dB -1.1
+modulate "vowel path" out vowel cutoff 220 3520
+set output dB -11
 save "patches/dubstep essentials/Peak Sweep Bass CL.calmsynth"
 ```
 
-`render --tap "vowel cutoff"` reads the peak at 1.76 kHz as each stroke opens and at 220 Hz as it ends, every 0.5 s. `movement --notes F1:4` reads the centroid moving 3.1 octaves at 2 Hz, from 140 Hz to 1.2 kHz, the presets' high-pass family's median being 1.6 octaves.
+`render --tap "vowel cutoff"` reads the peak at 3.5 kHz as each stroke opens and at 220 Hz as it ends, every 0.5 s. Measured on a held F1, the centroid travels 3.2 octaves a stroke, past the presets' upper quartile of 2.3 (it was 1.1 before the travel and the peak were pushed), and the low mids move 42 dB.
 
 ## 4. The family
 
 ### 4.1. Peak Sweep Bass Ringing
 
-The peak's Q doubled to 6: the band is narrower and stands about 15 dB up, nearer a whistle than a vowel.
+The peak's Q nearly doubled, to 9: the band is narrower and stands about 19 dB up, nearer a whistle than a vowel.
 
 ```calmsynth
 load "patches/dubstep essentials/Peak Sweep Bass CL.calmsynth"
-set vowel Q 6
+set vowel Q 9
+set output dB -13.5
 save "patches/dubstep essentials/Peak Sweep Bass Ringing CL.calmsynth"
 ```
 
@@ -74,6 +74,7 @@ Serum's HN 12: the high pass into a notch rather than a peak. The same travel ta
 load "patches/dubstep essentials/Peak Sweep Bass CL.calmsynth"
 setting vowel response notch
 set vowel Q 1.5
+set output dB -4
 save "patches/dubstep essentials/Notch Cut Bass CL.calmsynth"
 ```
 
@@ -84,5 +85,6 @@ The clock at half speed: a stroke half a bar long, the vowel rising slowly enoug
 ```calmsynth
 load "patches/dubstep essentials/Peak Sweep Bass CL.calmsynth"
 set clock speed 0.5
+set output dB -12
 save "patches/dubstep essentials/Peak Sweep Bass Slow CL.calmsynth"
 ```

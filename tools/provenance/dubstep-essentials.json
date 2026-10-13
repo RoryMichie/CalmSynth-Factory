@@ -1,5 +1,5 @@
 {
-  "85eba737309b5fa4": "formula: table harmonics layer \"if(h % 2 == 1, 1, 0) / h * (1 + 8 * exp(-((log2(h) - (2 + 3.5 * z)) ^ 2) / 0.18) + 4 * exp(-((log2(h) - (3.3 + 3 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: odd harmonics with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md",
-  "ae720cff8bb88b6d": "formula: table harmonics layer \"1 / h * (1 + 8 * exp(-((log2(h) - (2 + 3.5 * z)) ^ 2) / 0.18) + 4 * exp(-((log2(h) - (3.3 + 3 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: every harmonic with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md",
-  "c36f192f08bf2854": "formula: table harmonics layer \"if(h == 1, 1, 0)\", a sine, and the new wavetable oscillator's own sine, in tutorials/dubstep essentials/Sideband Growl.md"
+  "c36f192f08bf2854": "formula: table harmonics layer \"if(h == 1, 1, 0)\", a sine, and the new wavetable oscillator's own sine, in tutorials/dubstep essentials/Sideband Growl.md",
+  "c5629c37880e5ee2": "formula: table harmonics layer \"if(h % 2 == 1, 1, 0) / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: odd harmonics with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md",
+  "e4c1a8a3d900481b": "formula: table harmonics layer \"1 / h * (1 + 16 * exp(-((log2(h) - (3 + 4 * z)) ^ 2) / 0.18) + 8 * exp(-((log2(h) - (4.3 + 3.5 * z)) ^ 2) / 0.18))\" --frames 1-32, each frame normalized: every harmonic with two moving formants, in tutorials/dubstep essentials/Odd Formant Growl.md"
 }
