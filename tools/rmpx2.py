@@ -130,6 +130,8 @@ def convert_layer(doc, layer, by_name, note):
         "glide time": max(0.00245 * 2 ** portamento, 0.0001),
         "glide halfway": 0.8,
         "glide always": True,
+        # RMPx has a voice for each key, opened again at its next note.
+        "reuse old voice if key is played again": True,
         "random seed": settings.get("random seed", "by time"),
     })
     layer_note = f"{l} note"
