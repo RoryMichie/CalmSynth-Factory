@@ -5,9 +5,11 @@ arpeggiator's octaves, and a mono path, with the arpeggiator a machine of functi
 voice when to open. Version 2 keeps the voices alone, in a flow with voices of its own (CalmSynth
 docs/engine/voices.md, section 2.1), its note's notes cabled from CalmSynth's arpeggiator
 (docs/modules/notes/arpeggiator.md), which plays the keys in the layer's range as they are held
-when it is off. Mono/Poly and Portamento are the layer's polyphony and glide time; the
-arpeggiator's mode, octaves, clock and steps are its own settings; all are exposed in the panel
-under their RMPx names.
+when it is off. Mono/Poly and Portamento are the layer's polyphony and glide time, and Arp Mode
+the arpeggiator's mode, exposed in the panel under their RMPx names; RMPx's Arp Octaves, Arp
+Clock, and Step controls drive the arpeggiator's inputs. A key played again reuses its old voice,
+and the layer's oscillators restart only at a first note, which a voice reused is not, so that
+they run on as RMPx's do.
 
     python tools/rmpx2.py <patch.calmsynth> [<out.calmsynth>]
 
@@ -210,6 +212,10 @@ def convert_layer(doc, layer, by_name, note):
     for m in modules:
         if m["name"] in moving:
             m["flow"] = layer_flow
+            # RMPx opens a held key's voice again without restarting its oscillators; a voice
+            # reused is no first note, so restarting at a first note runs on through it.
+            if m["kind"] == "wavetable oscillator" and m["settings"].get("retrigger") == "every note":
+                m["settings"]["retrigger"] = "first note"
     # A modulation from the patch's note into these and elsewhere too, such as the other layer,
     # is copied for the layer, so that each voice hears its own note through it.
     if note:
