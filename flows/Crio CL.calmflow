@@ -309,7 +309,7 @@
     "shown by": "",
     "shown on": "",
     "type": "choice",
-    "weights": ""
+    "weights": "1, 2"
    },
    "rests": {
     "choice": 2.0
@@ -328,7 +328,7 @@
     "label": "A",
     "lowest": 0.0,
     "pinned": false,
-    "random highest": 1.0,
+    "random highest": 0.55,
     "random lowest": 0.0,
     "randomized": true,
     "shown by": "",
@@ -450,7 +450,7 @@
     "lowest": 0.0,
     "pinned": false,
     "random highest": 1.0,
-    "random lowest": 0.0,
+    "random lowest": 0.4,
     "randomized": true,
     "shown by": "",
     "shown on": "",
@@ -601,7 +601,7 @@
     "shown by": "",
     "shown on": "",
     "type": "choice",
-    "weights": ""
+    "weights": "1, 2"
    },
    "rests": {
     "choice": 2.0
@@ -663,7 +663,7 @@
     "lowest": 0.0,
     "pinned": false,
     "random highest": 1.0,
-    "random lowest": 0.0,
+    "random lowest": 0.2,
     "randomized": true,
     "shown by": "",
     "shown on": "",
@@ -1236,7 +1236,7 @@
     "lowest": 0.0,
     "pinned": false,
     "random highest": 1.0,
-    "random lowest": 0.0,
+    "random lowest": 0.45,
     "randomized": true,
     "shown by": "",
     "shown on": "",
