@@ -1,0 +1,97 @@
+program	name	modules	heard dB apart from the plugin (arpeggiator off)	heard dB apart (arpeggiator on, where it plays)
+0	Bleep 1 ED	258	0.1	0.1
+1	Bleep 2 ED	293	0.4	0.3
+2	Bleep 3 ED	278	0.1	0.1
+3	Bleep 4 ED	284	0.1	0.2
+4	Bleep 5 ED	226	0.2	0.3
+5	Bleep 6 ED	272	0.6	0.6
+6	Bleep 7 ED	267	0.2	0.4
+7	Bass: Octave Arp ED	416	0.6	0.6
+8	Bass: Wobble ED	383	0.3	
+9	Bass: Simple ED	364	0.4	
+10	Bass: 8bit ED	214	0.7	
+11	Bass: Vintage ED	366	0.2	
+12	Bass: Fat ED	369	0.6	
+13	Keys: Simple Organ ED	221	0.3	
+14	Keys: Percussion Organ ED	246	0.3	
+15	Keys: Organ 8bit ED	225	0.4	
+16	Keys: Lo-Fi Piano ED	248	0.5	
+17	Keys: Clavinet ED	244	0.2	
+18	Keys: Space Harp ED	233	0.6	
+19	Keys: Phone Tone ED	224	0.5	
+20	Pluck 1 ED	207	0.2	
+21	Pluck 2 ED	304	0.7	0.8
+22	Pluck 3 ED	220	1.1	
+23	Game: FX ED	379	0.6	0.6
+24	Game: Wind FX (hold) ED	212	1.9	
+25	Game: Slow FX (hold) ED	385	0.7	
+26	Game: Laser Fx ED	263	0.4	0.9
+27	Game: UFO (hold) ED	391	1.2	1.2
+28	Game: Choice ED	248	0.5	0.7
+29	Game: Upstairs FX ED	285	0.4	0.3
+30	Game: Step FX ED	336	1.9	3.5
+31	Game: Bleep FX ED	271	0.7	1.0
+32	Drums: Kick 8bit ED	180	0.4	
+33	Drums: Hard Kick ED	214	0.9	0.6
+34	Drums: Soft Kick ED	196	0.7	0.6
+35	Drums: Sub Kick ED	182	0.2	
+36	Drums: Snare 8bit ED	143	2.5	
+37	Drums: Snare ED	326	2.0	2.0
+38	Drums: Claps ED	180	1.8	
+39	Drums: Close Hihat 8bit ED	169	2.8	
+40	Drums: Close Hihat ED	231	2.1	2.1
+41	Drums: Open Hihat HQ ED	204	1.5	1.5
+42	Drums: Rim Shot ED	305	0.4	
+43	Lead: Fat ED	375	0.5	
+44	Lead: Hard ED	329	0.4	
+45	Lead: Tremulous ED	353	0.3	
+46	Lead: Square ED	252	0.3	
+47	Lead: Saw ED	277	0.3	
+48	Lead: Dirt ED	381	0.3	
+49	Lead: Pulse Width 100% ED	154	0.3	
+50	Lead: Pulse Width 75% ED	154	0.3	
+51	Lead: Pulse Width 50% ED	154	0.3	
+52	Lead: Pulse Width 25% ED	154	0.3	
+53	FX: Talkin' Bleep ED	354	0.9	0.9
+54	FX: Phone (hold) ED	347	0.7	1.0
+55	FX: Whisp ED	362	1.6	
+56	FX: Blop ED	225	0.3	0.4
+57	FX: Swoosh ED	339	1.5	
+58	FX: Chemical Plant ED	345	1.2	1.2
+59	FX: Bleep Sweep ED	343	0.5	0.4
+60	FX: Bleep Sweep 2 ED	392	1.0	1.2
+61	FX: Bleep Sweep 3 ED	422	0.6	0.8
+62	FX: Bleep Sweep 4 ED	422	0.4	0.7
+63	FX: Bleep Sweep 5 ED	417	0.6	0.4
+64	8bit Game Explode ED	178	1.8	
+65	8bit Game Computer ED	245	9.1	
+66	8bit Game Helicopter ED	232	2.1	
+67	Talkbox ED	314	0.8	
+68	Talkin' Robot ED	336	2.7	
+69	Lo-Fi Arp ED	233	2.9	3.9
+70	Lo-Fi Loop ED	355	1.2	1.3
+71	Lo-Bit Tuner ED	248	0.8	
+72	Tremolead ED	372	0.3	
+73	8bit Bleep ED	247	0.6	0.8
+74	8bit Bleep 2 ED	348	0.9	1.0
+75	8bit Bleep 3 ED	278	0.9	0.7
+76	Pitch Slide ED	309	0.4	
+77	Unstable Arp ED	215	2.2	2.3
+78	Unstable Arp 2 ED	210	2.6	2.8
+79	8bit Bass 2 ED	237	0.8	
+80	8bit Kick 2 ED	222	2.1	
+81	8bit Claps 2 ED	145	2.1	
+82	8bit Close Hat 2 ED	147	2.4	
+83	8bit Snare 2 ED	192	1.9	
+84	8bit Open Hat 2 ED	157	1.8	
+85	8bit Game Jump ED	298	1.0	1.3
+86	8bit Game Jump 2 ED	326	0.9	1.0
+87	Syn Accordion ED	253	0.2	
+88	Syn Accordion 2 ED	300	0.2	
+89	Syn Pad ED	301	0.3	
+90	8bit Piano ED	193	0.9	
+91	8bit Organ 2 ED	245	0.9	
+92	Clavinet 2 ED	258	0.4	
+93	8bit Arp Flow ED	257	0.2	0.3
+94	Arp Whistle ED	244	0.2	0.5
+95	Zzzip Arp ED	304	0.4	0.4
