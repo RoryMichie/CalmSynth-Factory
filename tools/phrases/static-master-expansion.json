@@ -1,0 +1,6 @@
+{
+ "patches/static master expansion/Concert Grand CL.calmsynth": "C3+C4+E4+G4:1 A2+A3+C4+E4:1 F2+F3+A3+C4:1 G2+G3+B3+D4:1",
+ "patches/static master expansion/Nylon Guitar CL.calmsynth": "E2+B2+E3+G#3+B3+E4:1 A2+E3+A3+C#4+E4:1 B2+F#3+B3+D#4+F#4:1 E2+B2+E3+G#3+B3+E4:1",
+ "patches/static master expansion/Steel Guitar CL.calmsynth": "E2+B2+E3+G#3+B3+E4:1 A2+E3+A3+C#4+E4:1 B2+F#3+B3+D#4+F#4:1 E2+B2+E3+G#3+B3+E4:1",
+ "patches/static master expansion/Slap Bass CL.calmsynth": "E1:0.25 E2:0.25 E1:0.25 G1:0.25 A1:0.5 A2:0.25 G1:0.25 E1:0.5 E2:0.25 D2:0.25 E1:1"
+}

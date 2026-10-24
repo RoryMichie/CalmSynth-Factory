@@ -1,0 +1,1379 @@
+{
+  "calmsynth": 8,
+  "name": "Concert Grand CL",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "description": "A concert grand, physically modelled on the instrument kit, its strings following a grand across the keyboard: stiffness least about C3 and rising both ways, decays halving every two octaves with the long after-sound, hammers hardening up the keyboard, and stretch tuning; dampers to E6, sympathetic strings with the pedal, spaced microphones, in a modest hall.\nMacros: 1 felt (soft hammers), 2 space (more hall), 3 lid (down closed, up wide open), 4 resonance (more pedal halo and after-sound).",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "16 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "instrument kit",
+      "name": "piano",
+      "voicing": "per_voice",
+      "settings": {
+        "body": "board",
+        "dampers to": 88,
+        "exciter": "felt hammer",
+        "part": "strings",
+        "preset": "piano",
+        "soundboard modes": 768,
+        "strings": 3,
+        "sympathetic": true,
+        "sympathetic modes": 16,
+        "three strings from": 43,
+        "tubes": false,
+        "two strings from": 30
+      },
+      "rests": {
+        "after-sound": -24.0,
+        "bass bell": 1500.0,
+        "bass damped decay": 0.11999999731779099,
+        "bass decay": 0.0,
+        "bass give": 0.6299999952316284,
+        "bass hardness": 0.0,
+        "bass level": 0.0,
+        "bass pickup point": 0.75,
+        "bass prompt decay": 0.0,
+        "bass stiffness": 0.0,
+        "bass strike point": 0.10700000077486038,
+        "bass top decay": 0.0,
+        "bounce time": 0.0,
+        "bounciness": 0.5,
+        "bridge unevenness": 0.5,
+        "damper noise": -28.0,
+        "damper point": 0.11999999731779099,
+        "detune": 0.02500000037252903,
+        "dynamics": 22.0,
+        "force": 0.5,
+        "jet": 0.5,
+        "jet cutoff": 1.0,
+        "jet offset": 0.20000000298023224,
+        "knock": -18.0,
+        "noise": 0.029999999329447746,
+        "pitch": 0.0,
+        "pressure": 0.699999988079071,
+        "soundboard coincidence": 1500.0,
+        "soundboard decay": 0.4000000059604645,
+        "soundboard frequency": 50.0,
+        "soundboard level": 0.0,
+        "soundboard pickup point": 0.6499999761581421,
+        "soundboard strike point": 0.30000001192092896,
+        "soundboard strings level": -60.0,
+        "soundboard top decay": 0.15000000596046448,
+        "soundboard width": 1.0,
+        "spacing": 0.000699999975040555,
+        "stiffening": 1.5,
+        "sympathetic level": 0.0,
+        "treble bell": 1500.0,
+        "treble damped decay": 0.11999999731779099,
+        "treble decay": 0.0,
+        "treble give": 1.6200000047683716,
+        "treble hardness": 0.0,
+        "treble level": 0.0,
+        "treble pickup point": 0.75,
+        "treble prompt decay": 0.0,
+        "treble stiffness": 0.0,
+        "treble strike point": 0.066600002348423,
+        "treble top decay": 0.0,
+        "tube decay": 0.25,
+        "tube level": 0.0,
+        "velocity": 0.5,
+        "width": 0.6000000238418579
+      }
+    },
+    {
+      "kind": "function",
+      "name": "stiffness",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "10 ^ (-4 + if((127 * x - 69) > -21, 0.036 * ((127 * x - 69) + 21), -0.022 * ((127 * x - 69) + 21)))",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 0.0698232427239418,
+        "lowest": 0.00010001484042732045
+      },
+      "rests": {
+        "maximum": 0.0698232427239418,
+        "minimum": 0.0001000497504719533
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 0.0698232427239418,
+        "lowest": 0.00010001484042732045
+      },
+      "rests": {
+        "maximum": 0.0698232427239418,
+        "minimum": 0.0001000497504719533
+      }
+    },
+    {
+      "kind": "function",
+      "name": "prompt",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "8.5 * 2 ^ (-((127 * x - 69) + 9) / 24) * if((127 * x - 69) > 27, 2 ^ (-((127 * x - 69) - 27) / 7.5), 1)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 48.08325958251953,
+        "lowest": 0.06994975358247757
+      },
+      "rests": {
+        "maximum": 48.08325958251953,
+        "minimum": 0.06994975358247757
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 48.08325958251953,
+        "lowest": 0.06994975358247757
+      },
+      "rests": {
+        "maximum": 48.08325958251953,
+        "minimum": 0.06994975358247757
+      }
+    },
+    {
+      "kind": "function",
+      "name": "decay",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "3.5 * 8.5 * 2 ^ (-((127 * x - 69) + 9) / 24) * if((127 * x - 69) > 27, 2 ^ (-((127 * x - 69) - 27) / 7.5), 1)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod8",
+      "voicing": "follow",
+      "settings": {
+        "highest": 168.29141235351562,
+        "lowest": 0.2448241412639618
+      },
+      "rests": {
+        "maximum": 168.29141235351562,
+        "minimum": 0.2448241412639618
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod9",
+      "voicing": "follow",
+      "settings": {
+        "highest": 168.29141235351562,
+        "lowest": 0.2448241412639618
+      },
+      "rests": {
+        "maximum": 168.29141235351562,
+        "minimum": 0.2448241412639618
+      }
+    },
+    {
+      "kind": "function",
+      "name": "top",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "5 * 2 ^ (-((127 * x - 69) + 9) / 30)",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod10",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod11",
+      "voicing": "follow",
+      "settings": {
+        "highest": 20.0,
+        "lowest": 1.0633339881896973
+      },
+      "rests": {
+        "maximum": 20.0,
+        "minimum": 1.0633339881896973
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod12",
+      "voicing": "follow",
+      "settings": {
+        "highest": 20.0,
+        "lowest": 1.0633339881896973
+      },
+      "rests": {
+        "maximum": 20.0,
+        "minimum": 1.0633339881896973
+      }
+    },
+    {
+      "kind": "function",
+      "name": "hardness",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "450 + 14550 * if((127 * x - 69) > -48, ((127 * x - 69) + 48) / 87, 0) ^ 1.4",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod13",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod14",
+      "voicing": "follow",
+      "settings": {
+        "highest": 19635.107421875,
+        "lowest": 450.0
+      },
+      "rests": {
+        "maximum": 19635.107421875,
+        "minimum": 450.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod15",
+      "voicing": "follow",
+      "settings": {
+        "highest": 19635.107421875,
+        "lowest": 450.0
+      },
+      "rests": {
+        "maximum": 19635.107421875,
+        "minimum": 450.0
+      }
+    },
+    {
+      "kind": "function",
+      "name": "stretch",
+      "voicing": "per_voice",
+      "settings": {
+        "formula": "if((127 * x - 69) < 0, -0.0125 * (127 * x - 69) ^ 2, 0.018 * (127 * x - 69) ^ 2) / 100",
+        "memory": "off",
+        "range": "0 to 1"
+      },
+      "rests": {
+        "reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod16",
+      "voicing": "follow",
+      "settings": {
+        "highest": 58.0,
+        "lowest": -69.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod17",
+      "voicing": "follow",
+      "settings": {
+        "highest": 0.6055200099945068,
+        "lowest": -0.5951250195503235
+      },
+      "rests": {
+        "maximum": 0.6055200099945068,
+        "minimum": -0.5951250195503235
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": -23.600000381469727
+      }
+    },
+    {
+      "kind": "EQ band",
+      "name": "lidshelf",
+      "voicing": "follow",
+      "settings": {
+        "band": "high shelf"
+      },
+      "rests": {
+        "Q": 0.6000000238418579,
+        "frequency": 2500.0,
+        "gain": 0.0
+      }
+    },
+    {
+      "kind": "lush reverb",
+      "name": "room",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "buildup": 1.0,
+        "damping": 7000.0,
+        "decay": 2.200000047683716,
+        "diffusion": 1.0,
+        "low damping": 300.0,
+        "mix": 0.14000000059604645,
+        "modulation": 0.0007999999797903001,
+        "pre-delay": 0.02500000037252903,
+        "size": 1.5,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "compressor",
+      "name": "limiter",
+      "voicing": "follow",
+      "settings": {
+        "sidechain": false
+      },
+      "rests": {
+        "attack": 0.0005000000237487257,
+        "knee": 3.0,
+        "makeup": 0.0,
+        "ratio": 20.0,
+        "release": 0.15000000596046448,
+        "threshold": -5.0,
+        "upward limit": 24.0,
+        "upward ratio": 1.0,
+        "upward threshold": -40.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "felt",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod18",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -250.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod19",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -6000.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod20",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod21",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod22",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.25,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod23",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.600000023841858,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "lid",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "-1 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod24",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": -6.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "resonance",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod25",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod26",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 8.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "piano",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "stiffness",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "stiffness",
+        "out"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass stiffness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "stiffness",
+        "out"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble stiffness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "prompt",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "prompt",
+        "out"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass prompt decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "prompt",
+        "out"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble prompt decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "decay",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay",
+        "out"
+      ],
+      "to": [
+        "mod8",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod8",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "decay",
+        "out"
+      ],
+      "to": [
+        "mod9",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod9",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod10",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod10",
+        "modulation"
+      ],
+      "to": [
+        "top",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "top",
+        "out"
+      ],
+      "to": [
+        "mod11",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod11",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass top decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "top",
+        "out"
+      ],
+      "to": [
+        "mod12",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod12",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble top decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod13",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod13",
+        "modulation"
+      ],
+      "to": [
+        "hardness",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness",
+        "out"
+      ],
+      "to": [
+        "mod14",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod14",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hardness",
+        "out"
+      ],
+      "to": [
+        "mod15",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod15",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "note",
+        "key"
+      ],
+      "to": [
+        "mod16",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod16",
+        "modulation"
+      ],
+      "to": [
+        "stretch",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "stretch",
+        "out"
+      ],
+      "to": [
+        "mod17",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod17",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "lidshelf",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "lidshelf",
+        "audio"
+      ],
+      "to": [
+        "level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "level",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "limiter",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "limiter",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "mod18",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod18",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "mod19",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod19",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble hardness"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "mod20",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod20",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "bass level"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "felt",
+        "value"
+      ],
+      "to": [
+        "mod21",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod21",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "treble level"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod22",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod22",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod23",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod23",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "lid",
+        "value"
+      ],
+      "to": [
+        "mod24",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod24",
+        "modulation"
+      ],
+      "to": [
+        "lidshelf",
+        "gain"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "resonance",
+        "value"
+      ],
+      "to": [
+        "mod25",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod25",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "sympathetic level"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "resonance",
+        "value"
+      ],
+      "to": [
+        "mod26",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod26",
+        "modulation"
+      ],
+      "to": [
+        "piano",
+        "after-sound"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.5
+    },
+    {
+      "number": 4,
+      "value": 0.0
+    }
+  ]
+}
