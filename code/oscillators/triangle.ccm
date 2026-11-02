@@ -1,0 +1,11 @@
+#! calmsynth code 1
+#! input f: hz, given in semitones
+#! output y: integrated, time 0.05
+#! state ph: phase
+#! use polyblep
+# A triangle: a polyBLEP square added up. The square's slope, 4 f a second, carries it from
+# -1 to 1 in half a cycle; y is integrated, leaking slowly so that no offset stays. The square
+# starts a quarter in, so y starts at 0.
+dt = f / sr
+ph = ph + dt
+y = 4 * f * pulse(frac(ph + 0.25), dt, 0.5)

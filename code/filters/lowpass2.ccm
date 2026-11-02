@@ -1,0 +1,10 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input cutoff: hz, rest 1000
+#! input q: rest 0.707
+#! state s1
+#! state s2
+#! use filters
+# The cookbook's low pass of two poles.
+y = lowpass2(x, cutoff, q, s1, s2)

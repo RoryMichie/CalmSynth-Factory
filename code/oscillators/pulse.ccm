@@ -1,0 +1,10 @@
+#! calmsynth code 1
+#! input f: hz, given in semitones
+#! output y
+#! state ph: phase
+#! input width: rest 0.5
+#! use polyblep
+# A polyBLEP pulse at the note, its width modulated as it plays: 0.5 a square.
+dt = f / sr
+ph = ph + dt
+y = pulse(ph, dt, clamp(width, 0.01, 0.99))

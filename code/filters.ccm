@@ -1,0 +1,51 @@
+#! calmsynth code 1
+# Filters as functions. Each keeps its memory in states of the module given it by their
+# names: y = onepole(s, x, 1000), with s a state, keeps the filter's memory in s. Give each
+# call states of its own.
+
+# A low pass of one pole, cutoff in hz: 6 dB an octave.
+fn onepole(s, x, cutoff)
+  s = s + (1 - exp(-tau * cutoff / sr)) * (x - s)
+  return s
+end
+
+# The state-variable filter of Vadim Zavalishin and Andrew Simper, in tune to half the rate:
+# mode 0 its low pass, 1 its band pass, 2 its high pass. 12 dB an octave; q 0.707 is flat.
+fn svf(x, cutoff, q, ic1, ic2, mode)
+  g = tan(pi * cutoff / sr)
+  k = 1 / q
+  a1 = 1 / (1 + g * (g + k))
+  v3 = x - ic2
+  v1 = a1 * ic1 + g * a1 * v3
+  v2 = ic2 + g * v1
+  ic1 = 2 * v1 - ic1
+  ic2 = 2 * v2 - ic2
+  return if(mode == 0, v2, if(mode == 1, v1, x - k * v1 - v2))
+end
+
+# A ladder low pass: four one-poles bent by tanh as transistor stages are, the last fed back
+# to the first. 24 dB an octave; res near 1 rings, and past it sings. It loses level in its
+# pass band as res rises, as a ladder does.
+fn ladder(x, cutoff, res, s1, s2, s3, s4)
+  g = 1 - exp(-tau * cutoff / sr)
+  u = x - 4 * res * s4
+  s1 = s1 + g * (tanh(u) - tanh(s1))
+  s2 = s2 + g * (tanh(s1) - tanh(s2))
+  s3 = s3 + g * (tanh(s2) - tanh(s3))
+  s4 = s4 + g * (tanh(s3) - tanh(s4))
+  return s4
+end
+
+# A low pass of two poles from Robert Bristow-Johnson's cookbook, in transposed direct form II.
+fn lowpass2(x, cutoff, q, s1, s2)
+  w = tau * cutoff / sr
+  alpha = sin(w) / (2 * q)
+  c = cos(w)
+  a0 = 1 + alpha
+  b1 = (1 - c) / a0
+  b0 = b1 / 2
+  out = b0 * x + s1
+  s1 = b1 * x + 2 * c / a0 * out + s2
+  s2 = b0 * x - (1 - alpha) / a0 * out
+  return out
+end

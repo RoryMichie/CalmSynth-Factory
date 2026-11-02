@@ -1,0 +1,22 @@
+#! calmsynth code 1
+# PolyBLEP oscillators: waves made from a phase ph turning dt a sample, dt being f / sr,
+# their jumps smoothed by polyBLEP so that little of them aliases. Keep ph in a state of
+# type phase, ph = ph + dt, and give it and dt to the wave.
+
+# The correction, two samples wide, for a jump of 2 as t wraps. Take it away where the wave
+# falls as t wraps; add it where the wave rises.
+fn blep(t, dt)
+  a = t / dt              # just after the wrap, 0 to 1
+  b = (t - 1) / dt        # just before it, -1 to 0
+  return if(t < dt, a + a - a * a - 1, if(t > 1 - dt, b * b + b + b + 1, 0))
+end
+
+# A sawtooth, rising from -1 to 1 each cycle.
+fn saw(ph, dt)
+  return 2 * ph - 1 - blep(ph, dt)
+end
+
+# A pulse, 1 for the first width of each cycle and -1 for the rest: 0.5 is a square.
+fn pulse(ph, dt, width)
+  return if(ph < width, 1, -1) + blep(ph, dt) - blep(frac(ph - width + 1), dt)
+end

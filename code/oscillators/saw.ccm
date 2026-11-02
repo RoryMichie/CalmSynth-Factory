@@ -1,0 +1,9 @@
+#! calmsynth code 1
+#! input f: hz, given in semitones
+#! output y
+#! state ph: phase
+#! use polyblep
+# A polyBLEP sawtooth at the note.
+dt = f / sr
+ph = ph + dt
+y = saw(ph, dt)

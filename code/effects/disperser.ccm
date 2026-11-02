@@ -1,0 +1,24 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input freq: hz, rest 1500
+#! input q: rest 0.7
+#! state ic1: array, length 32
+#! state ic2: array, length 32
+# A disperser: 32 second-order allpasses at one frequency, in a row. Each passes every
+# frequency at full strength but delays those near its own the most, so a click comes out a
+# chirp through it. More stages, a longer chirp: change the 32 here and the arrays' lengths
+# together. A lower q, a wider chirp.
+g = tan(pi * freq / sr)
+k = 1 / q
+a1 = 1 / (1 + g * (g + k))
+v = x
+for s in 0..32
+  v3 = v - ic2[s]
+  v1 = a1 * ic1[s] + g * a1 * v3
+  v2 = ic2[s] + g * v1
+  ic1[s] = 2 * v1 - ic1[s]
+  ic2[s] = 2 * v2 - ic2[s]
+  v = v - 2 * k * v1        # the allpass: everything, less twice the band
+end
+y = v

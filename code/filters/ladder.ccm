@@ -1,0 +1,12 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input cutoff: hz, rest 1000
+#! input res: rest 0.5
+#! state s1
+#! state s2
+#! state s3
+#! state s4
+#! use filters
+# A ladder low pass, 24 dB an octave, bent by tanh at every stage.
+y = ladder(x, cutoff, res, s1, s2, s3, s4)
