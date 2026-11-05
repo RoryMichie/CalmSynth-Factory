@@ -420,7 +420,7 @@
         "frame": 0.0,
         "frame spread": 0.0,
         "frequency": 2.0,
-        "phase": 0.0,
+        "phase": 0.25,
         "pitch": -12.0,
         "remap point 1 halfway": 0.5,
         "remap point 1 length": 1.0,
