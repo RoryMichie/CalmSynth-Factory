@@ -2,6 +2,8 @@
   "00b7994cf89c8587": "formula: table harmonics, a saw, then table wave, the saw read 2 ^ (3 * z) times a cycle less its DC, over 64 frames (tutorials/lead/Hard Sync Lead.md, sections 1 and 2)",
   "174ec8ac67bdad50": "formula: table wave, a cosine 2 ^ (4 * z) times the note under a falling window, less its DC, over 64 frames (tutorials/pluck/CZ Reso Pluck.md, section 2)",
   "175d90413e175b57": "render: table resample of patches/key/80s FM Piano CL.calmsynth, --seconds 0.75 (F4, 256 frames, the whole table to a peak of 1) (tutorials/pad/Reverse Piano Pad.md, section 1)",
+  "2bf8f3c38d0d9bbd": "the factory wavetable wavetables/CZ Resonance.wav (as 174ec8ac67bdad50), loaded into an additive/wavetable source and read as partials (work/additive/build2.py)",
+  "343a13489a1e63bb": "the factory wavetable wavetables/Hard Sync Sweep.wav (as 00b7994cf89c8587), loaded into an additive/wavetable source and read as partials (work/additive/build2.py)",
   "6233ce6e99af8da2": "formula: table harmonics on four frames, sine, triangle, saw, square at one RMS (tutorials/lead/Analog Morph Lead.md, section 2)",
   "8ac3b30c2b64b3fb": "formula: table wave, a cosine read through the CZ's bent phase, knee 0.5 * 0.02 ^ z over 64 frames (tutorials/key/CZ Phase Keys.md, section 2)",
   "9d8e8dc65d0ab27c": "formula: table harmonics, five drawbar registrations at one RMS with random phases (tutorials/key/Drawbar Organ.md, section 2)",

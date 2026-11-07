@@ -13,6 +13,7 @@ The curated factory patches and wavetables shipped with CalmSynth.
 - patches/pad
 - patches/pluck
 - patches/physical
+- patches/additive: sounds made on the additive modules, partials shaped one by one and rendered: pads, plucks, bells, basses, keys, and illusions such as an endless Shepard rise
 - patches/flows: sounds made with the factory flows, each flow's in a folder of its own: kruudster (Kruudster's factory banks, converted), crio (Crio's factory bank, converted), rmpx (RMPx's factory bank, converted) and bleep (Bleep's factory bank, converted). They keep their plugins' own levels and are not held to section 3.
 - flows: factory flows (.calmflow), each a synthesizer or a gesture played as one module behind its own controls, inserted with the Flow button of an insert or replace (CalmSynth's docs/engine/flows.md).
 
