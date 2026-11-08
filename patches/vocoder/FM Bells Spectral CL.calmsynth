@@ -108,7 +108,7 @@
       }
     },
     {
-      "kind": "additive/operators",
+      "kind": "additive/fm synth",
       "name": "src",
       "voicing": "per_voice",
       "settings": {
