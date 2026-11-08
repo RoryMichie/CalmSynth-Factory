@@ -88,7 +88,7 @@
       }
     },
     {
-      "kind": "additive/stretch",
+      "kind": "additive/inharmonicity",
       "name": "shift",
       "voicing": "follow",
       "settings": {

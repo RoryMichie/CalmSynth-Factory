@@ -104,7 +104,7 @@
       }
     },
     {
-      "kind": "additive/imprint",
+      "kind": "additive/vocoder",
       "name": "print",
       "voicing": "follow",
       "settings": {
