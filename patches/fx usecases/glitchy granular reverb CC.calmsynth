@@ -1,0 +1,144 @@
+{
+  "calmsynth": 10,
+  "name": "glitchy granular reverb",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "16 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "granulator",
+      "name": "granulator1",
+      "voicing": "global",
+      "settings": {
+        "grain limit": "256",
+        "memory": 8.0,
+        "pitch quantize": "off"
+      },
+      "rests": {
+        "density": 256.0,
+        "freeze": 0.0,
+        "length": 0.125,
+        "mix": 0.4000000059604645,
+        "pan spread": 1.0,
+        "pitch": 0.0,
+        "pitch spread": 0.20000000298023224,
+        "position": 0.0,
+        "position spread": 0.10000000149011612,
+        "regularity": 0.0,
+        "reverse": 0.0,
+        "taper": 1.0
+      }
+    },
+    {
+      "kind": "basic waves",
+      "name": "waves1",
+      "voicing": "follow",
+      "settings": {
+        "edge smoothing": "none",
+        "key tracking": 0.0,
+        "retrigger": "free running",
+        "shape": "sine"
+      },
+      "rests": {
+        "frequency": 2.0,
+        "phase": 0.0,
+        "pitch": 0.0,
+        "trigger": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "granulator1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "granulator1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "waves1",
+        "audio"
+      ],
+      "to": [
+        "granulator1",
+        "freeze"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
