@@ -1,0 +1,28 @@
+#! calmsynth code 1
+#! input f: hz, given in semitones
+#! output y: delay line, history 4096
+#! input decay: rest 0.996
+#! state t: timer, samples
+#! state burst: noise
+# Lesson 14: a plucked string, by Karplus and Strong. Lesson 9's damped comb, played.
+#
+# A feedback comb rings at 1 / time. So make the delay one cycle of the note, sr / f
+# samples, and it rings at the note. Nothing needs to come in: for the first cycle the
+# loop is filled with noise, which is the pluck, and then it is left to go round.
+#
+# The damping is lesson 1's filter, the mean of two samples next to each other. On every
+# trip the treble loses a little more, so the note starts bright and mellows, as a string
+# does. decay turns every trip down a little more, for a shorter note.
+#
+# This needs no input: connect y to the voice sum and play it from the keys. f comes in
+# semitones and is read in hz, so it follows the note. t is a timer counting samples from
+# the start of the note. Set the module's voicing to per voice, so that every key has a
+# string of its own; left to follow its inputs, it has none to follow and is one string
+# for all the keys.
+#
+# Two things to notice. The mean of two samples is also a delay of half a sample, so the
+# loop is half a sample longer than asked and high notes are a little flat. And low notes
+# ring much longer than high ones, because they make fewer trips a second.
+period = sr / f
+pluck = if(t < period, burst, 0)
+y = pluck + decay * 0.5 * (y[n - period] + y[n - (period + 1)])

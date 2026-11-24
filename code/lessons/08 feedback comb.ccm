@@ -1,0 +1,23 @@
+#! calmsynth code 1
+#! input x
+#! output y: delay line, history 4800
+#! input time: seconds, given in milliseconds, rest 2
+#! input feedback: rest 0.9
+# Lesson 8: the feedback comb. The sound plus a delayed copy of the output.
+#
+# The delayed sound goes round and round, a little quieter on each trip. A sine whose
+# cycles fit the delay exactly meets itself in step on every trip and builds up. Any other
+# sine meets itself out of step and stays small.
+#
+# The peaks are at the same places as lesson 7's, 0 Hz and every multiple of 1 / time, but
+# they are narrow and tall, and the dips between them are wide. That is a pitch: at 2 ms
+# you hear a note at 500 Hz ringing in whatever goes through.
+#
+# The sound is turned down by 1 - feedback as it goes in, so the peaks come out at a gain
+# of 1 and the dips at (1 - feedback) / (1 + feedback), 26 dB down at 0.9.
+#
+# How long it rings: each trip multiplies the level by the feedback. To fall 60 dB takes
+# ln(0.001) / ln(feedback) trips, 66 at 0.9, so 131 ms at 2 ms a trip.
+# Keep the feedback below 1. At 1 it never dies away, and above 1 it grows without end.
+# A negative feedback moves the peaks to halfway, and the note drops an octave.
+y = (1 - feedback) * x + feedback * y[n - time * sr]

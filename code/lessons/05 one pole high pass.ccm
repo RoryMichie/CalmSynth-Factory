@@ -1,0 +1,15 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input cutoff: hz, rest 1000
+#! state low
+# Lesson 5: a high pass made from a low pass. Whatever the low pass keeps, take it away.
+#
+# low is lesson 4's filter, kept in a state. The sound less its low part is its high part.
+# Low pass and high pass made this way always add back up to the sound exactly.
+#
+# The gain is about 3 dB down at the cutoff, 3.6 at 1 kHz and 48 kHz, and falls 6 dB an
+# octave below it.
+c = 1 - exp(-tau * cutoff / sr)
+low = low + c * (x - low)
+y = x - low

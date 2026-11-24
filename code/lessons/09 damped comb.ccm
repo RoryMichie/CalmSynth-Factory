@@ -1,0 +1,22 @@
+#! calmsynth code 1
+#! input x
+#! output y: delay line, history 4800
+#! input time: seconds, given in milliseconds, rest 2
+#! input feedback: rest 0.95
+#! input damping: hz, rest 3000
+#! state loop
+# Lesson 9: a comb with a low pass in its loop. How real things ring.
+#
+# In lesson 8 every peak rings as long as every other. A string or a room is not like
+# that: the high frequencies die first. So put lesson 4's low pass inside the loop. Each
+# trip now loses a little more treble than the last.
+#
+# The low peaks ring as long as before. The high ones are lower and die sooner, so the
+# ring starts bright and goes dull. This one loop is the heart of a plucked string
+# (lesson 14) and of every comb in a reverb (lesson 16).
+#
+# The low pass also delays what goes through it a little, more for low frequencies, so
+# the high peaks sit slightly below exact multiples of 1 / time.
+c = 1 - exp(-tau * damping / sr)
+loop = loop + c * (y[n - time * sr] - loop)
+y = (1 - feedback) * x + feedback * loop

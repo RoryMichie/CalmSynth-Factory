@@ -1,0 +1,29 @@
+#! calmsynth code 1
+#! input x
+#! output y: history, history 2
+#! input freq: hz, rest 440
+#! input ring: seconds, rest 0.5
+# Lesson 11: two poles that ring. A filter that is nearly an oscillator.
+#
+# This uses the last two outputs. With the right two numbers, the feedback alone traces
+# out a sine that slowly dies away:
+#   y[n] = 2 * r * cos(w) * y[n-1] - r^2 * y[n-2]
+# w is how far the sine turns each sample, in radians: tau * freq / sr.
+# r is how much of its size it keeps each sample, a little under 1.
+#
+# Whatever comes in at x keeps striking it, so sound near freq rings and the rest is
+# left quiet: a narrow band pass. Feed it a click and it is a struck bar.
+#
+# r comes from the ring time, the time to fall 60 dB: r = exp(ln(0.001) / (ring * sr)).
+# At r = 1 it would ring for ever, which is one way to make a sine oscillator. Above 1 it
+# grows without end.
+#
+# The poles are the two places r * (cos(w) + i * sin(w)) and r * (cos(w) - i * sin(w)).
+# Their angle is the frequency and their distance from 0 is r. Inside the circle of radius
+# 1, the filter is stable. Lesson 12 is this same filter written with one complex number.
+#
+# The gain line makes the peak come out at 1 whatever the settings.
+w = tau * freq / sr
+r = exp(ln(0.001) / (ring * sr))
+gain = (1 - r) * sqrt(1 - 2 * r * cos(2 * w) + r * r)
+y = gain * x + 2 * r * cos(w) * y[n-1] - r * r * y[n-2]

@@ -1,0 +1,14 @@
+#! calmsynth code 1
+#! input x: history, history 1
+#! output y
+# Lesson 2: the simplest high pass filter. Lesson 1 with one sign changed.
+#
+# Take the sample before away instead of adding it. A low frequency hardly changes between
+# two samples, so the difference is nearly 0. The highest frequency, +1, -1, +1, -1, differs
+# by 2 each time, and the half brings it back to 1.
+#
+# Its gain at a frequency f is sin(pi * f / sr): 0 at 0 Hz, 0.707 at sr / 4, 1 at sr / 2.
+# Low down the gain doubles each time f doubles, which is a slope of 6 dB an octave. That
+# slope is what differentiating a signal does, and the variable type "differentiated" is
+# this same subtraction.
+y = 0.5 * x - 0.5 * x[n-1]

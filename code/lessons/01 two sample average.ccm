@@ -1,0 +1,16 @@
+#! calmsynth code 1
+#! input x: history, history 1
+#! output y
+# Lesson 1: the simplest low pass filter, the mean of this sample and the one before.
+#
+# Why it filters: a low frequency changes little from one sample to the next, so the mean of
+# two neighbours is nearly the sample itself. The highest frequency there is, sr / 2, goes
+# +1, -1, +1, -1, so two neighbours cancel and nothing is left.
+#
+# Its gain at a frequency f is cos(pi * f / sr): 1 at 0 Hz, 0.707 (3 dB down) at sr / 4,
+# and 0 at sr / 2. At 48 kHz it does little below 5 kHz, so listen to it on noise.
+#
+# x is an input of type history, because an input remembers nothing unless you ask it to.
+# A filter made only of the input's past, as this one is, is called FIR: finite impulse
+# response. Feed it one click and it gives two samples, then silence for ever.
+y = 0.5 * x + 0.5 * x[n-1]

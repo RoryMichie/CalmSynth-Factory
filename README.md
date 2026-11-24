@@ -17,6 +17,7 @@ The curated factory patches and wavetables shipped with CalmSynth.
 - patches/vocoder: vocoders for a live voice, sixteen carriers through five vocoders each; the mic comes in through the host input (in REAPER, send it to the track's channels 3 and 4)
 - patches/flows: sounds made with the factory flows, each flow's in a folder of its own: kruudster (Kruudster's factory banks, converted), crio (Crio's factory bank, converted), rmpx (RMPx's factory bank, converted) and bleep (Bleep's factory bank, converted). They keep their plugins' own levels and are not held to section 3.
 - flows: factory flows (.calmflow), each a synthesizer or a gesture played as one module behind its own controls, inserted with the Flow button of an insert or replace (CalmSynth's docs/engine/flows.md).
+- code: code modules as .ccm files (CalmSynth's docs/files/ccm.md): oscillators, filters, and an effect, the files of functions they share, and code/lessons, sixteen lessons on filters and combs to be read in order (code/lessons/README.md).
 
 ## 2. Notes
 

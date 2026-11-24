@@ -1,0 +1,16 @@
+#! calmsynth code 1
+#! input x: history, history 1
+#! output y
+#! input r: rest 0.995
+# Lesson 6: the DC blocker. A zero and a pole working together.
+#
+# x - x[n-1] is lesson 2's difference. It removes 0 Hz completely, but it also thins out
+# all the bass. Adding r times the last output puts the bass back: the feedback nearly
+# cancels the loss everywhere except right at 0 Hz.
+#
+# The closer r is to 1, the narrower the cut. It is 3 dB down at about
+# (1 - r) * sr / tau: 38 Hz at 48 kHz with r at 0.995. At r = 1 the feedback cancels the
+# difference completely, even at 0 Hz, and nothing is removed.
+#
+# This goes after anything that may leave a constant offset, such as an uneven distortion.
+y = x - x[n-1] + r * y

@@ -1,0 +1,21 @@
+#! calmsynth code 1
+#! input x: delay line, history 4800
+#! output y
+#! input time: seconds, given in milliseconds, rest 2
+#! input depth: rest 1
+# Lesson 7: the feedforward comb. The sound plus a delayed copy of itself.
+#
+# Think of one sine going through. If the delay is a whole number of its cycles, the copy
+# lines up with the sound and they add: a peak. If the delay is a whole number and a half,
+# the copy is upside down and they cancel: a notch.
+#
+# So the peaks are at 0 Hz and every multiple of 1 / time, and the notches are halfway
+# between. At 2 ms, peaks at 0, 500, 1000 Hz and so on, notches at 250, 750, 1250.
+# With depth at 1 the notches are silent. With depth at -1, peaks and notches change places.
+#
+# The gain at f is 0.5 * sqrt(1 + depth^2 + 2 * depth * cos(tau * f * time)).
+#
+# x is a delay line, so it can be read at a place that moves: x[n - time * sr] is x as it
+# was time seconds ago. Its history of 4800 samples is the longest delay, 100 ms at 48 kHz.
+# Move the time while noise plays and you hear a flanger's sweep.
+y = 0.5 * (x + depth * x[n - time * sr])

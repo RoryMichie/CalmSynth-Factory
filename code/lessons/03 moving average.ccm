@@ -1,0 +1,20 @@
+#! calmsynth code 1
+#! input x: history, history 7
+#! output y
+# Lesson 3: the mean of the last 8 samples. A stronger low pass, and your first comb.
+#
+# Any wave that fits a whole number of cycles into 8 samples adds up to 0 over them. So the
+# gain is exactly 0 at sr / 8 and its multiples, 6, 12, 18 and 24 kHz at 48 kHz. Between
+# those notches the sound comes back, quieter each time. Evenly spaced notches are what a
+# comb is, and lesson 7 makes them on purpose.
+#
+# The gain at f is sin(8 * pi * f / sr) / (8 * sin(pi * f / sr)), without its sign.
+# It is 3 dB down at about sr / 18, some 2.7 kHz at 48 kHz.
+#
+# To change the 8, change it in three places: the loop, the division, and x's history,
+# which is one less. The loop is unrolled as the code is compiled, so it costs 8 additions.
+sum = 0
+for k in 0..8
+  sum = sum + x[n-k]
+end
+y = sum / 8

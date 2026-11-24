@@ -1,0 +1,26 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input rate: hz, rest 0.25
+#! input time: seconds, given in milliseconds, rest 3
+#! input depth: rest 0.8
+#! input feedback: rest 0.5
+#! state lfo: phase
+#! state line: delay line, history 4800, interpolation cubic
+# Lesson 15: a flanger. A comb whose delay is moved by a slow sine.
+#
+# Lessons 7 and 8 together: the delay line has feedback, which sharpens the peaks, and its
+# output is mixed with the dry sound, which makes the notches. As the delay gets shorter,
+# every peak and notch moves up together, and as it gets longer they move down: the sweep.
+#
+# lfo is a phase, a state that goes from 0 to 1 and wraps, rate times a second.
+# The delay swings between time * (1 - depth) and time * (1 + depth).
+#
+# The delay line is read between its samples, since the delay is hardly ever a whole number
+# of them. Its interpolation is cubic. Set it to none and you will hear the delay step from
+# sample to sample as a faint roughness; that is why interpolation matters.
+lfo = lfo + rate / sr
+now = time * (1 + depth * sin(tau * lfo))
+late = line[n - now * sr]
+line = x + feedback * late
+y = 0.5 * (x + late)

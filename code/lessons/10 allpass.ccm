@@ -1,0 +1,22 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input time: seconds, given in milliseconds, rest 5
+#! input g: rest 0.7
+#! state v: delay line, history 4800
+# Lesson 10: Schroeder's allpass. A comb that does not change the tone.
+#
+# It is a feedback comb and a feedforward comb sharing one delay line. The feedback comb
+# makes peaks, and the feedforward part, with the opposite sign, makes dips of exactly the
+# same shape in the same places. Multiplied together they come out flat: every frequency
+# passes at a gain of 1.
+#
+# So what does it do? It changes when things arrive. A click goes in and a row of echoes
+# comes out, time apart, the first upside down at a size of g, then each smaller by g. A steady
+# sound is unchanged; a sudden one is smeared. Reverbs use it to thicken echoes without
+# colouring them (lesson 16), and a row of short ones is a phaser or a disperser.
+#
+# Try it on noise: it sounds the same. Try it on a click or a drum: it does not.
+back = v[n - time * sr]
+v = x + g * back
+y = back - g * v

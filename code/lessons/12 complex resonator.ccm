@@ -1,0 +1,28 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! output quadrature
+#! input freq: hz, rest 440
+#! input ring: seconds, rest 0.5
+#! state z: complex
+# Lesson 12: lesson 11 again, as one complex number. What a pole is.
+#
+# z is a point on a plane. Multiplying it by polar(r, w) turns it by the angle w about
+# the middle and pulls it in to r of its distance. Do that every sample and the point
+# spirals inwards, going round freq times a second. Its distance left to right, z.re,
+# is then a dying cosine, and its height, z.im, a dying sine.
+#
+# That multiplier, polar(r, w), is the pole itself: its angle is the frequency and its
+# size is how long it rings. Lesson 11's two real numbers, 2 * r * cos(w) and r^2, are
+# what you get when you write this one complex multiplication without complex numbers.
+#
+# The 2 is there because a real sound is two spirals, one turning each way, and this pole
+# rings with only one of them, so half the sound. With it, the peak comes out at 1.
+#
+# y and quadrature are the same ringing a quarter of a cycle apart. Two such signals are
+# what a frequency shifter and an instant level reading are made from.
+w = tau * freq / sr
+r = exp(ln(0.001) / (ring * sr))
+z = z * polar(r, w) + 2 * (1 - r) * x
+y = z.re
+quadrature = z.im

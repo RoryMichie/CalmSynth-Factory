@@ -1,0 +1,54 @@
+#! calmsynth code 1
+#! reset never
+#! input x
+#! output y
+#! input size: seconds, given in milliseconds, rest 30
+#! input feedback: rest 0.84
+#! input damping: hz, rest 5000
+#! input mix: rest 0.3
+#! state c1: delay line, history 8192
+#! state c2: delay line, history 8192
+#! state c3: delay line, history 8192
+#! state c4: delay line, history 8192
+#! state l1
+#! state l2
+#! state l3
+#! state l4
+#! state a1: delay line, history 1024
+#! state a2: delay line, history 1024
+# Lesson 16: Schroeder's reverb, the first digital reverb. Everything so far, together.
+#
+# Four of lesson 9's damped combs, side by side, each a different length. One comb is a
+# pitch. Four whose lengths share no simple ratio have their peaks in different places, so
+# no one pitch stands out, and their echoes fall between each other's.
+#
+# Then two of lesson 10's allpasses, one after the other. Each turns every echo into
+# several, without changing the tone, so the separate echoes thicken into a wash.
+#
+# size is the first comb's length. The others are 1.13, 1.27 and 1.41 times it. Longer
+# is a bigger room. feedback is how long it rings, and damping how soon the treble dies.
+# The reset is set to never, so the tail rings on through new notes.
+#
+# Listen for what is wrong with it too: on a drum you can hear it flutter and ring like
+# metal. Later reverbs fix that with more combs, with delays that move, and by feeding
+# the delays into each other. The reverbs in the module list are those.
+c = 1 - exp(-tau * damping / sr)
+
+l1 = l1 + c * (c1[n - size * sr] - l1)
+c1 = x + feedback * l1
+l2 = l2 + c * (c2[n - 1.13 * size * sr] - l2)
+c2 = x + feedback * l2
+l3 = l3 + c * (c3[n - 1.27 * size * sr] - l3)
+c3 = x + feedback * l3
+l4 = l4 + c * (c4[n - 1.41 * size * sr] - l4)
+c4 = x + feedback * l4
+wet = 0.25 * (1 - feedback) * (c1 + c2 + c3 + c4)
+
+back = a1[n - 0.17 * size * sr]
+a1 = wet + 0.7 * back
+wet = back - 0.7 * a1
+back = a2[n - 0.057 * size * sr]
+a2 = wet + 0.7 * back
+wet = back - 0.7 * a2
+
+y = (1 - mix) * x + mix * wet

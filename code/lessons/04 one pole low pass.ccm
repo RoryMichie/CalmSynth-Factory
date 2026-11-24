@@ -1,0 +1,19 @@
+#! calmsynth code 1
+#! input x
+#! output y
+#! input cutoff: hz, rest 1000
+# Lesson 4: the one-pole low pass. The first filter with feedback, and the most used of all.
+#
+# At each sample, y moves a fraction c of the way from where it is to x. Reading y before
+# the line assigns it gives y as it was one sample ago, so this is the difference equation
+#   y[n] = y[n-1] + c * (x[n] - y[n-1])
+# A slow input is followed closely. A fast one has turned back before y gets there.
+#
+# c comes from the cutoff: c = 1 - exp(-tau * cutoff / sr). The gain is 3 dB down at the
+# cutoff and falls 6 dB an octave above it. The variable type "smoothed" is this filter.
+#
+# A filter that feeds on its own output is called IIR: infinite impulse response. Feed it
+# one click and it never quite gets back to 0; it falls 63 percent in each 1 / (tau * cutoff)
+# seconds. "One pole" is the count of past outputs it uses: one.
+c = 1 - exp(-tau * cutoff / sr)
+y = y + c * (x - y)
