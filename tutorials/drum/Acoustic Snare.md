@@ -45,14 +45,14 @@ set "wire tone" cutoff 5000
 set "wire tone" Q 0.5
 ```
 
-As it stands the noise hisses for as long as the voice sounds. A level follower listening to the skin gives out how loud the skin is, rising in its attack of a millisecond and falling in its release of 0.2 seconds. Modulated onto the wire level's amplitude, whose connections multiply, it turns the noise up the moment the stick lands and lets it die as the skin dies, so the wires are gated by the membrane, as on the drum. A soft stroke moves the skin less and the wires less, so a ghost note is a whisper of rattle.
+As it stands the noise hisses for as long as the voice sounds. A level follower listening to the skin gives out how loud the skin is, rising in its attack of 0.15 milliseconds and falling in its release of 30 milliseconds. Both are time constants, the time to get 63 percent of the way, so the level is all but there in about seven times as long: a millisecond up, and a fifth of a second down. Modulated onto the wire level's amplitude, whose connections multiply, it turns the noise up the moment the stick lands and lets it die as the skin dies, so the wires are gated by the membrane, as on the drum. A soft stroke moves the skin less and the wires less, so a ghost note is a whisper of rattle.
 
 ```calmsynth
 insert "level follower" free
 rename "free level follower1" "wire drive"
 connect head audio "wire drive" audio
-set "wire drive" attack 0.001
-set "wire drive" release 0.2
+set "wire drive" attack 0.00015
+set "wire drive" release 0.03
 modulate "wire drive" level "wire level" amplitude 0 1
 ```
 

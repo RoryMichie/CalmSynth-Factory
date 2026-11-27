@@ -52,14 +52,14 @@ At a velocity of 0.8 the peak starts at 2600 Hz, is at 1500 by 50 milliseconds, 
 
 ## 3. Compressor and phaser
 
-A struck string's note is loudest in its first few milliseconds and falls from there, and the clav's thin, bright wave has high peaks for its loudness, so a recorded clav is nearly always compressed. A compressor after the voice sum with a fast attack of a millisecond, its threshold at -24 dB and a ratio of 4, holds the front of each note down and lets its body through; it brought the peaks 3 dB nearer the loudness here, and its makeup of 10 dB sets the patch's level. After it, a phaser at a mix of 0 for a macro to open: the clav's other classic effect.
+A struck string's note is loudest in its first few milliseconds and falls from there, and the clav's thin, bright wave has high peaks for its loudness, so a recorded clav is nearly always compressed. A compressor after the voice sum with a fast attack of 0.15 milliseconds, its threshold at -24 dB and a ratio of 4, holds the front of each note down and lets its body through; it brought the peaks 3 dB nearer the loudness here, and its makeup of 10 dB sets the patch's level. After it, a phaser at a mix of 0 for a macro to open: the clav's other classic effect.
 
 ```calmsynth
 insert compressor before master audio
 rename comp1 compressor
 set compressor threshold -24
-set compressor attack 0.001
-set compressor release 0.15
+set compressor attack 0.00015
+set compressor release 0.022
 set compressor makeup 10
 insert phaser before master audio
 set phaser1 mix 0

@@ -71,7 +71,7 @@ set OTT "output gain" 5.5
 
 ## 6. Macros
 
-Three macros: how fast the jaw moves (speed, from a crotchet at 2 Hz to 8 Hz), how high the mouth sits (mouth, its frequency up 110 Hz to an octave higher, which moves every formant up an octave: a smaller mouth, a brighter vowel), and how long each band takes to let go (smear, the vocoder's release up from 0.1 to 0.5 seconds, blurring the vowel into a pad).
+Three macros: how fast the jaw moves (speed, from a crotchet at 2 Hz to 8 Hz), how high the mouth sits (mouth, its frequency up 110 Hz to an octave higher, which moves every formant up an octave: a smaller mouth, a brighter vowel), and how long each band takes to let go (smear, the vocoder's release up from 15 to 75 milliseconds, blurring the vowel into a pad).
 
 ```calmsynth
 insert macro free
@@ -84,7 +84,7 @@ modulate "mouth size" value mouth frequency 0 110
 insert macro free
 rename "free macro1" smear
 setting smear macro 3
-modulate smear value vocoder release 0 0.4
+modulate smear value vocoder release 0 0.06
 save "patches/bass/Vocoder Chord Growl CL.calmsynth"
 ```
 

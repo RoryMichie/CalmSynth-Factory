@@ -18,7 +18,7 @@ set WT1 detune 0.12
 
 ## 2. The spectral compressor
 
-Insert a spectral compressor before the voice sum, so the reese goes through it, and make it per voice, so each note is matched against its own sidechain. In sidechain match, its slope rests at 0, flat. Ratios of 20 each way, downward above the threshold and upward below it, with no knees and no rolloff, bring each band nearly all the way to the sidechain's level, however far apart they start. Attack and release of 20 and 50 ms let the match follow the LFO, where the rests of 1 and 2 seconds would smear it. The mix rests at -1.
+Insert a spectral compressor before the voice sum, so the reese goes through it, and make it per voice, so each note is matched against its own sidechain. In sidechain match, its slope rests at 0, flat. Ratios of 20 each way, downward above the threshold and upward below it, with no knees and no rolloff, bring each band nearly all the way to the sidechain's level, however far apart they start. Attack and release of 3 and 7 ms let the match follow the LFO, where the rests of 150 and 300 ms would smear it. The mix rests at -1.
 
 ```calmsynth
 insert "spectral compressor" before "voice sum" audio
@@ -30,8 +30,8 @@ set spectral "upward ratio" 20
 set spectral "upward rolloff" 0
 set spectral "downward knee" 0
 set spectral "upward knee" 0
-set spectral attack 0.02
-set spectral release 0.05
+set spectral attack 0.003
+set spectral release 0.007
 set spectral mix -1
 ```
 

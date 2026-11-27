@@ -66,13 +66,13 @@ insert compressor before master audio
 rename comp1 leveller
 set leveller threshold -24
 set leveller ratio 3
-set leveller attack 0.05
-set leveller release 1
+set leveller attack 0.007
+set leveller release 0.15
 set leveller makeup 7.5
 set "voice sum" dB -1.5
 ```
 
-Last, a compressor after the reverb, with a threshold of -24 dB, a ratio of 3, and a release of a second, so that when the chaos lines the comb and the filter up into a loud moment, or a macro piles on ring or reverb, the drone is held near one level rather than jumping. Its makeup of 7.5 dB, after it, sets the patch's loudness; the voice sum's dB, before it, mostly sets how hard it works.
+Last, a compressor after the reverb, with a threshold of -24 dB, a ratio of 3, and a slow release of 0.15 seconds, so that when the chaos lines the comb and the filter up into a loud moment, or a macro piles on ring or reverb, the drone is held near one level rather than jumping. Its makeup of 7.5 dB, after it, sets the patch's loudness; the voice sum's dB, before it, mostly sets how hard it works.
 
 ## 5. Macros
 

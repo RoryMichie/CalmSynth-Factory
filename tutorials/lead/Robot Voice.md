@@ -68,7 +68,7 @@ modulate "jaw lfo" audio jaw amplitude 0 1
 
 ## 6. Level and room
 
-The vowels are not equally loud: the formant filter's i rings hard on its 290 Hz formant while its u is 20 dB down above its first two, so some syllables jump out of the line. A compressor after the voice sum evens them, as one does on any vocal: above -16 dB it lets the sound rise only 1 dB for every 8, its attack of 3 ms (to fall 60 dB of the way) quick enough to catch each syllable's start, and its makeup of 4 dB brings the evened line back up. A small reverb after it gives the robot a room to talk in. The note's velocity sets each voice's level over 9 dB, and the voice sum's dB sets the patch's loudness.
+The vowels are not equally loud: the formant filter's i rings hard on its 290 Hz formant while its u is 20 dB down above its first two, so some syllables jump out of the line. A compressor after the voice sum evens them, as one does on any vocal: above -16 dB it lets the sound rise only 1 dB for every 8, its attack of 0.4 ms quick enough to catch each syllable's start, and its makeup of 4 dB brings the evened line back up. A small reverb after it gives the robot a room to talk in. The note's velocity sets each voice's level over 9 dB, and the voice sum's dB sets the patch's loudness.
 
 ```calmsynth
 modulate note velocity "voice sum" dB -9 0
@@ -77,8 +77,8 @@ set reverb1 mix 0.12
 insert compressor before reverb1 audio
 set comp1 threshold -16
 set comp1 ratio 8
-set comp1 attack 0.003
-set comp1 release 0.15
+set comp1 attack 0.0004
+set comp1 release 0.022
 set comp1 makeup 4
 set "voice sum" dB 7
 ```

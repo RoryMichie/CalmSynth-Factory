@@ -54,14 +54,14 @@ modulate note velocity "pluck depth" maximum -4000 0
 
 ## 4. Holding down the attack
 
-Seven saws at random phases, struck with the filter wide open, now and then line up into a peak at a note's very start some 15 dB above the phrase's loudness, far more than a held sound has. A compressor after the voice sum with an attack of half a millisecond catches those peaks as they come: above -9 dB it lets through a quarter of every dB, and lets go within a tenth of a second, so the body of each note passes untouched. The pluck keeps its snap, but its peaks are about 4 dB nearer its loudness, and the patch can be as loud as the rest of the library without clipping. Its makeup of 3 dB brings back what it took off.
+Seven saws at random phases, struck with the filter wide open, now and then line up into a peak at a note's very start some 15 dB above the phrase's loudness, far more than a held sound has. A compressor after the voice sum with an attack of 0.07 milliseconds catches those peaks as they come: above -9 dB it lets through a quarter of every dB, and lets go within a tenth of a second, so the body of each note passes untouched. The pluck keeps its snap, but its peaks are about 4 dB nearer its loudness, and the patch can be as loud as the rest of the library without clipping. Its makeup of 3 dB brings back what it took off.
 
 ```calmsynth
 insert compressor before master audio
 set comp1 threshold -9
 set comp1 ratio 4
-set comp1 attack 0.0005
-set comp1 release 0.1
+set comp1 attack 0.00007
+set comp1 release 0.015
 set comp1 makeup 3
 ```
 
