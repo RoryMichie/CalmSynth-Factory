@@ -518,7 +518,6 @@
   "samples": [
     {
       "name": "Glass Bell Pad C4 Render.wav",
-      "absolute": "C:\\CalmComputersCentral\\repos\\CalmSynth-Factory\\wavetables\\Glass Bell Pad C4 Render.wav",
       "hash": "32fb63f6e1928955",
       "audio": {
         "rate": 32000.0,

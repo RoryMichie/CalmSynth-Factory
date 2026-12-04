@@ -57,7 +57,7 @@
       "voicing": "global",
       "settings": {
         "description": "Bleep (Eugeny Danchenko, SynthEdit), rebuilt from its own netlist and measured against the plugin. Three generators, each a wave (sine, saw, ramp, triangle, pulse, white or pink noise) restarted with the note, an envelope, a gain and a filter fixed at 440 Hz whose low, high and band passes are each on or off; then the volume, a state-variable filter with a modulation envelope, an LFO at the host's tempo, and an arpeggiator that is a wave stepping the pitch. Poly or mono with a straight glide; the output can be rounded to 8 bits and sampled down. Controls are Bleep's parameters in its own units: pitches in volts (an octave a volt, 5 = 440 Hz), times in volts (a full swing takes 10^(0.4 x value - 3) seconds).",
-        "file": "E:\\pypy\\calmsynth\\work\\bleep\\Bleep CL.calmflow",
+        "file": "",
         "version": 0,
         "voicing": "as its modules"
       },

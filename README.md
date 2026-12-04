@@ -43,3 +43,7 @@ A factory patch is one a producer plays as it is or starts from, so it drops int
 - Names describe the sound, as "Warm Saw Pad"; the folder says the category.
 - A patch built by hand from parts, beside one built on a kit (a clarinet of breath and tube beside the clarinet kit), shows how to go deeper, and both belong.
 - `calmsynth sweep macro N 0..1` shows where each macro stops making a heard difference and where it clips; `calmsynth analyze` gives the loudness.
+
+## 4. Licence and contributing
+
+GPL-3.0-only; see `LICENSE`. Pull requests are welcome; `CONTRIBUTING.md` says on what terms.
