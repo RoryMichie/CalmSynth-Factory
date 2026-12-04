@@ -46,4 +46,4 @@ A factory patch is one a producer plays as it is or starts from, so it drops int
 
 ## 4. Licence and contributing
 
-GPL-3.0-only; see `LICENSE`. Pull requests are welcome; `CONTRIBUTING.md` says on what terms.
+GPL-3.0-only; see `LICENSE`. The converted plugins' flows and banks and StaticMaster's patches (section 2) are here with their makers' leave. Pull requests are welcome; `CONTRIBUTING.md` says on what terms.
