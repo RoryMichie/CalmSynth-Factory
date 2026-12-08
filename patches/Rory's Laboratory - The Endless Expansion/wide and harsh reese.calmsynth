@@ -1,0 +1,508 @@
+{
+  "calmsynth": 13,
+  "name": "glitchy minicomputer",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.2,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "mono with glide",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "wavetable",
+      "name": "osc",
+      "voicing": "per_voice",
+      "settings": {
+        "blend law": "even",
+        "detune curve": 1.5,
+        "detune law": "by the detune curve",
+        "interpolation": "crossfade",
+        "key tracking": 1.0,
+        "oversampling": "none",
+        "quality": "eighth octave steps",
+        "random phase": 1.0,
+        "random seed": "by time",
+        "rebuild time": 3.0,
+        "remap points": 2,
+        "retrigger": "every note",
+        "seed": 0.0,
+        "spectral warp mode": "none",
+        "spread law": "by place",
+        "spread mode": "sides",
+        "sync": "off",
+        "table": {
+          "name": "saw down",
+          "table": 0
+        },
+        "unison": 2,
+        "warp mode": "none"
+      },
+      "rests": {
+        "blend": 0.800000011920929,
+        "copy FM depth": 0.25,
+        "detune": 0.4000000059604645,
+        "frame": 0.0,
+        "frame spread": 0.0,
+        "frequency": 440.0,
+        "linear pitch": 0.0,
+        "phase": 0.0,
+        "pitch": 0.0,
+        "ratio": 1.0,
+        "remap point 1 halfway": 0.5,
+        "remap point 1 length": 1.0,
+        "remap point 1 start": 0.0,
+        "remap point 2 halfway": 0.5,
+        "remap point 2 length": 0.0,
+        "remap point 2 start": 1.0,
+        "spectral warp": 0.0,
+        "spread": 0.30000001192092896,
+        "sweep": 0.5,
+        "sync": 0.0,
+        "sync window": 0.5,
+        "trigger": 0.0,
+        "warp": 0.0,
+        "warp phase": 0.0,
+        "warp spread": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.5,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "state variable",
+      "name": "lp",
+      "voicing": "global",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "low pass"
+      },
+      "rests": {
+        "Q": 0.707099974155426,
+        "cutoff": 300.0
+      },
+      "bypassed": true
+    },
+    {
+      "kind": "erosion",
+      "name": "noise",
+      "voicing": "follow",
+      "settings": {
+        "interpolation": "smooth",
+        "key tracking": 0.0,
+        "mode": "wide noise"
+      },
+      "rests": {
+        "amount": 0.019999999552965164,
+        "drive": 0.0,
+        "frequency": 3000.0,
+        "mix": 1.0,
+        "width": 3.0
+      }
+    },
+    {
+      "kind": "disperser",
+      "name": "disperser1",
+      "voicing": "follow",
+      "settings": {
+        "stages": 4
+      },
+      "rests": {
+        "Q": 0.707099974155426,
+        "frequency": 300.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "autostack",
+      "name": "autostack1",
+      "voicing": "global",
+      "settings": {
+        "count": 8,
+        "functions": 0,
+        "mode": "alternating serial",
+        "outside hears": "first copy"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "distortion",
+      "name": "distortion1",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "8 times",
+        "shape": "hard"
+      },
+      "rests": {
+        "amount": 0.5,
+        "bias": 0.20000000298023224,
+        "drive": 12.0,
+        "minimixer auto gain": 2.0,
+        "mix": 0.5
+      }
+    },
+    {
+      "kind": "band splitter",
+      "name": "split1",
+      "voicing": "follow",
+      "settings": {
+        "bands": 3,
+        "sum": "exact"
+      },
+      "rests": {
+        "band 1 up to": 150.0,
+        "band 2 up to": 800.0
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "gain1",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.0,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "EQ band",
+      "name": "EQ1",
+      "voicing": "follow",
+      "settings": {
+        "band": "high shelf"
+      },
+      "rests": {
+        "Q": 1.0,
+        "frequency": 4000.0,
+        "gain": -18.0
+      },
+      "bypassed": true
+    },
+    {
+      "kind": "mid side processor",
+      "name": "midside1",
+      "voicing": "global",
+      "settings": {
+        "process": "side"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "distortion",
+      "name": "distortion2",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "8 times",
+        "shape": "asymmetric"
+      },
+      "rests": {
+        "amount": 0.4000000059604645,
+        "bias": 0.20000000298023224,
+        "drive": 6.0,
+        "minimixer auto gain": 2.0,
+        "minimixer input dB": -6.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "imager",
+      "name": "imager1",
+      "voicing": "follow",
+      "settings": {
+        "density": 3,
+        "spread above": 300.0
+      },
+      "rests": {
+        "drift": 0.0,
+        "drift rate": 0.20000000298023224,
+        "mono below": 100.0,
+        "width": 0.5
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "env1",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.10000000149011612,
+        "attack halfway": 0.5,
+        "decay": 0.30000001192092896,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "hold": 0.0,
+        "release": 0.05000000074505806,
+        "release halfway": 0.5,
+        "sustain": 1.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "osc",
+        "audio"
+      ],
+      "to": [
+        "lp",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "lp",
+        "audio"
+      ],
+      "to": [
+        "noise",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "distortion1",
+        "audio"
+      ],
+      "to": [
+        "disperser1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "noise",
+        "audio"
+      ],
+      "to": [
+        "distortion1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "disperser1",
+        "audio"
+      ],
+      "to": [
+        "split1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "split1",
+        "band 2"
+      ],
+      "to": [
+        "gain1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "EQ1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "split1",
+        "band 1"
+      ],
+      "to": [
+        "distortion2",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "split1",
+        "band 3"
+      ],
+      "to": [
+        "distortion2",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "gain1",
+        "audio"
+      ],
+      "to": [
+        "distortion2",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "distortion2",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "EQ1",
+        "audio"
+      ],
+      "to": [
+        "imager1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "imager1",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "env1",
+        "level"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "distortion1",
+        "drive"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    }
+  ],
+  "governs": [
+    {
+      "from": "autostack1",
+      "to": "distortion1"
+    },
+    {
+      "from": "autostack1",
+      "to": "disperser1"
+    },
+    {
+      "from": "midside1",
+      "to": "EQ1"
+    }
+  ],
+  "tables": [
+    {
+      "data": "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"
+    }
+  ]
+}

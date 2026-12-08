@@ -1,0 +1,401 @@
+{
+  "calmsynth": 14,
+  "name": "xena kick",
+  "description": "Kick after Skrillex's Xena. Play F1.\nPitch in Hz: 43.65 + 1488 * exp(-t / 1.18 ms) + 164 * exp(-t / 12.9 ms), from the hit at 88.371 s.\nLength by ear: full to 49 ms, gone by 63 ms, halfway between the hit with the sub and the hits without.",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "1 voice",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.5450000166893005,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "basic waves",
+      "name": "osc",
+      "voicing": "per_voice",
+      "settings": {
+        "edge smoothing": "smooth",
+        "key tracking": 1.0,
+        "retrigger": "every note",
+        "shape": "sine"
+      },
+      "rests": {
+        "frequency": 440.0,
+        "linear pitch": 0.0,
+        "phase": 0.5,
+        "pitch": 0.0,
+        "ratio": 1.0,
+        "trigger": 0.0
+      }
+    },
+    {
+      "kind": "distortion",
+      "name": "clip",
+      "voicing": "follow",
+      "settings": {
+        "oversampling": "none",
+        "shape": "hard"
+      },
+      "rests": {
+        "amount": 0.5,
+        "bias": 0.20000000298023224,
+        "drive": 3.0,
+        "mix": 1.0
+      }
+    },
+    {
+      "kind": "state variable",
+      "name": "hp",
+      "voicing": "follow",
+      "settings": {
+        "key tracking": 0.0,
+        "response": "high pass 6 dB"
+      },
+      "rests": {
+        "Q": 0.7071067690849304,
+        "cutoff": 5.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "click pitch",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0,
+        "attack halfway": 0.5,
+        "decay": 0.008139999583363533,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "hold": 0.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "amp env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "timed",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0012000000569969416,
+        "attack halfway": 0.5,
+        "decay": 0.014000000432133675,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "hold": 0.04800000041723251,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "click sweep",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1488.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "body pitch",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0,
+        "attack halfway": 0.5,
+        "decay": 0.08900000154972076,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "hold": 0.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "body sweep",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 164.1999969482422,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "envelope",
+      "name": "drive env",
+      "voicing": "per_voice",
+      "settings": {
+        "decay shape": "exponential",
+        "mode": "gated",
+        "release shape": "timed",
+        "retrigger": "every note",
+        "retrigger on glide": false
+      },
+      "rests": {
+        "attack": 0.0,
+        "attack halfway": 0.5,
+        "decay": 0.08699999749660492,
+        "decay halfway": 0.5,
+        "gate": 1.0,
+        "hold": 0.0,
+        "release": 0.30000001192092896,
+        "release halfway": 0.5,
+        "sustain": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "drive fall",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 23.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "amp gate",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "osc",
+        "audio"
+      ],
+      "to": [
+        "clip",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "clip",
+        "audio"
+      ],
+      "to": [
+        "hp",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hp",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "click pitch",
+        "level"
+      ],
+      "to": [
+        "click sweep",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "click sweep",
+        "modulation"
+      ],
+      "to": [
+        "osc",
+        "linear pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "body pitch",
+        "level"
+      ],
+      "to": [
+        "body sweep",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "body sweep",
+        "modulation"
+      ],
+      "to": [
+        "osc",
+        "linear pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drive env",
+        "level"
+      ],
+      "to": [
+        "drive fall",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "drive fall",
+        "modulation"
+      ],
+      "to": [
+        "clip",
+        "drive"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp env",
+        "level"
+      ],
+      "to": [
+        "amp gate",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "amp gate",
+        "modulation"
+      ],
+      "to": [
+        "clip",
+        "minimixer output amplitude"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    }
+  ],
+  "tables": []
+}

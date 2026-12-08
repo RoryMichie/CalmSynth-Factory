@@ -1,0 +1,223 @@
+{
+  "calmsynth": 14,
+  "name": "flow1",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "mono with glide",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "three-band compressor (Serum)",
+      "name": "midcomp",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "attack": 0.009999999776482582,
+        "dry": 0.0,
+        "gain": 0.0,
+        "high threshold": 0.0,
+        "low threshold": 0.0,
+        "mid threshold": 0.0,
+        "minimixer wet amplitude": 0.25,
+        "ratio": 4.0,
+        "release": 0.10000000149011612,
+        "wet": 1.0
+      },
+      "flow": "flow1"
+    },
+    {
+      "kind": "mid side processor",
+      "name": "midside1",
+      "voicing": "global",
+      "settings": {
+        "process": "mid"
+      },
+      "rests": {},
+      "flow": "flow1"
+    },
+    {
+      "kind": "three-band compressor (Serum)",
+      "name": "sidecomp",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "attack": 0.009999999776482582,
+        "dry": 0.0,
+        "gain": 0.0,
+        "high threshold": -5.0,
+        "low threshold": -150.0,
+        "mid threshold": -15.0,
+        "ratio": 4.0,
+        "release": 0.10000000149011612,
+        "wet": 1.0
+      },
+      "flow": "flow1"
+    },
+    {
+      "kind": "mid side processor",
+      "name": "midside2",
+      "voicing": "global",
+      "settings": {
+        "process": "side"
+      },
+      "rests": {},
+      "flow": "flow1"
+    },
+    {
+      "kind": "flow",
+      "name": "flow1",
+      "voicing": "global",
+      "settings": {
+        "description": "",
+        "file": "",
+        "oversampling": "as the flow around it",
+        "version": 0,
+        "voicing": "as its modules"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "control",
+      "name": "conin",
+      "voicing": "follow",
+      "settings": {
+        "category": "",
+        "description": "",
+        "label": "",
+        "shown by": "",
+        "shown on": "",
+        "type": "sound in"
+      },
+      "rests": {},
+      "flow": "flow1"
+    },
+    {
+      "kind": "control",
+      "name": "conout",
+      "voicing": "follow",
+      "settings": {
+        "category": "",
+        "description": "",
+        "label": "",
+        "shown by": "",
+        "shown on": "",
+        "type": "out"
+      },
+      "rests": {},
+      "flow": "flow1"
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "sidecomp",
+        "audio"
+      ],
+      "to": [
+        "midcomp",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "conin",
+        "audio"
+      ],
+      "to": [
+        "sidecomp",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "midcomp",
+        "audio"
+      ],
+      "to": [
+        "conout",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "governs": [
+    {
+      "from": "midside1",
+      "to": "midcomp"
+    },
+    {
+      "from": "midside2",
+      "to": "sidecomp"
+    }
+  ],
+  "tables": []
+}

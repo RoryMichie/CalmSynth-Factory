@@ -1,0 +1,125 @@
+{
+  "calmsynth": 13,
+  "name": "glitchy minicomputer",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "16 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "hologram",
+      "name": "hologram1",
+      "voicing": "per_voice",
+      "settings": {
+        "change": 1.0,
+        "clicks": 0.0,
+        "density": 0.1,
+        "glides": 1.0,
+        "key tracking": 0.0,
+        "motion": 0.0,
+        "noise": 0.0,
+        "patterns": 0.5,
+        "rate": 192000.0,
+        "regularity": 1.0,
+        "restart": true,
+        "seconds per key": 3600.0,
+        "seed": 980,
+        "variety": 0.5
+      },
+      "rests": {
+        "bed": 0.0,
+        "dynamics": 0.0,
+        "ground": 0.009999999776482582,
+        "humanize": 0.0,
+        "minimixer output amplitude": 2.0,
+        "pitch 1": 0.0,
+        "pitch 2": 0.0,
+        "pitch 3": 0.0,
+        "pitch 4": 0.0,
+        "position": 0.0,
+        "speed": 256.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "hologram1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

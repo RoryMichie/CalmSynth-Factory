@@ -1,0 +1,210 @@
+{
+  "calmsynth": 13,
+  "name": "vocoder droplets",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "16 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "noise1",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "brown",
+        "stereo": false
+      },
+      "rests": {}
+    },
+    {
+      "kind": "vocoder (Surge XT)",
+      "name": "vocoder1",
+      "voicing": "follow",
+      "settings": {
+        "bands": 20,
+        "modulator input": "mono"
+      },
+      "rests": {
+        "Q": 1.5,
+        "center": 0.0,
+        "env follow": 1.0,
+        "gain": 0.0,
+        "gate": -16.5,
+        "max frequency": 1000.0,
+        "min frequency": 300.0,
+        "mix": 1.0,
+        "range": -0.5
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "noise2",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "brown",
+        "stereo": true
+      },
+      "rests": {}
+    },
+    {
+      "kind": "multiband compressor",
+      "name": "multiband1",
+      "voicing": "follow",
+      "settings": {
+        "bands": 3,
+        "sum": "Linkwitz-Riley"
+      },
+      "rests": {
+        "band 1 attack": 0.0003600000054575503,
+        "band 1 gain": 14.699999809265137,
+        "band 1 ratio": 44.0,
+        "band 1 release": 0.0430000014603138,
+        "band 1 threshold": -38.5,
+        "band 1 upward ratio": 3.700000047683716,
+        "band 1 upward threshold": -45.900001525878906,
+        "band 2 attack": 0.004100000020116568,
+        "band 2 from": 88.0,
+        "band 2 gain": 9.0,
+        "band 2 ratio": 56.0,
+        "band 2 release": 0.04800000041723251,
+        "band 2 threshold": -33.29999923706055,
+        "band 2 upward ratio": 11.199999809265137,
+        "band 2 upward threshold": -49.20000076293945,
+        "band 3 attack": 0.004900000058114529,
+        "band 3 from": 2500.0,
+        "band 3 gain": 13.800000190734863,
+        "band 3 ratio": 39.0,
+        "band 3 release": 0.023000000044703484,
+        "band 3 threshold": -39.29999923706055,
+        "band 3 upward ratio": 4.300000190734863,
+        "band 3 upward threshold": -44.599998474121094,
+        "depth": 1.0,
+        "downward": 1.0,
+        "input gain": 0.0,
+        "knee": 12.0,
+        "minimixer auto gain": 1.0,
+        "output gain": 0.0,
+        "time": 1.0,
+        "upward": 1.0,
+        "upward limit": 36.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "noise1",
+        "audio"
+      ],
+      "to": [
+        "vocoder1",
+        "modulator"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "noise2",
+        "audio"
+      ],
+      "to": [
+        "vocoder1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "vocoder1",
+        "audio"
+      ],
+      "to": [
+        "multiband1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "multiband1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}

@@ -1,0 +1,341 @@
+{
+  "calmsynth": 13,
+  "name": "glitchy minicomputer",
+  "author": "Rory A. Michie (CalmComputers)",
+  "author_tag": "CC",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "16 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.5,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "hologram",
+      "name": "hologram1",
+      "voicing": "per_voice",
+      "settings": {
+        "change": 1.0,
+        "clicks": 0.0,
+        "density": 0.2,
+        "glides": 0.0,
+        "key tracking": 0.0,
+        "motion": 0.2,
+        "noise": 0.0,
+        "patterns": 0.0,
+        "rate": 48000.0,
+        "regularity": 0.0,
+        "restart": true,
+        "seconds per key": 3600.0,
+        "seed": 94,
+        "variety": 0.5
+      },
+      "rests": {
+        "bed": 0.0,
+        "dynamics": 0.0,
+        "ground": 0.0,
+        "humanize": 0.0,
+        "minimixer output amplitude": 8.0,
+        "pitch 1": 0.0,
+        "pitch 2": 0.0,
+        "pitch 3": 0.0,
+        "pitch 4": 0.0,
+        "position": 0.0,
+        "speed": 96.0
+      }
+    },
+    {
+      "kind": "frequency shifter",
+      "name": "shifter1",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "mix": 0.5,
+        "shift": 0.0
+      }
+    },
+    {
+      "kind": "noise",
+      "name": "noise1",
+      "voicing": "per_voice",
+      "settings": {
+        "colour": "pink",
+        "stereo": true
+      },
+      "rests": {
+        "density": 0.05000000074505806
+      }
+    },
+    {
+      "kind": "comb",
+      "name": "comb1",
+      "voicing": "follow",
+      "settings": {
+        "form": "rings",
+        "key tracking": true,
+        "lowest": 20.0,
+        "negative": false
+      },
+      "rests": {
+        "decay": 0.5,
+        "frequency": 220.0,
+        "mix": 0.5,
+        "pitch": 0.0
+      }
+    },
+    {
+      "kind": "vocoder (Surge XT)",
+      "name": "vocoder1",
+      "voicing": "follow",
+      "settings": {
+        "bands": 20,
+        "modulator input": "mono"
+      },
+      "rests": {
+        "Q": -1.0,
+        "center": 0.0,
+        "env follow": 1.0,
+        "gain": 0.0,
+        "gate": -33.0,
+        "max frequency": 20000.0,
+        "min frequency": 200.0,
+        "mix": 1.0,
+        "range": 0.0
+      }
+    },
+    {
+      "kind": "EQ band",
+      "name": "EQ1",
+      "voicing": "follow",
+      "settings": {
+        "band": "high shelf"
+      },
+      "rests": {
+        "Q": 1.0,
+        "frequency": 5000.0,
+        "gain": -24.0
+      }
+    },
+    {
+      "kind": "reverb comb (Serum)",
+      "name": "reverb comb1",
+      "voicing": "follow",
+      "settings": {
+        "form": "combs and allpasses"
+      },
+      "rests": {
+        "damping": 0.5,
+        "drive": 0.0,
+        "dry": 1.0,
+        "feedback": 0.30000001192092896,
+        "frequency": 200.0,
+        "wet": 0.25
+      }
+    },
+    {
+      "kind": "imager",
+      "name": "imager1",
+      "voicing": "follow",
+      "settings": {
+        "density": 3,
+        "spread above": 100.0
+      },
+      "rests": {
+        "drift": 0.0,
+        "drift rate": 0.20000000298023224,
+        "mono below": 100.0,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "erosion",
+      "name": "erosion1",
+      "voicing": "follow",
+      "settings": {
+        "interpolation": "smooth",
+        "key tracking": 0.0,
+        "mode": "noise"
+      },
+      "rests": {
+        "amount": 0.004999999888241291,
+        "drive": 0.0,
+        "frequency": 3000.0,
+        "mix": 1.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "hologram1",
+        "audio"
+      ],
+      "to": [
+        "shifter1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "noise1",
+        "audio"
+      ],
+      "to": [
+        "comb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "shifter1",
+        "audio"
+      ],
+      "to": [
+        "vocoder1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "comb1",
+        "audio"
+      ],
+      "to": [
+        "vocoder1",
+        "modulator"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "EQ1",
+        "audio"
+      ],
+      "to": [
+        "reverb comb1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "reverb comb1",
+        "audio"
+      ],
+      "to": [
+        "imager1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "imager1",
+        "audio"
+      ],
+      "to": [
+        "erosion1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "vocoder1",
+        "audio"
+      ],
+      "to": [
+        "EQ1",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "erosion1",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": []
+}
