@@ -1,0 +1,688 @@
+{
+  "calmsynth": 13,
+  "name": "Code Wavefolder CL",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "description": "A wavefolder typed into the DSP code module, y = sin(tau x (1 + 6 drive) + a): a saw folded back on itself by an equation, the folds deepening with macro 1.\nMacros: 1 fold, 2 asymmetry, 3 dark, 4 space.",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.06,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "8 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "render",
+      "name": "render",
+      "voicing": "per_voice",
+      "settings": {
+        "partials": 1024
+      },
+      "rests": {
+        "ceiling": 20000.0,
+        "phase": 0.0
+      }
+    },
+    {
+      "kind": "harmonics",
+      "name": "src",
+      "voicing": "per_voice",
+      "settings": {
+        "level formula": "1/n",
+        "partials": 64,
+        "ratio formula": "n",
+        "shape": "saw"
+      },
+      "rests": {
+        "level": 1.0,
+        "pitch": 0.0,
+        "width": 0.5
+      }
+    },
+    {
+      "kind": "filter (additive)",
+      "name": "lp",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd",
+        "response": "low pass",
+        "stages": 1
+      },
+      "rests": {
+        "cutoff": 9000.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "gain": 0.0,
+        "resonance": 0.7071067690849304,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "envelopes",
+      "name": "env",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd"
+      },
+      "rests": {
+        "attack": 0.004999999888241291,
+        "decay": 1.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "pivot": 500.0,
+        "ratio": 1.0,
+        "release": 0.20000000298023224,
+        "sustain": 1.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": -9.300000190734863
+      }
+    },
+    {
+      "kind": "lush reverb (Surge XT)",
+      "name": "room",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "buildup": 1.0,
+        "damping": 8000.0,
+        "decay": 2.5,
+        "diffusion": 1.0,
+        "low damping": 300.0,
+        "mix": 0.11999999731779099,
+        "modulation": 0.0024999999441206455,
+        "pre-delay": 0.019999999552965164,
+        "size": 1.2000000476837158,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "compressor",
+      "name": "limiter",
+      "voicing": "follow",
+      "settings": {
+        "sidechain": false
+      },
+      "rests": {
+        "attack": 0.0003000000142492354,
+        "knee": 6.0,
+        "makeup": 0.0,
+        "ratio": 30.0,
+        "release": 0.10000000149011612,
+        "threshold": -6.0,
+        "upward limit": 24.0,
+        "upward ratio": 1.0,
+        "upward threshold": -40.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.6299999952316284,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "DSP code",
+      "name": "fold",
+      "voicing": "follow",
+      "settings": {
+        "bands per octave": "3",
+        "channels": "apart",
+        "code": "y = 0.7 * sin(tau * x * (1 + 6 * drive) + a)",
+        "library": "",
+        "overlap": "4",
+        "oversampling": "none",
+        "reset": "each note",
+        "sections": "bins",
+        "seed": 1,
+        "spectrum": "",
+        "variable 1 columns": 1,
+        "variable 1 curve": "tanh",
+        "variable 1 distribution": "uniform",
+        "variable 1 edge": "rising",
+        "variable 1 elements": "number",
+        "variable 1 fall": 1.0,
+        "variable 1 given in": "none",
+        "variable 1 high": 1.0,
+        "variable 1 history": 1,
+        "variable 1 interpolation": "linear",
+        "variable 1 key tracking": 1.0,
+        "variable 1 kind": "input",
+        "variable 1 length": 16,
+        "variable 1 limit": 1.0,
+        "variable 1 low": -1.0,
+        "variable 1 modulo": 0,
+        "variable 1 name": "x",
+        "variable 1 range": "-1 to 1",
+        "variable 1 release": 0.01,
+        "variable 1 rise": 1.0,
+        "variable 1 rounding": "nearest",
+        "variable 1 speed": 1.0,
+        "variable 1 statistic": "mean",
+        "variable 1 threshold": 0.5,
+        "variable 1 time": 0.01,
+        "variable 1 type": "number",
+        "variable 1 unit": "none",
+        "variable 1 values": "",
+        "variable 1 watch": false,
+        "variable 2 columns": 1,
+        "variable 2 curve": "tanh",
+        "variable 2 distribution": "uniform",
+        "variable 2 edge": "rising",
+        "variable 2 elements": "number",
+        "variable 2 fall": 1.0,
+        "variable 2 given in": "none",
+        "variable 2 high": 1.0,
+        "variable 2 history": 1,
+        "variable 2 interpolation": "linear",
+        "variable 2 key tracking": 1.0,
+        "variable 2 kind": "output",
+        "variable 2 length": 16,
+        "variable 2 limit": 1.0,
+        "variable 2 low": -1.0,
+        "variable 2 modulo": 0,
+        "variable 2 name": "y",
+        "variable 2 range": "-1 to 1",
+        "variable 2 release": 0.01,
+        "variable 2 rise": 1.0,
+        "variable 2 rounding": "nearest",
+        "variable 2 speed": 1.0,
+        "variable 2 statistic": "mean",
+        "variable 2 threshold": 0.5,
+        "variable 2 time": 0.01,
+        "variable 2 type": "number",
+        "variable 2 unit": "none",
+        "variable 2 values": "",
+        "variable 2 watch": false,
+        "variable 3 columns": 1,
+        "variable 3 curve": "tanh",
+        "variable 3 distribution": "uniform",
+        "variable 3 edge": "rising",
+        "variable 3 elements": "number",
+        "variable 3 fall": 1.0,
+        "variable 3 given in": "none",
+        "variable 3 high": 1.0,
+        "variable 3 history": 1,
+        "variable 3 interpolation": "linear",
+        "variable 3 key tracking": 1.0,
+        "variable 3 kind": "input",
+        "variable 3 length": 16,
+        "variable 3 limit": 1.0,
+        "variable 3 low": -1.0,
+        "variable 3 modulo": 0,
+        "variable 3 name": "drive",
+        "variable 3 range": "-1 to 1",
+        "variable 3 release": 0.01,
+        "variable 3 rise": 1.0,
+        "variable 3 rounding": "nearest",
+        "variable 3 speed": 1.0,
+        "variable 3 statistic": "mean",
+        "variable 3 threshold": 0.5,
+        "variable 3 time": 0.01,
+        "variable 3 type": "number",
+        "variable 3 unit": "none",
+        "variable 3 values": "",
+        "variable 3 watch": false,
+        "variable 4 columns": 1,
+        "variable 4 curve": "tanh",
+        "variable 4 distribution": "uniform",
+        "variable 4 edge": "rising",
+        "variable 4 elements": "number",
+        "variable 4 fall": 1.0,
+        "variable 4 given in": "none",
+        "variable 4 high": 1.0,
+        "variable 4 history": 1,
+        "variable 4 interpolation": "linear",
+        "variable 4 key tracking": 1.0,
+        "variable 4 kind": "input",
+        "variable 4 length": 16,
+        "variable 4 limit": 1.0,
+        "variable 4 low": -1.0,
+        "variable 4 modulo": 0,
+        "variable 4 name": "a",
+        "variable 4 range": "-1 to 1",
+        "variable 4 release": 0.01,
+        "variable 4 rise": 1.0,
+        "variable 4 rounding": "nearest",
+        "variable 4 speed": 1.0,
+        "variable 4 statistic": "mean",
+        "variable 4 threshold": 0.5,
+        "variable 4 time": 0.01,
+        "variable 4 type": "number",
+        "variable 4 unit": "none",
+        "variable 4 values": "",
+        "variable 4 watch": false,
+        "variables": 4,
+        "window": "2048"
+      },
+      "rests": {
+        "a": 0.0,
+        "drive": 0.0,
+        "inspector reset": 0.0,
+        "x": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "foldm",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "asym",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 1.5,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "dark",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": -7500.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "render",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "src",
+        "partials"
+      ],
+      "to": [
+        "lp",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "lp",
+        "partials"
+      ],
+      "to": [
+        "env",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "env",
+        "partials"
+      ],
+      "to": [
+        "render",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "level",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "limiter",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "limiter",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "fold",
+        "x"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "fold",
+        "y"
+      ],
+      "to": [
+        "level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "foldm",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "fold",
+        "drive"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "asym",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "fold",
+        "a"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "dark",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "lp",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    },
+    {
+      "number": 4,
+      "value": 0.0
+    }
+  ]
+}

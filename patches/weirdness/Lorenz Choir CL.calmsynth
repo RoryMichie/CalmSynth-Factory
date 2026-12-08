@@ -1,0 +1,806 @@
+{
+  "calmsynth": 13,
+  "name": "Lorenz Choir CL",
+  "author": "Claude (Anthropic)",
+  "author_tag": "CL",
+  "description": "A choir whose two formants are steered by the Lorenz attractor: vowels that wander chaotically, never repeating, never settling.\nMacros: 1 chaos speed, 2 mouth (wider vowels), 3 breath, 4 space.",
+  "modules": [
+    {
+      "kind": "output",
+      "name": "master",
+      "voicing": "global",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "MIDI notes",
+      "name": "MIDI notes",
+      "voicing": "per_input_note",
+      "settings": {},
+      "rests": {}
+    },
+    {
+      "kind": "note",
+      "name": "note",
+      "voicing": "per_voice",
+      "settings": {
+        "bend range": 2.0,
+        "chord window": 50.0,
+        "fade time": 3.0,
+        "glide always": false,
+        "glide by": "time",
+        "glide halfway": 0.5,
+        "glide rate": 24.0,
+        "glide time": 0.1,
+        "mod wheel at start": 0.0,
+        "notes held": "all",
+        "old notes": "as the polyphony suits",
+        "order counts": "held keys",
+        "polyphony": "8 voices",
+        "random seed": "by time",
+        "release hold": 0.0,
+        "reuse old voice if key is played again": false,
+        "seed": 0.0,
+        "smart glide": "off",
+        "spares": 8
+      },
+      "rests": {
+        "gate in": 0.0,
+        "pitch in": 0.0,
+        "pressure in": 0.0,
+        "velocity in": 0.0
+      }
+    },
+    {
+      "kind": "summed voices",
+      "name": "voice sum",
+      "voicing": "per_voice",
+      "settings": {},
+      "rests": {
+        "amplitude": 0.25,
+        "dB": 0.0
+      }
+    },
+    {
+      "kind": "render",
+      "name": "render",
+      "voicing": "per_voice",
+      "settings": {
+        "partials": 1024
+      },
+      "rests": {
+        "ceiling": 20000.0,
+        "phase": 0.0
+      }
+    },
+    {
+      "kind": "harmonics",
+      "name": "src",
+      "voicing": "per_voice",
+      "settings": {
+        "level formula": "1/n",
+        "partials": 128,
+        "ratio formula": "n",
+        "shape": "saw"
+      },
+      "rests": {
+        "level": 1.0,
+        "pitch": 0.0,
+        "width": 0.5
+      }
+    },
+    {
+      "kind": "stack (additive)",
+      "name": "choir",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "copies": 5,
+        "invert": false,
+        "numbers": "odd",
+        "skip unheard": true
+      },
+      "rests": {
+        "detune": 16.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "spread": 0.699999988079071,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "flutter",
+      "name": "life",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd"
+      },
+      "rests": {
+        "depth": 1.5,
+        "edge": 0.25,
+        "from": 1000.0,
+        "pitch": 5.0,
+        "pivot": 440.0,
+        "rate": 3.0,
+        "ratio": 1.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "filter (additive)",
+      "name": "f1",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd",
+        "response": "peak",
+        "stages": 1
+      },
+      "rests": {
+        "cutoff": 650.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "gain": 14.0,
+        "resonance": 4.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "filter (additive)",
+      "name": "f2",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd",
+        "response": "peak",
+        "stages": 1
+      },
+      "rests": {
+        "cutoff": 1300.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "gain": 12.0,
+        "resonance": 5.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "tilt",
+      "name": "dark",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd"
+      },
+      "rests": {
+        "edge": 0.25,
+        "even": 0.0,
+        "from": 1000.0,
+        "odd": 0.0,
+        "pivot": 500.0,
+        "tilt": -3.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "envelopes",
+      "name": "env",
+      "voicing": "follow",
+      "settings": {
+        "choose": "all",
+        "invert": false,
+        "numbers": "odd"
+      },
+      "rests": {
+        "attack": 0.30000001192092896,
+        "decay": 1.0,
+        "edge": 0.25,
+        "from": 1000.0,
+        "pivot": 500.0,
+        "ratio": 1.0,
+        "release": 1.5,
+        "sustain": 1.0,
+        "to": 20000.0
+      }
+    },
+    {
+      "kind": "Lorenz",
+      "name": "chaos",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "speed": 0.30000001192092896
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "cx",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 300.0,
+        "minimum": -300.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "cy",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": -1.0
+      },
+      "rests": {
+        "maximum": 1000.0,
+        "minimum": -600.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "speed",
+      "voicing": "global",
+      "settings": {
+        "macro": 1,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod1",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 6.0,
+        "minimum": 1.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "mouth",
+      "voicing": "global",
+      "settings": {
+        "macro": 2,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod2",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 300.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod3",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 800.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "breath",
+      "voicing": "global",
+      "settings": {
+        "macro": 3,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod4",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod5",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 15.0,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "gain",
+      "name": "level",
+      "voicing": "follow",
+      "settings": {},
+      "rests": {
+        "amplitude": 1.0,
+        "dB": -4.0
+      }
+    },
+    {
+      "kind": "lush reverb (Surge XT)",
+      "name": "room",
+      "voicing": "global",
+      "settings": {},
+      "rests": {
+        "buildup": 1.0,
+        "damping": 8000.0,
+        "decay": 3.5,
+        "diffusion": 1.0,
+        "low damping": 300.0,
+        "mix": 0.30000001192092896,
+        "modulation": 0.0024999999441206455,
+        "pre-delay": 0.019999999552965164,
+        "size": 1.2000000476837158,
+        "width": 1.0
+      }
+    },
+    {
+      "kind": "compressor",
+      "name": "limiter",
+      "voicing": "follow",
+      "settings": {
+        "sidechain": false
+      },
+      "rests": {
+        "attack": 0.0003000000142492354,
+        "knee": 6.0,
+        "makeup": 0.0,
+        "ratio": 30.0,
+        "release": 0.10000000149011612,
+        "threshold": -6.0,
+        "upward limit": 24.0,
+        "upward ratio": 1.0,
+        "upward threshold": -40.0
+      }
+    },
+    {
+      "kind": "macro",
+      "name": "space",
+      "voicing": "global",
+      "settings": {
+        "macro": 4,
+        "range": "0 to 1"
+      },
+      "rests": {}
+    },
+    {
+      "kind": "modulation",
+      "name": "mod6",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 0.44999998807907104,
+        "minimum": 0.0
+      }
+    },
+    {
+      "kind": "modulation",
+      "name": "mod7",
+      "voicing": "follow",
+      "settings": {
+        "highest": 1.0,
+        "lowest": 0.0
+      },
+      "rests": {
+        "maximum": 4.0,
+        "minimum": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": [
+        "render",
+        "audio"
+      ],
+      "to": [
+        "voice sum",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "src",
+        "partials"
+      ],
+      "to": [
+        "choir",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "choir",
+        "partials"
+      ],
+      "to": [
+        "life",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "life",
+        "partials"
+      ],
+      "to": [
+        "f1",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "f1",
+        "partials"
+      ],
+      "to": [
+        "f2",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "f2",
+        "partials"
+      ],
+      "to": [
+        "dark",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "dark",
+        "partials"
+      ],
+      "to": [
+        "env",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "env",
+        "partials"
+      ],
+      "to": [
+        "render",
+        "partials"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "chaos",
+        "x"
+      ],
+      "to": [
+        "cx",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "cx",
+        "modulation"
+      ],
+      "to": [
+        "f1",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "chaos",
+        "y"
+      ],
+      "to": [
+        "cy",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "cy",
+        "modulation"
+      ],
+      "to": [
+        "f2",
+        "cutoff"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "speed",
+        "value"
+      ],
+      "to": [
+        "mod1",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod1",
+        "modulation"
+      ],
+      "to": [
+        "chaos",
+        "speed"
+      ],
+      "delayed": false,
+      "combines": "multiplies"
+    },
+    {
+      "from": [
+        "mouth",
+        "value"
+      ],
+      "to": [
+        "mod2",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod2",
+        "modulation"
+      ],
+      "to": [
+        "cx",
+        "maximum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mouth",
+        "value"
+      ],
+      "to": [
+        "mod3",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod3",
+        "modulation"
+      ],
+      "to": [
+        "cy",
+        "maximum"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "breath",
+        "value"
+      ],
+      "to": [
+        "mod4",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod4",
+        "modulation"
+      ],
+      "to": [
+        "life",
+        "depth"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "breath",
+        "value"
+      ],
+      "to": [
+        "mod5",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod5",
+        "modulation"
+      ],
+      "to": [
+        "life",
+        "pitch"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "voice sum",
+        "audio"
+      ],
+      "to": [
+        "level",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "level",
+        "audio"
+      ],
+      "to": [
+        "room",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "room",
+        "audio"
+      ],
+      "to": [
+        "limiter",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "limiter",
+        "audio"
+      ],
+      "to": [
+        "master",
+        "audio"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod6",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod6",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "mix"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "space",
+        "value"
+      ],
+      "to": [
+        "mod7",
+        "signal"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    },
+    {
+      "from": [
+        "mod7",
+        "modulation"
+      ],
+      "to": [
+        "room",
+        "decay"
+      ],
+      "delayed": false,
+      "combines": "adds"
+    }
+  ],
+  "tables": [],
+  "macros": [
+    {
+      "number": 1,
+      "value": 0.0
+    },
+    {
+      "number": 2,
+      "value": 0.0
+    },
+    {
+      "number": 3,
+      "value": 0.0
+    },
+    {
+      "number": 4,
+      "value": 0.0
+    }
+  ]
+}
